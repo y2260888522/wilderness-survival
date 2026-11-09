@@ -1,0 +1,9 @@
+# 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
+node_modules/
+backend/node_modules/
+backend/.env
+.env
+*.log
+.DS_Store
+.screenshots/
+.trae-html-share-packages/

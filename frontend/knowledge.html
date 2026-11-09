@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库 | 荒野求生科普站</title>
+  <meta name="description" content="按分类浏览荒野求生科普文章：水源、取火、庇护所、方向辨识、野外急救、食物与天气判断。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="yuan_site-header">
+    <div class="yuan_container yuan_header-inner">
+      <a class="yuan_brand" href="index.html">
+        <span class="yuan_brand-mark" data-icon="mountain"></span>
+        <span class="yuan_brand-text">荒野求生<em>科普站</em></span>
+      </a>
+      <nav class="yuan_nav" id="siteNav">
+        <a href="index.html">首页</a>
+        <a href="knowledge.html" class="yuan_active">知识库</a>
+        <a href="skills.html">求生技能</a>
+        <a href="gear.html">装备清单</a>
+        <a href="quiz.html">求生自测</a>
+      </nav>
+      <button class="yuan_nav-toggle" id="navToggle" type="button" aria-label="打开导航">
+        <span data-icon="menu"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="yuan_page-hero">
+      <div class="yuan_container yuan_page-hero-inner">
+        <div class="yuan_breadcrumb">
+          <a href="index.html">首页</a>
+          <span data-icon="chevronRight"></span>
+          <span>知识库</span>
+        </div>
+        <h1>荒野知识库</h1>
+        <p>按场景查找你需要的知识。每篇文章都经过整理，包含可执行的操作步骤与安全提醒。</p>
+        <p class="yuan_api-link">本页数据接口：<a href="/api/articles" target="_blank" rel="noopener">GET /api/articles</a><span>·</span><a href="/api/categories" target="_blank" rel="noopener">GET /api/categories</a></p>
+      </div>
+    </section>
+
+    <section class="yuan_section">
+      <div class="yuan_container">
+        <div class="yuan_filter-bar">
+          <div class="yuan_chips" id="categoryChips">
+            <button class="yuan_chip yuan_active" type="button" data-category="0">全部</button>
+          </div>
+          <form class="yuan_search-box" id="searchForm" role="search">
+            <span data-icon="search"></span>
+            <input type="search" id="searchInput" placeholder="搜索文章标题或摘要" aria-label="搜索文章">
+            <button type="submit" aria-label="搜索"><span data-icon="arrow"></span></button>
+          </form>
+        </div>
+
+        <div class="yuan_article-grid" id="articleGrid">
+          <div class="yuan_skeleton" style="height: 360px;"></div>
+          <div class="yuan_skeleton" style="height: 360px;"></div>
+          <div class="yuan_skeleton" style="height: 360px;"></div>
+        </div>
+
+        <div class="yuan_pager" id="pager"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="yuan_site-footer">
+    <div class="yuan_container yuan_footer-inner">
+      <div>
+        <div class="yuan_footer-brand">
+          <span class="yuan_brand-mark" data-icon="mountain"></span>
+          荒野求生科普站
+        </div>
+        <p class="yuan_footer-desc">以公开的野外生存与急救知识为基础，为户外新手提供可执行、可复习的科普内容。</p>
+        <p class="yuan_footer-author">姓名：杨长鉷<span>　学号：24001010228</span></p>
+      </div>
+      <div class="yuan_footer-links">
+        <div class="yuan_footer-col">
+          <h5>学习</h5>
+          <a href="knowledge.html">知识库</a>
+          <a href="skills.html">求生技能</a>
+          <a href="quiz.html">求生自测</a>
+        </div>
+        <div class="yuan_footer-col">
+          <h5>准备</h5>
+          <a href="gear.html">装备清单</a>
+          <a href="knowledge.html">出发前检查</a>
+          <a href="knowledge.html">天气判断</a>
+        </div>
+        <div class="yuan_footer-col yuan_footer-api">
+          <h5>后端接口</h5>
+          <a href="/api/health" target="_blank" rel="noopener">/api/health</a>
+          <a href="/api/stats" target="_blank" rel="noopener">/api/stats</a>
+          <a href="/api/categories" target="_blank" rel="noopener">/api/categories</a>
+          <a href="/api/articles" target="_blank" rel="noopener">/api/articles</a>
+          <a href="/api/articles/1" target="_blank" rel="noopener">/api/articles/1</a>
+          <a href="/api/skills" target="_blank" rel="noopener">/api/skills</a>
+          <a href="/api/gear" target="_blank" rel="noopener">/api/gear</a>
+          <a href="/api/quiz" target="_blank" rel="noopener">/api/quiz</a>
+          <a href="/api/tips" target="_blank" rel="noopener">/api/tips</a>
+        </div>
+      </div>
+      <p class="yuan_disclaimer">本站内容仅用于科普与课程实践，不替代专业培训。真实荒野环境请跟随专业领队行动；遇险请第一时间联系当地救援（中国境内可拨打 110 或 119）。</p>
+    </div>
+    <div class="yuan_container yuan_copyright">© <span id="currentYear">2026</span> 荒野求生科普站 · 杨长鉷 24001010228 · 课程实践项目</div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/knowledge.js"></script>
+  <script>
+    document.querySelectorAll('[data-icon]').forEach(function (yuan_node) {
+      yuan_node.innerHTML = window.yuan_survival.icon(yuan_node.getAttribute('data-icon'));
+    });
+  </script>
+</body>
+</html>

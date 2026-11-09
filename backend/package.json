@@ -1,0 +1,17 @@
+{
+  "name": "wilderness-survival-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "荒野求生科普网站后端服务（Express + MySQL）",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "init-db": "node scripts/initDb.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6"
+  }
+}

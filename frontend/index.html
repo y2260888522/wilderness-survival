@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<!-- 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>荒野求生科普站 | 在野外，先学会活着</title>
+  <meta name="description" content="面向户外新手的荒野求生科普网站：水源、取火、庇护所、方向辨识、野外急救、天气判断与求救信号。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <canvas id="yuanCanvasBg" class="yuan_canvas-bg" aria-hidden="true"></canvas>
+  <header class="yuan_site-header">
+    <div class="yuan_container yuan_header-inner">
+      <a class="yuan_brand" href="index.html">
+        <span class="yuan_brand-mark" data-icon="mountain"></span>
+        <span class="yuan_brand-text">荒野求生<em>科普站</em></span>
+      </a>
+      <nav class="yuan_nav" id="siteNav">
+        <a href="index.html" class="yuan_active">首页</a>
+        <a href="knowledge.html">知识库</a>
+        <a href="skills.html">求生技能</a>
+        <a href="gear.html">装备清单</a>
+        <a href="quiz.html">求生自测</a>
+        <a href="database.html">数据库测试</a>
+      </nav>
+      <button class="yuan_nav-toggle" id="navToggle" type="button" aria-label="打开导航">
+        <span data-icon="menu"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="yuan_hero" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=misty%20pine%20forest%20at%20sunrise%2C%20hiker%20with%20backpack%20on%20mountain%20ridge%2C%20cinematic%20documentary%20photography&image_size=landscape_16_9');">
+      <div class="yuan_container yuan_hero-inner">
+        <div>
+          <span class="yuan_hero-eyebrow">Wilderness Survival · 科学科普</span>
+          <h1>走进荒野之前，<br>先学会<span>活着回来</span></h1>
+          <p class="yuan_hero-desc">
+            从一杯安全的水、一堆可靠的火，到一次正确的求救。用经过验证的野外知识，替换掉电影里的想当然。
+          </p>
+          <div class="yuan_hero-actions">
+            <a class="yuan_btn yuan_btn-primary" href="knowledge.html">开始学习 <span data-icon="arrow"></span></a>
+            <a class="yuan_btn yuan_btn-ghost" href="quiz.html">测测求生指数</a>
+          </div>
+          <ul class="yuan_hero-author">
+            <li><span>姓名</span><strong>杨长鉷</strong></li>
+            <li><span>学号</span><strong>24001010228</strong></li>
+            <li><span>项目名称</span><strong>荒野求生科普站</strong></li>
+            <li><span>项目类别</span><strong>自选</strong></li>
+          </ul>
+        </div>
+        <aside class="yuan_hero-note">
+          <h2>出发前的三件事</h2>
+          <p>真正的安全感来自准备，而不是勇气。</p>
+          <ul class="yuan_check-list">
+            <li><span class="yuan_dot" data-icon="check"></span>告诉身边的人你的路线与返回时间</li>
+            <li><span class="yuan_dot" data-icon="check"></span>火源、饮水、急救用品各准备两份</li>
+            <li><span class="yuan_dot" data-icon="check"></span>记住最近的撤退路线与求救方式</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="yuan_section yuan_pagenav-section" id="pageNav">
+      <div class="yuan_container">
+        <div class="yuan_section-head">
+          <div>
+            <h2>站内页面导航</h2>
+            <p class="yuan_section-sub">本站已完成的全部页面入口，直接点击进入；每张卡片下方显示对应页面文件与数据接口。</p>
+          </div>
+          <span class="yuan_pagenav-count">共 6 个页面</span>
+        </div>
+        <div class="yuan_pagenav-grid">
+          <a class="yuan_pagenav-card yuan_is-current" href="index.html">
+            <span class="yuan_pagenav-icon" data-icon="mountain"></span>
+            <span class="yuan_pagenav-index">01</span>
+            <h3>首页</h3>
+            <p>项目信息、页面导航与精选内容入口。</p>
+            <code>index.html</code>
+            <span class="yuan_pagenav-go">当前页面</span>
+          </a>
+          <a class="yuan_pagenav-card" href="knowledge.html">
+            <span class="yuan_pagenav-icon" data-icon="search"></span>
+            <span class="yuan_pagenav-index">02</span>
+            <h3>科普文章列表</h3>
+            <p>按分类与关键词筛选文章，数据存于 yuan_articles 表。</p>
+            <code>knowledge.html</code>
+            <span class="yuan_pagenav-go">接口 /api/articles <span data-icon="arrow"></span></span>
+          </a>
+          <a class="yuan_pagenav-card" href="skills.html">
+            <span class="yuan_pagenav-icon" data-icon="fire"></span>
+            <span class="yuan_pagenav-index">03</span>
+            <h3>求生技能</h3>
+            <p>取火、净水、搭建庇护所等操作步骤与安全提醒。</p>
+            <code>skills.html</code>
+            <span class="yuan_pagenav-go">接口 /api/skills <span data-icon="arrow"></span></span>
+          </a>
+          <a class="yuan_pagenav-card" href="gear.html">
+            <span class="yuan_pagenav-icon" data-icon="weight"></span>
+            <span class="yuan_pagenav-index">04</span>
+            <h3>装备图文清单</h3>
+            <p>带图片的装备清单，数据存于 yuan_gear 表。</p>
+            <code>gear.html</code>
+            <span class="yuan_pagenav-go">接口 /api/gear <span data-icon="arrow"></span></span>
+          </a>
+          <a class="yuan_pagenav-card" href="quiz.html">
+            <span class="yuan_pagenav-icon" data-icon="star"></span>
+            <span class="yuan_pagenav-index">05</span>
+            <h3>求生自测</h3>
+            <p>情景判断题，提交后即时判分并给出解析。</p>
+            <code>quiz.html</code>
+            <span class="yuan_pagenav-go">接口 /api/quiz <span data-icon="arrow"></span></span>
+          </a>
+          <a class="yuan_pagenav-card" href="database.html">
+            <span class="yuan_pagenav-icon" data-icon="signal"></span>
+            <span class="yuan_pagenav-index">06</span>
+            <h3>数据库连接测试</h3>
+            <p>输入用户名与密码，测试 MySQL 连接是否可用。</p>
+            <code>database.html</code>
+            <span class="yuan_pagenav-go">接口 /api/db/test <span data-icon="arrow"></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="yuan_stats-strip">
+      <div class="yuan_container">
+        <div class="yuan_stats-grid">
+          <div class="yuan_stat-item">
+            <div class="yuan_stat-value" id="statCategories">—</div>
+            <div class="yuan_stat-label">知识分类</div>
+          </div>
+          <div class="yuan_stat-item">
+            <div class="yuan_stat-value" id="statArticles">—</div>
+            <div class="yuan_stat-label">深度文章</div>
+          </div>
+          <div class="yuan_stat-item">
+            <div class="yuan_stat-value" id="statSkills">—</div>
+            <div class="yuan_stat-label">实用技能</div>
+          </div>
+          <div class="yuan_stat-item">
+            <div class="yuan_stat-value" id="statReaders">—</div>
+            <div class="yuan_stat-label">累计阅读</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="yuan_section">
+      <div class="yuan_container">
+        <div class="yuan_section-head">
+          <div>
+            <h2>按场景学习</h2>
+            <p class="yuan_section-sub">八个核心主题，覆盖从出发到求救的完整链路。</p>
+          </div>
+          <a class="yuan_section-link" href="knowledge.html">全部文章 <span data-icon="arrow"></span></a>
+        </div>
+        <div class="yuan_category-grid" id="categoryGrid">
+          <div class="yuan_skeleton" style="height: 200px;"></div>
+          <div class="yuan_skeleton" style="height: 200px;"></div>
+          <div class="yuan_skeleton" style="height: 200px;"></div>
+          <div class="yuan_skeleton" style="height: 200px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="yuan_section yuan_tight">
+      <div class="yuan_container">
+        <div class="yuan_section-head">
+          <div>
+            <h2>精选科普</h2>
+            <p class="yuan_section-sub">编辑精选的深度内容，适合在出发前完整读一遍。</p>
+          </div>
+          <a class="yuan_section-link" href="knowledge.html">浏览知识库 <span data-icon="arrow"></span></a>
+        </div>
+        <div class="yuan_article-grid" id="featuredGrid">
+          <div class="yuan_skeleton" style="height: 360px;"></div>
+          <div class="yuan_skeleton" style="height: 360px;"></div>
+          <div class="yuan_skeleton" style="height: 360px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="yuan_section yuan_tight">
+      <div class="yuan_container">
+        <div class="yuan_section-head">
+          <div>
+            <h2>关键求生技能</h2>
+            <p class="yuan_section-sub">每一步都可以照着练，但请先在安全环境里练习。</p>
+          </div>
+          <a class="yuan_section-link" href="skills.html">全部技能 <span data-icon="arrow"></span></a>
+        </div>
+        <div class="yuan_skill-grid" id="skillGrid">
+          <div class="yuan_skeleton" style="height: 190px;"></div>
+          <div class="yuan_skeleton" style="height: 190px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="yuan_section yuan_tight">
+      <div class="yuan_container">
+        <div class="yuan_section-head">
+          <div>
+            <h2>装备清单</h2>
+            <p class="yuan_section-sub">轻量、可靠、可重复使用，比堆数量更重要。</p>
+          </div>
+          <a class="yuan_section-link" href="gear.html">查看全部装备 <span data-icon="arrow"></span></a>
+        </div>
+        <div class="yuan_gear-grid" id="gearGrid">
+          <div class="yuan_skeleton" style="height: 300px;"></div>
+          <div class="yuan_skeleton" style="height: 300px;"></div>
+          <div class="yuan_skeleton" style="height: 300px;"></div>
+          <div class="yuan_skeleton" style="height: 300px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="yuan_section">
+      <div class="yuan_container">
+        <div class="yuan_tips-layout">
+          <div class="yuan_tips-aside">
+            <h2>背下来，可能用得上</h2>
+            <p>这些短句来自真实救援案例，适合在出发前快速复习。真正的细节，还是要去知识库里读完。</p>
+            <a class="yuan_btn yuan_btn-outline" href="knowledge.html">进入知识库 <span data-icon="arrow"></span></a>
+          </div>
+          <ul class="yuan_tips-list" id="tipsList">
+            <li class="yuan_skeleton" style="height: 90px;"></li>
+            <li class="yuan_skeleton" style="height: 90px;"></li>
+            <li class="yuan_skeleton" style="height: 90px;"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="yuan_section yuan_tight">
+      <div class="yuan_container">
+        <div class="yuan_cta-banner">
+          <div class="yuan_cta-copy">
+            <h2>你的求生知识，真的记得住吗？</h2>
+            <p>10 道情景判断题，覆盖水源、生火、方向、急救与天气。做完就能知道该补哪一课。</p>
+          </div>
+          <a class="yuan_btn yuan_btn-primary" href="quiz.html">立即自测 <span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="yuan_site-footer">
+    <div class="yuan_container yuan_footer-inner">
+      <div>
+        <div class="yuan_footer-brand">
+          <span class="yuan_brand-mark" data-icon="mountain"></span>
+          荒野求生科普站
+        </div>
+        <p class="yuan_footer-desc">以公开的野外生存与急救知识为基础，为户外新手提供可执行、可复习的科普内容。</p>
+        <p class="yuan_footer-author">姓名：杨长鉷<span>　学号：24001010228</span></p>
+      </div>
+      <div class="yuan_footer-links">
+        <div class="yuan_footer-col">
+          <h5>学习</h5>
+          <a href="knowledge.html">知识库</a>
+          <a href="skills.html">求生技能</a>
+          <a href="quiz.html">求生自测</a>
+        </div>
+        <div class="yuan_footer-col">
+          <h5>准备</h5>
+          <a href="gear.html">装备清单</a>
+          <a href="knowledge.html">出发前检查</a>
+          <a href="knowledge.html">天气判断</a>
+        </div>
+        <div class="yuan_footer-col yuan_footer-api">
+          <h5>后端接口</h5>
+          <a href="/api/health" target="_blank" rel="noopener">/api/health</a>
+          <a href="/api/stats" target="_blank" rel="noopener">/api/stats</a>
+          <a href="/api/categories" target="_blank" rel="noopener">/api/categories</a>
+          <a href="/api/articles" target="_blank" rel="noopener">/api/articles</a>
+          <a href="/api/articles/1" target="_blank" rel="noopener">/api/articles/1</a>
+          <a href="/api/skills" target="_blank" rel="noopener">/api/skills</a>
+          <a href="/api/gear" target="_blank" rel="noopener">/api/gear</a>
+          <a href="/api/quiz" target="_blank" rel="noopener">/api/quiz</a>
+          <a href="/api/tips" target="_blank" rel="noopener">/api/tips</a>
+        </div>
+      </div>
+      <p class="yuan_disclaimer">本站内容仅用于科普与课程实践，不替代专业培训。真实荒野环境请跟随专业领队行动；遇险请第一时间联系当地救援（中国境内可拨打 110 或 119）。</p>
+    </div>
+    <div class="yuan_container yuan_copyright">© <span id="currentYear">2026</span> 荒野求生科普站 · 杨长鉷 24001010228 · 课程实践项目</div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+  <script>
+    document.querySelectorAll('[data-icon]').forEach(function (yuan_node) {
+      yuan_node.innerHTML = window.yuan_survival.icon(yuan_node.getAttribute('data-icon'));
+    });
+  </script>
+</body>
+</html>
