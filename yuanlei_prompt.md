@@ -101,3 +101,232 @@
 在网站上面的接口
 后端链接接口在哪里
 ```
+---
+
+## 记录 5
+
+- 时间：2026-11-12
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+Api-key：sk-****（已写入 backend/.env，不提交到仓库）
+curl --request POST \
+  --url `https://api.siliconflow.cn/v1/chat/completions` \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "messages": [
+      {"role": "system", "content": "你是一个有用的助手"},
+      {"role": "user", "content": "你好，请介绍一下你自己"}
+    ]
+  }'，在控制台里输出发送给大模型的数据和从大模型接收到数据
+```
+---
+
+## 记录 6
+
+- 时间：2026-11-12
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+打开我看看
+```
+---
+
+## 记录 7
+
+- 时间：2026-11-12
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+完成知识库文件上传功能，构建2个知识库文件，完成基于知识库的问答，支持doc和docx，完成知识库管理(RAG):基于本地文件(如PDF/TXT)上传、解析，构建专属自动客服或问答系统包括知识库文件上传模块。
+```
+---
+
+## 记录 8
+
+- 时间：2026-11-16
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+完成商业评论情感分类功能，用户上传excel文件，文件里是若干商业评论，llm对每条评论就行分类：好评，中评，差评,前端接受llm的返回数据，显示为饼状图，显示精选评论，生成3个excel模拟数据文件，每个有20条数据，大模型发送和接受的数据都在控制台显示。
+```
+---
+
+## 记录 9
+
+- 时间：2026-11-16
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+我的不是荒野求生的吗
+```
+---
+
+## 记录 10
+
+- 时间：2026-11-16
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+再添加俩个功能图像识别语音识别
+```
+---
+
+## 记录 11
+
+- 时间：2026-11-19
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+请在【不重构、最小改动】的前提下帮我补齐功能：
+【我的现状】
+- 技术栈：Node.js + Express + MySQL（改成你实际的）
+【需要添加的功能】
+1. 登录与注册模块：（略，详见会话原文）
+2. 后台管理模块：管理至少3个实体，增删改查、搜索分页、401拦截
+3. 接口规范：RESTful、统一返回 {code,msg,data}、真实数据库
+【要求】完整代码、标注新建/修改、ES6+、先做登录注册再确认
+```
+
+---
+
+## 记录 10
+
+- 时间：2026-11-23 10:30
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+完成一个ai新闻列表功能，服务器端使用supabase，通过mcp操控supabase，只修改frontend目录，不修改backend目录，cdn文件下载到本地，需要建表，表里有20条有意义的模拟数据，所有数据库信息写在根目录的database.md文件里。
+```
+
+---
+
+## 记录 12
+
+- 时间：2026-11-25 11:35
+- 大模型：Kimi-K3.1-Pro
+
+提示词全文：
+
+```text
+帮我把报告写了
+```
+
+---
+
+## 记录 13
+
+- 时间：2026-11-26 07:45
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+完成一个基于supabase的ai聊天的网页，对llm api的调用是edge function里，我的api-key你帮我创一个或者找找看我有没有
+```
+
+---
+
+## 记录 14
+
+- 时间：2026-11-26 08:00
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+根据给定doc完成HTML网页的设计，能展示大学生的简历，页面美观，有canvas背景动画，简历里外名字改为杨长鉷的
+```
+
+---
+
+## 记录 15
+
+- 时间：2026-12-08 14:20
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+先给我看看我要做什么
+```
+
+产出与修改：解析三级项目实验指导书与报告模板，对照现有项目列出缺口（后台管理、仪表盘、个人中心、Git 发布、CDN 外链、命名前缀），并确认从「后台管理 + 仪表盘」开始。
+
+---
+
+## 记录 16
+
+- 时间：2026-12-08 14:50
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+（选择）后台管理+仪表盘（推荐）
+```
+
+产出与修改：新增 backend/models/adminModel.js、backend/controllers/adminController.js，routes/index.js 挂载 15 个 /api/admin/* 接口；新增 frontend/admin.html、frontend/js/admin.js，ECharts 本地化到 frontend/js/vendor/echarts.min.js；仪表盘样式追加到 pages.css；登录页支持 redirect 参数回跳后台。
+
+---
+
+## 记录 17
+
+- 时间：2026-12-08 15:40
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+你给我搞了？
+```
+
+产出与修改：确认此前只完成后台管理，随后开始图片本地化：把 yuan_articles 的 10 张封面、yuan_gear 的 8 张装备图、首页 hero 背景图全部下载到 frontend/images/，数据库字段改为本地相对路径；seed.sql 与 yuan_database.md 追加对应 UPDATE 语句；修复导航项过多导致的两行挤压问题（style.css 调整 .yuan_nav 与 .yuan_header-inner）。
+
+---
+
+## 记录 18
+
+- 时间：2026-12-08 16:30
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+感觉功能好乱能不能整理好
+```
+
+产出与修改：统一全站导航。common.js 新增 yuan_NAV_CONFIG 单一数据源与 yuan_renderNav()，按「首页 / 知识内容 / AI 能力 / 我的」四组渲染下拉导航，自动高亮当前页；17 个页面的写死导航替换为空容器；style.css 增加分组下拉与移动端展开样式；index.html 的 17 张页面卡片按「内容浏览 / AI 能力 / 账户与工具」重新分组并连续编号。
+
+---
+
+## 记录 19
+
+- 时间：2026-12-08 17:20
+- 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+```text
+给你权限你搞行不行
+```
+
+产出与修改：新增个人中心页面 profile.html 与 js/profile.js（登录校验、/api/auth/me 账号信息、收藏管理、账号设置）；详情页加入「收藏这篇文章」按钮（article.js + detail.html）；common.js 导航「我的」分组新增个人中心；首页卡片增至 18 个并重新编号；pages.css 追加个人中心与收藏按钮样式；README 补充页面与后台说明。实测收藏→个人中心展示、未登录跳转均正常。
