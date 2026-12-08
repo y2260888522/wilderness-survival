@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 | 荒野求生科普站</title>
+  <meta name="description" content="个人中心：查看账号信息、管理收藏的科普文章与账号设置。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="yuan_site-header">
+    <div class="yuan_container yuan_header-inner">
+      <a class="yuan_brand" href="index.html">
+        <span class="yuan_brand-mark" data-icon="mountain"></span>
+        <span class="yuan_brand-text">荒野求生<em>科普站</em></span>
+      </a>
+      <nav class="yuan_nav" id="siteNav" aria-label="主导航"></nav>
+      <button class="yuan_nav-toggle" id="navToggle" type="button" aria-label="打开导航">
+        <span data-icon="menu"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="yuan_page-hero">
+      <div class="yuan_container yuan_page-hero-inner">
+        <div class="yuan_breadcrumb">
+          <a href="index.html">首页</a>
+          <span data-icon="chevronRight"></span>
+          <span>个人中心</span>
+        </div>
+        <h1>个人中心</h1>
+        <p>查看当前登录账号、管理收藏的科普文章，并调整账号设置。</p>
+        <p class="yuan_api-link">本页接口：<a href="/api/auth/me" target="_blank" rel="noopener">GET /api/auth/me</a></p>
+      </div>
+    </section>
+
+    <section class="yuan_section">
+      <div class="yuan_container yuan_profile-layout">
+        <aside class="yuan_profile-side">
+          <div class="yuan_profile-card">
+            <span class="yuan_profile-avatar" id="profileAvatar">杨</span>
+            <h2 id="profileNickname">加载中…</h2>
+            <p class="yuan_profile-account" id="profileAccount">—</p>
+            <dl class="yuan_profile-meta">
+              <div><dt>角色</dt><dd id="profileRole">—</dd></div>
+              <div><dt>注册时间</dt><dd id="profileJoined">—</dd></div>
+              <div><dt>收藏文章</dt><dd id="profileFavCount">0 篇</dd></div>
+            </dl>
+            <button class="yuan_btn yuan_btn-primary yuan_profile-logout" type="button" id="profileLogout">退出登录</button>
+          </div>
+
+          <div class="yuan_profile-tips">
+            <h3>小提示</h3>
+            <p>在文章详情页点击「收藏这篇文章」，就会出现在这里的收藏列表中。收藏保存在浏览器本地，换设备不会同步。</p>
+          </div>
+        </aside>
+
+        <div class="yuan_profile-main">
+          <div class="yuan_profile-tabs" role="tablist">
+            <button class="yuan_profile-tab is-active" type="button" data-panel="favorites" role="tab">我的收藏</button>
+            <button class="yuan_profile-tab" type="button" data-panel="settings" role="tab">账号设置</button>
+          </div>
+
+          <section class="yuan_profile-panel" id="panelFavorites">
+            <div class="yuan_profile-panelhead">
+              <h2>收藏的文章</h2>
+              <button class="yuan_chip" type="button" id="profileClearFav">清空收藏</button>
+            </div>
+            <div class="yuan_article-grid" id="favoriteGrid">
+              <div class="yuan_skeleton" style="height: 220px;"></div>
+            </div>
+          </section>
+
+          <section class="yuan_profile-panel" id="panelSettings" hidden>
+            <div class="yuan_profile-panelhead">
+              <h2>账号设置</h2>
+            </div>
+            <div class="yuan_profile-settings">
+              <div class="yuan_profile-row">
+                <div>
+                  <strong>登录账号</strong>
+                  <p>账号创建后不可修改。</p>
+                </div>
+                <span id="settingsUsername">—</span>
+              </div>
+              <div class="yuan_profile-row">
+                <div>
+                  <strong>昵称</strong>
+                  <p>昵称在注册时设置，显示在导航与后台。</p>
+                </div>
+                <span id="settingsNickname">—</span>
+              </div>
+              <div class="yuan_profile-row">
+                <div>
+                  <strong>登录方式</strong>
+                  <p>登录凭证以 token 形式保存在浏览器，有效期 7 天。</p>
+                </div>
+                <span>JWT</span>
+              </div>
+              <div class="yuan_profile-row">
+                <div>
+                  <strong>退出登录</strong>
+                  <p>清除本地 token，下次访问需要重新登录。</p>
+                </div>
+                <button class="yuan_chip" type="button" id="settingsLogout">退出登录</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="yuan_site-footer">
+    <div class="yuan_container yuan_footer-inner">
+      <div>
+        <div class="yuan_footer-brand">
+          <span class="yuan_brand-mark" data-icon="mountain"></span>
+          荒野求生科普站
+        </div>
+        <p class="yuan_footer-desc">以公开的野外生存与急救知识为基础，为户外新手提供可执行、可复习的科普内容。</p>
+        <p class="yuan_footer-author">姓名：杨长鉷<span>　学号：24001010228</span></p>
+      </div>
+      <div class="yuan_footer-links">
+        <div class="yuan_footer-col">
+          <h5>学习</h5>
+          <a href="knowledge.html">知识库</a>
+          <a href="skills.html">求生技能</a>
+          <a href="quiz.html">求生自测</a>
+        </div>
+        <div class="yuan_footer-col">
+          <h5>我的</h5>
+          <a href="profile.html">个人中心</a>
+          <a href="admin.html">后台管理</a>
+          <a href="login.html">登录</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

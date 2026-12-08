@@ -1,0 +1,671 @@
+/* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash */
+/* 个人简历页样式：深绿 + 米白，两栏编辑式排版，支持打印 */
+
+.yuan_resume-page {
+  --yuan_resume-ink: #14231b;
+  --yuan_resume-green: #1f4d36;
+  --yuan_resume-green-2: #2f7a52;
+  --yuan_resume-gold: #c8a35a;
+  --yuan_resume-cream: #f7f3e8;
+  --yuan_resume-paper: #fffdf8;
+  --yuan_resume-line: #dfe3d8;
+  --yuan_resume-muted: #6b7568;
+  background: var(--yuan_resume-cream);
+}
+
+.yuan_resume-page main {
+  display: block;
+}
+
+/* HERO */
+.yuan_resume-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 92px 0 78px;
+  background:
+    radial-gradient(1100px 520px at 12% -10%, rgba(79, 155, 110, 0.45), transparent 62%),
+    radial-gradient(760px 420px at 92% 8%, rgba(200, 163, 90, 0.22), transparent 60%),
+    linear-gradient(140deg, #0f2419 0%, #17382a 52%, #1d4633 100%);
+  color: #f4f1e6;
+}
+
+.yuan_resume-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.85;
+}
+
+.yuan_resume-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 120px;
+  background: linear-gradient(180deg, transparent, rgba(247, 243, 232, 0.12));
+  pointer-events: none;
+}
+
+.yuan_resume-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.yuan_resume-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border: 1px solid rgba(244, 241, 230, 0.32);
+  border-radius: 999px;
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  color: rgba(244, 241, 230, 0.86);
+}
+
+.yuan_resume-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--yuan_resume-gold);
+  box-shadow: 0 0 0 4px rgba(200, 163, 90, 0.22);
+}
+
+.yuan_resume-name {
+  margin: 26px 0 10px;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: clamp(46px, 7vw, 78px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.12em;
+  color: #fdfbf3;
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+
+.yuan_resume-role {
+  max-width: 660px;
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: rgba(244, 241, 230, 0.82);
+}
+
+.yuan_resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 30px;
+}
+
+.yuan_resume-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 13.5px;
+  color: rgba(250, 248, 240, 0.94);
+  backdrop-filter: blur(4px);
+}
+
+.yuan_resume-contact-item span[data-icon] {
+  display: inline-flex;
+  color: var(--yuan_resume-gold);
+}
+
+.yuan_resume-hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.yuan_resume-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.yuan_resume-stat strong {
+  display: block;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 30px;
+  line-height: 1.1;
+  color: #fdfbf3;
+}
+
+.yuan_resume-stat strong em {
+  font-style: normal;
+  font-size: 15px;
+  margin-left: 2px;
+  color: rgba(244, 241, 230, 0.66);
+}
+
+.yuan_resume-stat span {
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  color: rgba(244, 241, 230, 0.6);
+}
+
+.yuan_resume-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid rgba(244, 241, 230, 0.42);
+  border-radius: 999px;
+  background: transparent;
+  color: #f4f1e6;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.yuan_resume-print:hover {
+  background: #f4f1e6;
+  color: var(--yuan_resume-green);
+  transform: translateY(-2px);
+}
+
+/* BODY LAYOUT */
+.yuan_resume-body {
+  padding: 0 0 90px;
+  margin-top: -34px;
+  position: relative;
+  z-index: 3;
+}
+
+.yuan_resume-grid {
+  display: grid;
+  grid-template-columns: 316px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.yuan_resume-aside {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.yuan_resume-main {
+  display: grid;
+  gap: 22px;
+}
+
+/* CARD */
+.yuan_resume-card {
+  background: var(--yuan_resume-paper);
+  border: 1px solid var(--yuan_resume-line);
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: 0 18px 40px -32px rgba(20, 35, 27, 0.45);
+}
+
+.yuan_resume-aside .yuan_resume-card {
+  padding: 22px 22px 24px;
+}
+
+/* SECTION TITLE */
+.yuan_resume-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--yuan_resume-line);
+}
+
+.yuan_resume-title i {
+  font-style: normal;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--yuan_resume-gold);
+}
+
+.yuan_resume-title h2 {
+  margin: 0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--yuan_resume-ink);
+}
+
+.yuan_resume-title small {
+  margin-left: auto;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--yuan_resume-muted);
+}
+
+/* SUMMARY */
+.yuan_resume-summary {
+  display: grid;
+  gap: 13px;
+}
+
+.yuan_resume-summary li {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 14px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #35473c;
+}
+
+.yuan_resume-summary li b {
+  color: var(--yuan_resume-green);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* EDUCATION */
+.yuan_resume-edu-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.yuan_resume-edu-head strong {
+  font-size: 16px;
+  color: var(--yuan_resume-ink);
+}
+
+.yuan_resume-edu-head span {
+  font-size: 12.5px;
+  color: var(--yuan_resume-muted);
+  letter-spacing: 0.04em;
+}
+
+.yuan_resume-edu-meta {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: #4a5a4f;
+  line-height: 1.8;
+}
+
+.yuan_resume-edu-list {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+  font-size: 13.8px;
+  line-height: 1.8;
+  color: #405146;
+}
+
+.yuan_resume-edu-list b {
+  color: var(--yuan_resume-green);
+}
+
+/* SKILLS */
+.yuan_resume-skill {
+  display: grid;
+  gap: 8px;
+  padding: 13px 0;
+  border-bottom: 1px dashed var(--yuan_resume-line);
+}
+
+.yuan_resume-skill:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.yuan_resume-skill:first-child {
+  padding-top: 0;
+}
+
+.yuan_resume-skill-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.yuan_resume-skill-head strong {
+  font-size: 14px;
+  color: var(--yuan_resume-ink);
+}
+
+.yuan_resume-skill-head em {
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(47, 122, 82, 0.12);
+  color: var(--yuan_resume-green-2);
+}
+
+.yuan_resume-skill p {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.75;
+  color: #55645a;
+}
+
+/* TAGS */
+.yuan_resume-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.yuan_resume-tag {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--yuan_resume-line);
+  background: #fbfaf4;
+  font-size: 12.5px;
+  color: #405146;
+}
+
+/* PROJECT */
+.yuan_resume-project + .yuan_resume-project {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--yuan_resume-line);
+}
+
+.yuan_resume-project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.yuan_resume-project-head h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--yuan_resume-ink);
+}
+
+.yuan_resume-project-head span {
+  font-size: 12.5px;
+  color: var(--yuan_resume-muted);
+}
+
+.yuan_resume-project-role {
+  margin-top: 6px;
+  font-size: 12.8px;
+  color: var(--yuan_resume-green-2);
+  letter-spacing: 0.02em;
+}
+
+.yuan_resume-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 11px 0 12px;
+}
+
+.yuan_resume-project-tags b {
+  font-weight: 500;
+  font-size: 11.8px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(31, 77, 54, 0.07);
+  color: var(--yuan_resume-green);
+}
+
+.yuan_resume-project ul {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.yuan_resume-project li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.7px;
+  line-height: 1.82;
+  color: #3c4d43;
+}
+
+.yuan_resume-project li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--yuan_resume-gold);
+}
+
+/* FLOW */
+.yuan_resume-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(31, 77, 54, 0.08), rgba(200, 163, 90, 0.1));
+  font-size: 12.5px;
+  color: var(--yuan_resume-green);
+}
+
+.yuan_resume-flow span {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.yuan_resume-flow i {
+  font-style: normal;
+  color: var(--yuan_resume-gold);
+}
+
+.yuan_resume-note-list {
+  display: grid;
+  gap: 10px;
+}
+
+.yuan_resume-note-list li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  font-size: 13.8px;
+  line-height: 1.8;
+  color: #3c4d43;
+}
+
+.yuan_resume-note-list b {
+  color: var(--yuan_resume-green);
+}
+
+/* HONORS */
+.yuan_resume-honor {
+  display: grid;
+  gap: 10px;
+}
+
+.yuan_resume-honor li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #45564b;
+}
+
+.yuan_resume-honor li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--yuan_resume-gold);
+  border-radius: 50%;
+}
+
+.yuan_resume-honor li b {
+  color: var(--yuan_resume-ink);
+}
+
+/* LINKS */
+.yuan_resume-links {
+  display: grid;
+  gap: 10px;
+}
+
+.yuan_resume-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--yuan_resume-line);
+  border-radius: 10px;
+  font-size: 12.8px;
+  color: #405146;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.yuan_resume-links a:hover {
+  border-color: var(--yuan_resume-green-2);
+  background: #f4f8f1;
+  transform: translateY(-1px);
+}
+
+/* QUOTE */
+.yuan_resume-quote {
+  padding: 22px 26px;
+  border-left: 3px solid var(--yuan_resume-gold);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(120deg, rgba(31, 77, 54, 0.06), rgba(255, 253, 248, 0.6));
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 15px;
+  line-height: 2;
+  color: #2f4136;
+}
+
+/* REVEAL */
+.yuan_resume-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.yuan_resume-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 980px) {
+  .yuan_resume-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .yuan_resume-aside {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .yuan_resume-aside .yuan_resume-card:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .yuan_resume-hero {
+    padding: 66px 0 60px;
+  }
+
+  .yuan_resume-name {
+    letter-spacing: 0.06em;
+  }
+
+  .yuan_resume-stats {
+    gap: 20px 26px;
+  }
+
+  .yuan_resume-card {
+    padding: 22px 18px;
+  }
+
+  .yuan_resume-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .yuan_resume-summary li,
+  .yuan_resume-note-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .yuan_resume-hero-foot {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yuan_resume-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* PRINT */
+@media print {
+  .yuan_resume-page {
+    background: #fff;
+  }
+
+  .yuan_resume-canvas,
+  .yuan_resume-hero::after,
+  .yuan_resume-print,
+  .yuan_site-header,
+  .yuan_site-footer {
+    display: none !important;
+  }
+
+  .yuan_resume-hero {
+    padding: 26px 0 22px;
+    background: #1f4d36 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .yuan_resume-body {
+    margin-top: 0;
+    padding: 18px 0;
+  }
+
+  .yuan_resume-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .yuan_resume-aside {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .yuan_resume-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .yuan_resume-project {
+    break-inside: avoid;
+  }
+}
