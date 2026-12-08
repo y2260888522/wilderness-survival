@@ -297,3 +297,105 @@ SELECT COUNT(*) AS yuan_total FROM yuan_tips;             -- 8 条
 | 时间 | 操作 | 说明 |
 | --- | --- | --- |
 | 2026-11-09 | 建库建表 + 插入测试数据 | 6 张业务表统一改为 yuan_ 前缀，字段同步改为 yuan_ 前缀；各表插入 8~10 条业务数据 |
+
+---
+
+## 2026-11-12 新增：RAG 知识库表（yuan_kb_files / yuan_kb_chunks）
+
+```sql
+CREATE TABLE yuan_kb_files (
+  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '知识库文件主键',
+  yuan_name VARCHAR(255) NOT NULL COMMENT '原始文件名',
+  yuan_file_type VARCHAR(16) NOT NULL COMMENT '文件类型：doc/docx/pdf/txt',
+  yuan_size INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '文件大小（字节）',
+  yuan_stored_name VARCHAR(255) NOT NULL COMMENT '服务器存储文件名',
+  yuan_char_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '解析字符数（不含空白）',
+  yuan_chunk_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '切分片段数',
+  yuan_status VARCHAR(20) NOT NULL DEFAULT 'parsed' COMMENT '解析状态：parsed/failed',
+  yuan_parser VARCHAR(40) NOT NULL DEFAULT '' COMMENT '解析器：txt/word-extractor/pdf-parse',
+  yuan_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '上传时间',
+  PRIMARY KEY (yuan_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='RAG 知识库文件';
+
+CREATE TABLE yuan_kb_chunks (
+  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '片段主键',
+  yuan_file_id INT UNSIGNED NOT NULL COMMENT '所属文件 ID',
+  yuan_chunk_index INT UNSIGNED NOT NULL COMMENT '片段序号（从 0 开始）',
+  yuan_content TEXT NOT NULL COMMENT '片段文本',
+  yuan_embedding LONGTEXT NULL COMMENT '文本向量（JSON 数组，BAAI/bge-m3 1024 维）',
+  yuan_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (yuan_id),
+  KEY yuan_idx_file (yuan_file_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='RAG 知识库文本片段与向量';
+```
+
+测试数据说明：知识库数据由上传接口真实生成，推荐重建方式为「建表 → 启动服务 → 在 kb.html 上传 `knowledge_base/` 下的两个 docx」，上传过程会自动写入文件记录、片段与向量。若仅需文本回放，可执行以下 INSERT（向量留空，检索会降级为关键词模式）：
+
+```sql
+INSERT INTO yuan_kb_files
+  (yuan_name, yuan_file_type, yuan_size, yuan_stored_name, yuan_char_count, yuan_chunk_count, yuan_status, yuan_parser)
+VALUES
+  ('荒野求生核心知识手册.docx', 'docx', 3587, 'manual-core.docx', 1308, 3, 'parsed', 'word-extractor'),
+  ('野外急救与求救手册.docx', 'docx', 3180, 'manual-firstaid.docx', 1130, 3, 'parsed', 'word-extractor');
+
+INSERT INTO yuan_kb_chunks (yuan_file_id, yuan_chunk_index, yuan_content, yuan_embedding) VALUES
+  (1, 0, '荒野求生核心知识手册\n适用对象：户外新手与课程实践者……', NULL),
+  (1, 1, '二、取火与用火\n1. 出发前准备两套独立火源……', NULL),
+  (1, 2, '四、方向辨识\n1. 太阳法……', NULL),
+  (2, 0, '野外急救与求救手册\n一、现场处置总原则……', NULL),
+  (2, 1, '三、中暑处置\n1. 先兆中暑……', NULL),
+  (2, 2, '七、心肺复苏与自动体外除颤器……', NULL);
+```
+---
+
+## 2026-11-19 新增：后台用户表（yuan_users）
+
+```sql
+CREATE TABLE yuan_users (
+  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '用户主键',
+  yuan_username VARCHAR(20) NOT NULL COMMENT '登录账号',
+  yuan_password VARCHAR(100) NOT NULL COMMENT 'bcrypt 密码哈希',
+  yuan_nickname VARCHAR(30) NOT NULL DEFAULT '' COMMENT '昵称',
+  yuan_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：admin/user',
+  yuan_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
+  PRIMARY KEY (yuan_id),
+  UNIQUE KEY yuan_uk_username (yuan_username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='后台用户表';
+```
+
+测试数据（密码均为 bcrypt cost=10 哈希，admin 明文密码 admin123，其余为 123456）：
+
+```sql
+INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('admin', '$2b$10$VN1O8lqENcXQnDM3SU7b8eXjMe1pgZhAYiWb1qSPbqz//hwzgFw.i', '管理员', 'admin');
+INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yangchanghong', '$2b$10$I5hSge/pGXO9lyMlpW4YYeKXE5Of7Q45J7.WRzVK7fNlJifqPEYHi', '杨长鉷', 'admin');
+INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan001', '$2b$10$HsOvzXVIG3Q1OYOe3RpW5OJRChhcQxE6djY7o1Wmn/u0XONncygmS', '徒步小林', 'user');
+INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan002', '$2b$10$Wt.xiMNq4KlcV0HJmFbg0OAGiK66cuV.VWUBUMi6nY2/HnoqQNTrO', '露营老陈', 'user');
+INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan003', '$2b$10$rRZRbC46vMgZLkn9IRFTsO3RlvlH4zAmlyniFHmLyw.yAsIeRdFDC', '山友阿杰', 'user');
+INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan004', '$2b$10$cz9.ZQAD8dLtaKAzFJOO6OsAgnBs8ynh9TFXiIB2VInCyHoku0FKW', '急救小苏', 'user');
+INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan005', '$2b$10$xSxTfkls5M44Z//tIN/bqeKRcIPQfmz5r./QlQOKzAbWt2oyIPiOG', '装备小周', 'user');
+INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan006', '$2b$10$FOtW/co0QzRlXT4c27bHuOdT9Ej2NojmFKo6TZoYXwWhN4GghwrTu', '求生小何', 'user');
+```
+
+说明：
+- 执行 `npm run init-db` 只会创建空表；再执行 `node scripts/initUsers.js` 可写入上述 8 个测试账号（重复执行不会覆盖已有账号）。
+- 新注册用户的密码由接口使用 `bcryptjs.hash(password, 10)` 生成，字段长度为 60 字符。
+---
+
+## 图片资源本地化（2026-12-08）
+
+课程要求静态资源全部本地，禁止 CDN 在线引用。原有封面图与装备图字段保存的是 `https://trae-api-cn.mchost.guru/...` 在线地址，已全部下载到 `frontend/images/covers/`，并按下列语句改为本地相对路径：
+
+```sql
+UPDATE yuan_articles SET yuan_cover_image = CONCAT('images/covers/article-', yuan_id, '.jpg');
+UPDATE yuan_gear SET yuan_image = CONCAT('images/covers/gear-', yuan_id, '.jpg');
+```
+
+本地文件与记录对应关系：
+
+| 表 | 字段 | 本地路径 | 数量 |
+| --- | --- | --- | --- |
+| `yuan_articles` | `yuan_cover_image` | `images/covers/article-{id}.jpg` | 10 |
+| `yuan_gear` | `yuan_image` | `images/covers/gear-{id}.jpg` | 8 |
+| 首页 hero | 内联样式 | `images/hero-forest.jpg` | 1 |
+
+按本文件重建数据库时，执行完 `seed.sql` 后再执行上述两条 UPDATE，即可得到与当前一致的本地图片路径。

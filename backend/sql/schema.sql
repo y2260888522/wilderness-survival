@@ -85,3 +85,38 @@ CREATE TABLE yuan_tips (
   yuan_level VARCHAR(20) NOT NULL COMMENT '重要程度：必知/建议/进阶',
   PRIMARY KEY (yuan_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='野外生存小贴士';
+
+CREATE TABLE yuan_kb_files (
+  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '知识库文件主键',
+  yuan_name VARCHAR(255) NOT NULL COMMENT '原始文件名',
+  yuan_file_type VARCHAR(16) NOT NULL COMMENT '文件类型：doc/docx/pdf/txt',
+  yuan_size INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '文件大小（字节）',
+  yuan_stored_name VARCHAR(255) NOT NULL COMMENT '服务器存储文件名',
+  yuan_char_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '解析字符数（不含空白）',
+  yuan_chunk_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '切分片段数',
+  yuan_status VARCHAR(20) NOT NULL DEFAULT 'parsed' COMMENT '解析状态：parsed/failed',
+  yuan_parser VARCHAR(40) NOT NULL DEFAULT '' COMMENT '解析器：txt/word-extractor/pdf-parse',
+  yuan_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '上传时间',
+  PRIMARY KEY (yuan_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='RAG 知识库文件';
+
+CREATE TABLE yuan_kb_chunks (
+  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '片段主键',
+  yuan_file_id INT UNSIGNED NOT NULL COMMENT '所属文件 ID',
+  yuan_chunk_index INT UNSIGNED NOT NULL COMMENT '片段序号（从 0 开始）',
+  yuan_content TEXT NOT NULL COMMENT '片段文本',
+  yuan_embedding LONGTEXT NULL COMMENT '文本向量（JSON 数组，BAAI/bge-m3 1024 维）',
+  yuan_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (yuan_id),
+  KEY yuan_idx_file (yuan_file_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='RAG 知识库文本片段与向量';
+CREATE TABLE yuan_users (
+  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '用户主键',
+  yuan_username VARCHAR(20) NOT NULL COMMENT '登录账号',
+  yuan_password VARCHAR(100) NOT NULL COMMENT 'bcrypt 密码哈希',
+  yuan_nickname VARCHAR(30) NOT NULL DEFAULT '' COMMENT '昵称',
+  yuan_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：admin/user',
+  yuan_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
+  PRIMARY KEY (yuan_id),
+  UNIQUE KEY yuan_uk_username (yuan_username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='后台用户表';

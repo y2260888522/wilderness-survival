@@ -349,3 +349,615 @@ Content-Type: application/json
 ```
 
 说明：接口使用请求中传入的用户名与密码在 `DB_HOST` / `DB_NAME` 指向的 MySQL 实例上发起真实连接，成功后返回数据库版本、库名与表清单；连接失败时返回 MySQL 原生错误码与原因，并同步输出到服务端控制台。
+---
+
+## 2026-11-12 新增：大模型对话接口（SiliconFlow）
+
+### 11. 大模型对话
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/ai/chat` |
+| HTTP 方法 | POST |
+| 请求参数 | JSON Body（二选一）：<br>`prompt`（字符串，自动补 system 提示词）<br>`messages`（数组，格式 `[{ "role": "system|user|assistant", "content": "..." }]`）<br>可选 `model`（默认取 `SILICONFLOW_MODEL`） |
+| 修改时间 | 2026-11-12 |
+
+请求示例：
+
+```json
+POST /api/ai/chat
+Content-Type: application/json
+
+{
+  "model": "deepseek-ai/DeepSeek-V4-Flash",
+  "messages": [
+    { "role": "system", "content": "你是一个有用的助手" },
+    { "role": "user", "content": "你好，请介绍一下你自己" }
+  ]
+}
+```
+
+响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "yuan_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "yuan_reply": "你好呀！很高兴认识你！我是你的智能助手……",
+    "yuan_usage": {
+      "prompt_tokens": 13,
+      "completion_tokens": 91,
+      "total_tokens": 104
+    }
+  }
+}
+```
+
+失败响应示例：
+
+```json
+{ "code": 400, "msg": "请输入 prompt（字符串）或 messages（数组）", "data": null }
+{ "code": 502, "msg": "大模型接口返回错误：……", "data": null }
+{ "code": 500, "msg": "未配置 SILICONFLOW_API_KEY，请在 backend/.env 中填写", "data": null }
+```
+
+说明：后端使用 `fetch` 调用 `https://api.siliconflow.cn/v1/chat/completions`，API Key 与模型名读取 `backend/.env` 中的 `SILICONFLOW_API_KEY`、`SILICONFLOW_MODEL`，不写入代码。服务端控制台会分别打印 `[大模型] 发送给大模型的数据：` 与 `[大模型] 从大模型接收到的数据：` 的完整 JSON。
+---
+
+## 2026-11-12 新增：RAG 知识库接口
+
+### 12. 知识库文件列表
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/kb/files` |
+| HTTP 方法 | GET |
+| 请求参数 | 无 |
+| 修改时间 | 2026-11-12 |
+
+响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "list": [
+      {
+        "yuan_id": 1,
+        "yuan_name": "荒野求生核心知识手册.docx",
+        "yuan_file_type": "docx",
+        "yuan_size": 3587,
+        "yuan_char_count": 1308,
+        "yuan_chunk_count": 3,
+        "yuan_status": "parsed",
+        "yuan_parser": "word-extractor",
+        "yuan_created_at": "2026-11-12T09:30:00.000Z"
+      }
+    ],
+    "total": 1
+  }
+}
+```
+
+### 13. 知识库文件上传与解析
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/kb/upload` |
+| HTTP 方法 | POST |
+| 请求参数 | `multipart/form-data`，字段名 `file`；支持 `.doc`、`.docx`、`.pdf`、`.txt`，单个文件不超过 10MB |
+| 修改时间 | 2026-11-12 |
+
+请求示例（curl）：
+
+```bash
+curl -X POST -F "file=@knowledge_base/荒野求生核心知识手册.docx" http://localhost:8325/api/kb/upload
+```
+
+成功响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "上传并解析成功",
+  "data": {
+    "yuan_id": 1,
+    "yuan_name": "荒野求生核心知识手册.docx",
+    "yuan_file_type": "docx",
+    "yuan_size": 3587,
+    "yuan_char_count": 1308,
+    "yuan_chunk_count": 3,
+    "yuan_embedded_count": 3,
+    "yuan_parser": "word-extractor"
+  }
+}
+```
+
+失败响应示例：
+
+```json
+{ "code": 400, "msg": "仅支持 doc、docx、pdf、txt 格式的文件", "data": null }
+{ "code": 400, "msg": "文件不能超过 10MB", "data": null }
+{ "code": 400, "msg": "文件中没有解析出可用文本，请检查文件内容", "data": null }
+{ "code": 500, "msg": "文件解析失败：……", "data": null }
+```
+
+说明：doc/docx 使用 `word-extractor` 解析，pdf 使用 `pdf-parse`，txt 直接按 UTF-8 读取；文本按约 520 字切分（重叠 80 字），调用 `BAAI/bge-m3` 生成 1024 维向量；向量化失败时仍保存文本，检索自动降级为关键词模式。
+
+### 14. 知识库文件删除
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/kb/files/:id` |
+| HTTP 方法 | DELETE |
+| 请求参数 | 路径参数 `id`：文件 ID，例如 `/api/kb/files/2` |
+| 修改时间 | 2026-11-12 |
+
+响应示例：
+
+```json
+{ "code": 0, "msg": "文件已删除", "data": { "yuan_id": 2, "yuan_name": "野外急救与求救手册.docx" } }
+```
+
+失败响应示例：
+
+```json
+{ "code": 400, "msg": "文件 id 不合法", "data": null }
+{ "code": 404, "msg": "知识库文件不存在", "data": null }
+```
+
+### 15. 基于知识库的问答（RAG）
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/kb/ask` |
+| HTTP 方法 | POST |
+| 请求参数 | JSON Body：`question`（必填，≤500 字）、`topK`（可选，默认 4，最大 8） |
+| 修改时间 | 2026-11-12 |
+
+请求示例：
+
+```json
+POST /api/kb/ask
+Content-Type: application/json
+
+{ "question": "在潮湿环境里没有打火机怎么生火？", "topK": 4 }
+```
+
+响应示例（节选）：
+
+```json
+{
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "yuan_answer": "根据知识库资料…… [资料1]",
+    "yuan_sources": [
+      {
+        "index": 1,
+        "file_id": 1,
+        "file_name": "荒野求生核心知识手册.docx",
+        "chunk_index": 1,
+        "score": 0.6378,
+        "content": "……"
+      }
+    ],
+    "yuan_mode": "embedding",
+    "yuan_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "yuan_usage": { "prompt_tokens": 1793, "completion_tokens": 260, "total_tokens": 2053 }
+  }
+}
+```
+
+失败响应示例：
+
+```json
+{ "code": 400, "msg": "请输入问题", "data": null }
+{ "code": 400, "msg": "知识库为空，请先上传知识库文件", "data": null }
+{ "code": 502, "msg": "知识库问答失败：……", "data": null }
+```
+
+说明：`yuan_mode` 为 `embedding` 表示向量检索，`keyword` 表示降级的关键词检索；服务端会打印检索命中片段、发送给大模型的完整提示词与模型返回内容。
+---
+
+## 2026-11-16 新增：商业评论情感分类接口
+
+### 16. 商业评论情感分析
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/review/analyze` |
+| HTTP 方法 | POST |
+| 请求参数 | `multipart/form-data`，字段名 `file`；支持 `.xlsx`、`.xls`，单个文件不超过 10MB，最多处理 100 条评论；表格需包含「评论内容」（或评价/内容/意见）列 |
+| 修改时间 | 2026-11-16 |
+
+请求示例（curl）：
+
+```bash
+curl -X POST -F "file=@review_data/商业评论数据1-智能手表.xlsx" http://localhost:8325/api/review/analyze
+```
+
+成功响应示例（节选）：
+
+```json
+{
+  "code": 0,
+  "msg": "评论分析完成",
+  "data": {
+    "yuan_file_name": "商业评论数据1-智能手表.xlsx",
+    "yuan_sheet_name": "评论数据",
+    "yuan_total": 20,
+    "yuan_counts": { "好评": 8, "中评": 6, "差评": 6 },
+    "yuan_results": [
+      {
+        "index": 1,
+        "content": "手表外观很有质感，续航能撑五天，运动记录也准，非常满意。",
+        "sentiment": "好评",
+        "reason": "认可外观、续航和运动记录"
+      }
+    ],
+    "yuan_highlights": [
+      { "index": 1, "tag": "好评", "content": "……", "reason": "……" }
+    ],
+    "yuan_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "yuan_usage": { "prompt_tokens": 1234, "completion_tokens": 560, "total_tokens": 1794 }
+  }
+}
+```
+
+失败响应示例：
+
+```json
+{ "code": 400, "msg": "请选择要上传的 Excel 文件（表单字段名 file）", "data": null }
+{ "code": 400, "msg": "仅支持 xlsx、xls 格式的 Excel 文件", "data": null }
+{ "code": 400, "msg": "未在 Excel 中识别到评论内容，请确认存在“评论内容”列", "data": null }
+{ "code": 500, "msg": "评论分析失败：……", "data": null }
+```
+
+说明：
+- 后端读取第一个工作表，自动识别表头中的评论列，逐条编号后一次性发送给大模型，要求模型严格返回 JSON。
+- 分类结果统一归一化为「好评 / 中评 / 差评」；模型漏返的条目按「中评」兜底处理。
+- 精选评论由后端从三类中各取前 2 条汇总；上传的临时 Excel 在分析结束后自动删除。
+- 服务端控制台打印 `[评论分析] 发送给大模型的数据：` 与 `[评论分析] 从大模型接收到的数据：` 的完整内容。
+---
+
+## 2026-11-16 新增：图像识别与语音识别接口
+
+### 17. 图像识别
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/vision/analyze` |
+| HTTP 方法 | POST |
+| 请求参数 | `multipart/form-data`，字段名 `image`；支持 jpg/jpeg/png/webp，不超过 5MB；模型 `Qwen/Qwen3-VL-30B-A3B-Instruct` |
+| 修改时间 | 2026-11-16 |
+
+请求示例：
+
+```bash
+curl -X POST -F "image=@photo.png" http://localhost:8325/api/vision/analyze
+```
+
+响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "图像识别完成",
+  "data": {
+    "yuan_file_name": "photo.png",
+    "yuan_scene": "山地户外露营场景",
+    "yuan_tags": ["帐篷", "山", "太阳"],
+    "yuan_risks": ["高温中暑", "紫外线伤害"],
+    "yuan_advice": "注意防晒，携带充足饮水，避免正午长时间暴露在阳光下。",
+    "yuan_reply": "{\"scene\":\"……\"}",
+    "yuan_model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+    "yuan_usage": { "total_tokens": 320 }
+  }
+}
+```
+
+失败响应示例：
+
+```json
+{ "code": 400, "msg": "仅支持 jpg、jpeg、png、webp 格式的图片", "data": null }
+{ "code": 400, "msg": "图片不能超过 5MB", "data": null }
+{ "code": 502, "msg": "图像识别失败：……", "data": null }
+```
+
+说明：图片转 Base64 Data URL 后与提示词一起发送给多模态模型，要求模型返回 JSON；控制台打印 `[图像识别] 发送给大模型的数据：`（隐藏完整 Base64）与 `[图像识别] 从大模型接收到的数据：`；临时图片在识别结束后删除。
+
+### 18. 语音识别
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/audio/transcribe` |
+| HTTP 方法 | POST |
+| 请求参数 | `multipart/form-data`，字段名 `audio`；支持 wav/mp3/m4a/webm/ogg/flac，不超过 10MB；模型 `FunAudioLLM/SenseVoiceSmall` |
+| 修改时间 | 2026-11-16 |
+
+请求示例：
+
+```bash
+curl -X POST -F "audio=@speech.wav" http://localhost:8325/api/audio/transcribe
+```
+
+响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "语音识别完成",
+  "data": {
+    "yuan_file_name": "speech.wav",
+    "yuan_text": "今天天气很好，我们准备去山里徒步，请记得带上饮用水和急救包。",
+    "yuan_language": "Chinese",
+    "yuan_seconds": 8,
+    "yuan_model": "FunAudioLLM/SenseVoiceSmall"
+  }
+}
+```
+
+失败响应示例：
+
+```json
+{ "code": 400, "msg": "仅支持 wav、mp3、m4a、webm、ogg、flac 格式的音频", "data": null }
+{ "code": 400, "msg": "音频不能超过 10MB", "data": null }
+{ "code": 502, "msg": "语音识别失败：……", "data": null }
+```
+
+说明：后端把音频以 multipart 转发到 SiliconFlow `/v1/audio/transcriptions`；控制台打印 `[语音识别] 发送给大模型的数据：`（模型、文件名、大小）与 `[语音识别] 从大模型接收到的数据：`；临时音频在识别结束后删除。
+---
+
+## 2026-11-19 新增：登录与注册接口
+
+### 19. 用户注册
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/auth/register` |
+| HTTP 方法 | POST |
+| 请求参数 | JSON Body：`username`（4-20 位字母/数字/下划线）、`password`（6-20 位且含字母和数字）、`confirmPassword`（可选，需与 password 一致）、`nickname`（可选，2-20 字） |
+| 修改时间 | 2026-11-19 |
+
+请求示例：
+
+```json
+POST /api/auth/register
+Content-Type: application/json
+
+{ "username": "testuser_02", "password": "abc12345", "confirmPassword": "abc12345", "nickname": "浏览器测试" }
+```
+
+成功响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "注册成功",
+  "data": {
+    "token": "eyJpZCI6MTA...（HMAC-SHA256 签名，7 天有效）",
+    "user": { "yuan_id": 10, "yuan_username": "testuser_02", "yuan_nickname": "浏览器测试", "yuan_role": "user", "yuan_created_at": "2026-11-19T08:00:00.000Z" }
+  }
+}
+```
+
+失败响应示例：
+
+```json
+{ "code": 400, "msg": "用户名需为 4-20 位字母、数字或下划线", "data": null }
+{ "code": 400, "msg": "密码需为 6-20 位，且同时包含字母和数字", "data": null }
+{ "code": 400, "msg": "两次输入的密码不一致", "data": null }
+{ "code": 409, "msg": "该用户名已被注册", "data": null }
+```
+
+说明：密码使用 `bcryptjs` 以 cost=10 生成哈希后写入 `yuan_users.yuan_password`，数据库中不保存明文。
+
+### 20. 用户登录
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/auth/login` |
+| HTTP 方法 | POST |
+| 请求参数 | JSON Body：`username`、`password` |
+| 修改时间 | 2026-11-19 |
+
+请求示例：
+
+```json
+{ "username": "admin", "password": "admin123" }
+```
+
+成功响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "登录成功",
+  "data": {
+    "token": "eyJpZCI6MS...",
+    "user": { "yuan_id": 1, "yuan_username": "admin", "yuan_nickname": "管理员", "yuan_role": "admin", "yuan_created_at": "2026-11-19T07:44:54.000Z" }
+  }
+}
+```
+
+失败响应示例：
+
+```json
+{ "code": 400, "msg": "请输入用户名", "data": null }
+{ "code": 401, "msg": "账号或密码错误", "data": null }
+```
+
+### 21. 获取当前登录用户
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/auth/me` |
+| HTTP 方法 | GET |
+| 请求参数 | 请求头 `Authorization: Bearer <token>` |
+| 修改时间 | 2026-11-19 |
+
+成功响应示例：
+
+```json
+{ "code": 0, "msg": "success", "data": { "user": { "yuan_id": 1, "yuan_username": "admin", "yuan_nickname": "管理员", "yuan_role": "admin" } } }
+```
+
+未登录响应示例：
+
+```json
+{ "code": 401, "msg": "未登录或登录已过期，请先登录", "data": null }
+```
+
+说明：token 由 `backend/utils/token.js` 使用 Node 内置 crypto 的 HMAC-SHA256 生成（`JWT_SECRET` 存于 `backend/.env`），有效期 7 天；`backend/middlewares/auth.js` 的 `yuan_requireAuth` 负责校验，后续后台管理接口全部挂载该中间件。
+---
+
+## 后台管理接口（2026-12-08 新增）
+
+> 全部接口均挂载 `yuan_requireAuth` 中间件，未登录或 token 失效统一返回 `{ "code": 401, "msg": "未登录或登录已过期，请先登录", "data": null }`。管理实体为文章、技能、用户三个。
+
+### 1. 仪表盘统计
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/admin/overview` |
+| HTTP 方法 | GET |
+| 请求参数 | 请求头 `Authorization: Bearer <token>` |
+| 修改时间 | 2026-12-08 |
+
+响应示例（节选）：
+
+```json
+{
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "totals": { "yuan_articles": 10, "yuan_skills": 8, "yuan_users": 12, "yuan_categories": 8, "yuan_gear": 8, "yuan_reads": 12110 },
+    "categories": [{ "yuan_name": "庇护所搭建", "yuan_count": 2 }],
+    "difficulties": [{ "yuan_name": "进阶", "yuan_count": 4 }],
+    "topArticles": [{ "yuan_title": "野外如何找到安全饮用水：从寻源到消毒", "yuan_read_count": 2180 }]
+  }
+}
+```
+
+### 2. 分类下拉列表
+
+| 项目 | 内容 |
+| --- | --- |
+| 接口路径 | `/api/admin/categories` |
+| HTTP 方法 | GET |
+| 请求参数 | 无 |
+| 修改时间 | 2026-12-08 |
+
+```json
+{ "code": 0, "msg": "success", "data": { "list": [{ "yuan_id": 1, "yuan_name": "水源获取" }] } }
+```
+
+### 3. 文章管理
+
+| 项目 | 内容 |
+| --- | --- |
+| 列表 | `GET /api/admin/articles?page=1&pageSize=8&keyword=水&categoryId=1` |
+| 详情 | `GET /api/admin/articles/10` |
+| 新增 | `POST /api/admin/articles` |
+| 修改 | `PUT /api/admin/articles/10` |
+| 删除 | `DELETE /api/admin/articles/10` |
+| 修改时间 | 2026-12-08 |
+
+新增/修改请求体示例：
+
+```json
+{
+  "categoryId": 1,
+  "title": "野外取水三原则",
+  "summary": "摘要文字，最多 300 字",
+  "content": "<p>正文 HTML</p>",
+  "coverImage": "images/placeholder.svg",
+  "author": "杨长鉷",
+  "readCount": 0,
+  "isFeatured": true,
+  "publishedAt": "2026-12-08T10:00"
+}
+```
+
+列表响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "success",
+  "data": {
+    "list": [{ "yuan_id": 10, "yuan_category_id": 3, "yuan_title": "营地选址的六个原则", "yuan_category_name": "庇护所搭建", "yuan_author": "陈岩", "yuan_read_count": 640, "yuan_is_featured": 0, "yuan_published_at": "2026-10-26T00:40:00.000Z" }],
+    "total": 10,
+    "page": 1,
+    "pageSize": 8
+  }
+}
+```
+
+校验失败示例：
+
+```json
+{ "code": 400, "msg": "标题至少 2 个字", "data": null }
+```
+
+### 4. 技能管理
+
+| 项目 | 内容 |
+| --- | --- |
+| 列表 | `GET /api/admin/skills?page=1&pageSize=8&keyword=镜&difficulty=进阶` |
+| 新增 | `POST /api/admin/skills` |
+| 修改 | `PUT /api/admin/skills/8` |
+| 删除 | `DELETE /api/admin/skills/8` |
+| 修改时间 | 2026-12-08 |
+
+请求体示例：
+
+```json
+{
+  "categoryId": 8,
+  "name": "信号镜求救",
+  "difficulty": "进阶",
+  "environment": "开阔山地，日照条件好",
+  "duration": "10 分钟",
+  "steps": "第一步……\n第二步……",
+  "caution": "不要直视反射光，避免伤眼"
+}
+```
+
+说明：`difficulty` 仅允许 `入门`、`进阶`、`高阶`。
+
+### 5. 用户管理
+
+| 项目 | 内容 |
+| --- | --- |
+| 列表 | `GET /api/admin/users?page=1&pageSize=8&keyword=test&role=user` |
+| 新增 | `POST /api/admin/users` |
+| 修改 | `PUT /api/admin/users/12` |
+| 删除 | `DELETE /api/admin/users/12` |
+| 修改时间 | 2026-12-08 |
+
+新增请求体示例：
+
+```json
+{ "username": "yang001", "password": "abc12345", "nickname": "杨长鉷", "role": "user" }
+```
+
+修改请求体示例（密码留空表示不修改）：
+
+```json
+{ "nickname": "杨长鉷", "role": "admin", "password": "" }
+```
+
+说明：密码使用 bcrypt 加密后入库；`yuan_role` 仅允许 `admin`、`user`；删除当前登录账号返回 `{ "code": 400, "msg": "不能删除当前登录的账号", "data": null }`。
+
+### 6. 实测记录（2026-12-08）
+
+- 未登录访问 `/api/admin/articles` 与 `/api/admin/skills`：HTTP 401。
+- 新增文章 → 列表出现新记录 → 修改标题 → 删除，四步均返回 `code=0`。
+- 按关键词搜索“后台测试”命中 1 条；分页第 1 页 8 条、共 10 条。
+- 提交缺标题/摘要的请求：HTTP 400。
+- 删除当前登录账号：HTTP 400，提示不能删除当前登录账号。

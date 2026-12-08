@@ -168,3 +168,11 @@ INSERT INTO yuan_tips (yuan_id, yuan_title, yuan_content, yuan_scene, yuan_level
 (6, '隔湿比保暖更重要', '身体与地面之间铺够干燥枝叶，比多穿一件外套更能防止失温。', '露营过夜', '建议'),
 (7, '留下面包屑', '行进中折枝、堆石做标记，返程时能大幅降低迷路概率。', '密林行进', '建议'),
 (8, '装备分三份', '火源、饮水与急救用品各准备两份，分别放在背包、腰包和衣物口袋。', '长途穿越', '进阶');
+
+-- ============================================================
+-- 2026-12-08：图片资源本地化
+-- 原封面/装备图使用在线图片地址（CDN），不符合"静态资源全部本地"的要求。
+-- 已下载到 frontend/images/covers/，此处统一改为本地相对路径。
+-- ============================================================
+UPDATE yuan_articles SET yuan_cover_image = CONCAT('images/covers/article-', yuan_id, '.jpg');
+UPDATE yuan_gear SET yuan_image = CONCAT('images/covers/gear-', yuan_id, '.jpg');
