@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supabase AI 聊天 | 荒野求生科普站</title>
+  <meta name="description" content="前端直连 Supabase Edge Function，由 Edge Function 调用 SiliconFlow 大模型，聊天记录写入 Supabase 数据表。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="yuan_site-header">
+    <div class="yuan_container yuan_header-inner">
+      <a class="yuan_brand" href="index.html">
+        <span class="yuan_brand-mark" data-icon="mountain"></span>
+        <span class="yuan_brand-text">荒野求生<em>科普站</em></span>
+      </a>
+      <nav class="yuan_nav" id="siteNav" aria-label="主导航"></nav>
+      <button class="yuan_nav-toggle" id="navToggle" type="button" aria-label="打开导航">
+        <span data-icon="menu"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="yuan_page-hero">
+      <div class="yuan_container yuan_page-hero-inner">
+        <div class="yuan_breadcrumb">
+          <a href="index.html">首页</a>
+          <span data-icon="chevronRight"></span>
+          <span>Supabase AI 聊天</span>
+        </div>
+        <h1>Supabase AI 聊天</h1>
+        <p>页面不直接接触 API Key：浏览器请求 Supabase Edge Function，由 Edge Function 从数据库读取配置并调用 SiliconFlow 大模型，对话记录写入 yuan_ai_chat_messages。</p>
+        <p class="yuan_api-link">本页接口：<a href="https://rmyuxqmijhkozmgqzsbj.supabase.co/functions/v1/yuan-ai-chat" target="_blank" rel="noopener">Edge Function · yuan-ai-chat</a></p>
+      </div>
+    </section>
+
+    <section class="yuan_section">
+      <div class="yuan_container yuan_ai-layout">
+        <div class="yuan_ai-card">
+          <div class="yuan_chat-bar">
+            <div class="yuan_chat-session">
+              <span class="yuan_chat-dot"></span>
+              <span>会话：<code id="chatSessionId">—</code></span>
+            </div>
+            <div class="yuan_chat-actions">
+              <span class="yuan_chat-status" id="chatStatus">正在加载历史…</span>
+              <button class="yuan_chip" type="button" id="chatNew">新会话</button>
+              <button class="yuan_chip" type="button" id="chatReload">重载历史</button>
+            </div>
+          </div>
+
+          <div class="yuan_ai-thread" id="chatThread"></div>
+
+          <form class="yuan_ai-form" id="chatForm">
+            <textarea id="chatPrompt" rows="3" placeholder="例如：在野外迷路时，第一步应该做什么？" required></textarea>
+            <div class="yuan_ai-actions">
+              <span class="yuan_ai-hint">Enter 发送 · Shift + Enter 换行</span>
+              <button class="yuan_btn yuan_btn-primary" type="submit" id="chatSubmit">发送 <span data-icon="arrow"></span></button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="yuan_ai-aside">
+          <h2>调用链路</h2>
+          <p>浏览器 → Supabase Edge Function（yuan-ai-chat）→ SiliconFlow 大模型 → 消息写入 Supabase。</p>
+          <ul class="yuan_db-notes">
+            <li><code>POST /functions/v1/yuan-ai-chat</code>：发送 messages，返回模型回复。</li>
+            <li><code>GET /functions/v1/yuan-ai-chat?sessionId=…</code>：读取该会话历史。</li>
+            <li>API Key 保存在 <code>public.yuan_ai_config</code>，表已开启 RLS 并撤销 anon 权限，只有 Edge Function 的 service_role 可读。</li>
+          </ul>
+
+          <h3>请求示例</h3>
+          <pre><code>POST /functions/v1/yuan-ai-chat
+Authorization: Bearer &lt;anon key&gt;
+Content-Type: application/json
+
+{
+  "sessionId": "yuan-xxx",
+  "messages": [
+    { "role": "system", "content": "…" },
+    { "role": "user", "content": "…" }
+  ]
+}</code></pre>
+
+          <h3>可以这样问</h3>
+          <div class="yuan_ai-samples" id="chatSamples">
+            <button type="button" class="yuan_chip" data-prompt="没有打火机，如何在潮湿环境里生火？">潮湿环境生火</button>
+            <button type="button" class="yuan_chip" data-prompt="野外如何判断水源是否安全可饮？">判断水源</button>
+            <button type="button" class="yuan_chip" data-prompt="只有一件外套，如何在低温夜里保持体温？">低温保暖</button>
+            <button type="button" class="yuan_chip" data-prompt="没有指南针，怎样用太阳和影子判断方向？">判断方向</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="yuan_site-footer">
+    <div class="yuan_container yuan_footer-inner">
+      <div>
+        <div class="yuan_footer-brand">
+          <span class="yuan_brand-mark" data-icon="mountain"></span>
+          荒野求生科普站
+        </div>
+        <p class="yuan_footer-desc">以公开的野外生存与急救知识为基础，为户外新手提供可执行、可复习的科普内容。</p>
+        <p class="yuan_footer-author">姓名：杨长鉷<span>　学号：24001010228</span></p>
+      </div>
+      <div class="yuan_footer-links">
+        <div class="yuan_footer-col">
+          <h5>学习</h5>
+          <a href="knowledge.html">知识库</a>
+          <a href="skills.html">求生技能</a>
+          <a href="quiz.html">求生自测</a>
+        </div>
+        <div class="yuan_footer-col">
+          <h5>准备</h5>
+          <a href="gear.html">装备清单</a>
+          <a href="ai.html">AI 问答</a>
+          <a href="supabase-chat.html">Supabase 聊天</a>
+        </div>
+        <div class="yuan_footer-col">
+          <h5>数据</h5>
+          <a href="news.html">AI 新闻</a>
+          <a href="kb.html">RAG 知识库</a>
+          <a href="database.html">数据库测试</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/supabase-chat.js"></script>
+</body>
+</html>

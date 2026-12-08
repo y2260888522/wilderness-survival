@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 求生问答 | 荒野求生科普站</title>
+  <meta name="description" content="接入 SiliconFlow 大模型接口，向 AI 提问荒野求生相关问题，收发数据同步打印到控制台。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="yuan_site-header">
+    <div class="yuan_container yuan_header-inner">
+      <a class="yuan_brand" href="index.html">
+        <span class="yuan_brand-mark" data-icon="mountain"></span>
+        <span class="yuan_brand-text">荒野求生<em>科普站</em></span>
+      </a>
+      <nav class="yuan_nav" id="siteNav" aria-label="主导航"></nav>
+      <button class="yuan_nav-toggle" id="navToggle" type="button" aria-label="打开导航">
+        <span data-icon="menu"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="yuan_page-hero">
+      <div class="yuan_container yuan_page-hero-inner">
+        <div class="yuan_breadcrumb">
+          <a href="index.html">首页</a>
+          <span data-icon="chevronRight"></span>
+          <span>AI 问答</span>
+        </div>
+        <h1>AI 求生问答</h1>
+        <p>后端已接入 SiliconFlow 大模型接口（deepseek-ai/DeepSeek-V4-Flash），提问后由 AI 给出建议。发送给大模型的数据与接收到的数据会同时输出到浏览器控制台和服务端控制台。</p>
+        <p class="yuan_api-link">本页接口：<a href="/api/ai/chat" target="_blank" rel="noopener">POST /api/ai/chat</a></p>
+      </div>
+    </section>
+
+    <section class="yuan_section">
+      <div class="yuan_container yuan_ai-layout">
+        <div class="yuan_ai-card">
+          <div class="yuan_ai-thread" id="aiThread">
+            <div class="yuan_ai-msg yuan_ai-assistant">
+              <span class="yuan_ai-role">AI 助手</span>
+              <div class="yuan_ai-bubble">你好，我是荒野求生科普助手。可以问我取火、找水、庇护所、方向辨识和求救的问题。回答仅供参考，真实环境请优先联系当地救援。</div>
+            </div>
+          </div>
+
+          <form class="yuan_ai-form" id="aiForm">
+            <textarea id="aiPrompt" rows="3" placeholder="例如：在山里迷路了，应该怎么做？" required>在山里迷路了，应该怎么做？</textarea>
+            <div class="yuan_ai-actions">
+              <span class="yuan_ai-hint">Enter 发送 · Shift + Enter 换行</span>
+              <button class="yuan_btn yuan_btn-primary" type="submit" id="aiSubmit">发送 <span data-icon="arrow"></span></button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="yuan_ai-aside">
+          <h2>调试信息</h2>
+          <p>每次提问都会在浏览器控制台打印两组数据：</p>
+          <ul class="yuan_db-notes">
+            <li><code>[大模型] 发送的数据</code>：提交给后端接口的 messages 内容。</li>
+            <li><code>[大模型] 接收的数据</code>：后端返回的模型名称、回复内容与 token 用量。</li>
+          </ul>
+
+          <h3>接口说明</h3>
+          <pre><code>POST /api/ai/chat
+Content-Type: application/json
+
+{
+  "messages": [
+    { "role": "system", "content": "..." },
+    { "role": "user", "content": "..." }
+  ]
+}</code></pre>
+
+          <h3>可以这样问</h3>
+          <div class="yuan_ai-samples" id="aiSamples">
+            <button type="button" class="yuan_chip" data-prompt="没有打火机，如何在潮湿环境里生火？">潮湿环境生火</button>
+            <button type="button" class="yuan_chip" data-prompt="野外如何判断水源是否安全可饮？">判断水源</button>
+            <button type="button" class="yuan_chip" data-prompt="只有一件外套，如何在低温夜里保持体温？">低温保暖</button>
+            <button type="button" class="yuan_chip" data-prompt="没有指南针，怎样用太阳和影子判断方向？">判断方向</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="yuan_site-footer">
+    <div class="yuan_container yuan_footer-inner">
+      <div>
+        <div class="yuan_footer-brand">
+          <span class="yuan_brand-mark" data-icon="mountain"></span>
+          荒野求生科普站
+        </div>
+        <p class="yuan_footer-desc">以公开的野外生存与急救知识为基础，为户外新手提供可执行、可复习的科普内容。</p>
+        <p class="yuan_footer-author">姓名：杨长鉷<span>　学号：24001010228</span></p>
+      </div>
+      <div class="yuan_footer-links">
+        <div class="yuan_footer-col">
+          <h5>学习</h5>
+          <a href="knowledge.html">知识库</a>
+          <a href="skills.html">求生技能</a>
+          <a href="quiz.html">求生自测</a>
+        </div>
+        <div class="yuan_footer-col">
+          <h5>准备</h5>
+          <a href="gear.html">装备清单</a>
+          <a href="ai.html">AI 问答</a>
+          <a href="database.html">数据库测试</a>
+        </div>
+        <div class="yuan_footer-col yuan_footer-api">
+          <h5>后端接口</h5>
+          <a href="/api/health" target="_blank" rel="noopener">/api/health</a>
+          <a href="/api/stats" target="_blank" rel="noopener">/api/stats</a>
+          <a href="/api/categories" target="_blank" rel="noopener">/api/categories</a>
+          <a href="/api/articles" target="_blank" rel="noopener">/api/articles</a>
+          <a href="/api/articles/1" target="_blank" rel="noopener">/api/articles/1</a>
+          <a href="/api/skills" target="_blank" rel="noopener">/api/skills</a>
+          <a href="/api/gear" target="_blank" rel="noopener">/api/gear</a>
+          <a href="/api/quiz" target="_blank" rel="noopener">/api/quiz</a>
+          <a href="/api/tips" target="_blank" rel="noopener">/api/tips</a>
+          <a href="/api/ai/chat" target="_blank" rel="noopener">/api/ai/chat</a>
+        </div>
+      </div>
+      <p class="yuan_disclaimer">本站内容仅用于科普与课程实践，不替代专业培训。真实荒野环境请跟随专业领队行动；遇险请第一时间联系当地救援（中国境内可拨打 110 或 119）。</p>
+    </div>
+    <div class="yuan_container yuan_copyright">© <span id="currentYear">2026</span> 荒野求生科普站 · 杨长鉷 24001010228 · 课程实践项目</div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/ai.js"></script>
+  <script>
+    document.querySelectorAll('[data-icon]').forEach(function (yuan_node) {
+      yuan_node.innerHTML = window.yuan_survival.icon(yuan_node.getAttribute('data-icon'));
+    });
+  </script>
+</body>
+</html>
