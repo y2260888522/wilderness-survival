@@ -6,4 +6,6 @@ backend/.env
 *.log
 .DS_Store
 .screenshots/
+.trae/
 .trae-html-share-packages/
+backend/uploads/
