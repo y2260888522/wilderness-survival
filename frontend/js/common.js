@@ -1,6 +1,100 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
 /* 公共脚本：图标、接口请求、格式化与导航交互 */
 (function () {
+  /* 统一导航配置：所有页面共用，避免各页导航不一致 */
+  const yuan_NAV_CONFIG = [
+    { label: '首页', href: 'index.html' },
+    {
+      label: '知识内容',
+      children: [
+        { label: '科普知识库', href: 'knowledge.html' },
+        { label: '求生技能', href: 'skills.html' },
+        { label: '装备清单', href: 'gear.html' },
+        { label: '求生自测', href: 'quiz.html' }
+      ]
+    },
+    {
+      label: 'AI 能力',
+      children: [
+        { label: 'AI 问答', href: 'ai.html' },
+        { label: 'RAG 知识库', href: 'kb.html' },
+        { label: '评论分析', href: 'review.html' },
+        { label: '图像识别', href: 'vision.html' },
+        { label: '语音识别', href: 'speech.html' },
+        { label: 'Supabase 聊天', href: 'supabase-chat.html' },
+        { label: 'AI 新闻', href: 'news.html' }
+      ]
+    },
+    {
+      label: '我的',
+      children: [
+        { label: '个人中心', href: 'profile.html' },
+        { label: '个人简历', href: 'resume.html' },
+        { label: '后台管理', href: 'admin.html' },
+        { label: '登录 / 注册', href: 'login.html' }
+      ]
+    }
+  ];
+
+  function yuan_currentPage() {
+    const yuan_file = window.location.pathname.split('/').pop() || 'index.html';
+    return yuan_file === '' ? 'index.html' : yuan_file;
+  }
+
+  function yuan_renderNav() {
+    const yuan_nav = document.getElementById('siteNav');
+    if (!yuan_nav || yuan_nav.dataset.yuanRendered === 'true') return;
+
+    const yuan_current = yuan_currentPage();
+    const yuan_html = yuan_NAV_CONFIG.map((yuan_item) => {
+      if (!yuan_item.children) {
+        const yuan_active = yuan_item.href === yuan_current ? ' class="yuan_active"' : '';
+        return `<a href="${yuan_item.href}"${yuan_active}>${yuan_item.label}</a>`;
+      }
+
+      const yuan_hasActive = yuan_item.children.some((yuan_child) => yuan_child.href === yuan_current);
+      const yuan_items = yuan_item.children.map((yuan_child) => {
+        const yuan_active = yuan_child.href === yuan_current ? ' class="yuan_active"' : '';
+        return `<a href="${yuan_child.href}"${yuan_active}>${yuan_child.label}</a>`;
+      }).join('');
+
+      return `<div class="yuan_nav-group${yuan_hasActive ? ' is-active' : ''}">
+        <button type="button" class="yuan_nav-grouptitle" aria-haspopup="true" aria-expanded="false">${yuan_item.label}<span class="yuan_nav-caret" aria-hidden="true"></span></button>
+        <div class="yuan_nav-menu">${yuan_items}</div>
+      </div>`;
+    }).join('');
+
+    yuan_nav.innerHTML = yuan_html;
+    yuan_nav.dataset.yuanRendered = 'true';
+
+    yuan_nav.querySelectorAll('.yuan_nav-group').forEach((yuan_group) => {
+      const yuan_btn = yuan_group.querySelector('.yuan_nav-grouptitle');
+
+      yuan_btn.addEventListener('click', (yuan_event) => {
+        yuan_event.preventDefault();
+        const yuan_opened = yuan_group.classList.contains('is-open');
+        yuan_nav.querySelectorAll('.yuan_nav-group.is-open').forEach((yuan_other) => {
+          yuan_other.classList.remove('is-open');
+          yuan_other.querySelector('.yuan_nav-grouptitle').setAttribute('aria-expanded', 'false');
+        });
+        if (!yuan_opened) {
+          yuan_group.classList.add('is-open');
+          yuan_btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    document.addEventListener('click', (yuan_event) => {
+      if (yuan_nav.contains(yuan_event.target)) return;
+      yuan_nav.querySelectorAll('.yuan_nav-group.is-open').forEach((yuan_group) => {
+        yuan_group.classList.remove('is-open');
+        yuan_group.querySelector('.yuan_nav-grouptitle').setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  yuan_renderNav();
+
   const yuan_ICONS = {
     mountain: '<path d="M3 20h18L14.5 8l-2.6 5-2.4-4L3 20z"/><path d="M10.9 9.2l1 1.9"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
@@ -203,4 +297,40 @@
   };
 
   yuan_initNav();
+})();
+
+/* 登录状态入口：已登录显示昵称与退出，未登录显示登录 */
+(function () {
+  const yuan_authNav = document.getElementById('siteNav');
+  if (!yuan_authNav || document.body.dataset.yuanAuthPage === 'true') return;
+
+  const yuan_token = localStorage.getItem('yuan_token');
+  let yuan_user = null;
+  try {
+    yuan_user = JSON.parse(localStorage.getItem('yuan_user') || 'null');
+  } catch (yuan_error) {
+    yuan_user = null;
+  }
+
+  const yuan_link = document.createElement('a');
+  yuan_link.id = 'yuanNavAuth';
+
+  if (yuan_token && yuan_user) {
+    yuan_link.href = '#';
+    yuan_link.className = 'yuan_nav-auth';
+    yuan_link.textContent = `${yuan_user.yuan_nickname || yuan_user.yuan_username} · 退出`;
+    yuan_link.addEventListener('click', (yuan_event) => {
+      yuan_event.preventDefault();
+      localStorage.removeItem('yuan_token');
+      localStorage.removeItem('yuan_user');
+      window.location.reload();
+    });
+    console.log('[登录状态] 当前登录用户：', yuan_user);
+  } else {
+    yuan_link.href = 'login.html';
+    yuan_link.className = 'yuan_nav-auth';
+    yuan_link.textContent = '登录';
+  }
+
+  yuan_authNav.appendChild(yuan_link);
 })();

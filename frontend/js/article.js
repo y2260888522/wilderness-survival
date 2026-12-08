@@ -20,6 +20,42 @@
     yuan_coverNode.style.display = 'none';
   }
 
+  function yuan_initFavorite(yuan_articleId) {
+    const yuan_favBtn = document.getElementById('articleFav');
+    if (!yuan_favBtn || !yuan_articleId) return;
+
+    const yuan_KEY = 'yuan_favorites';
+    const yuan_read = () => {
+      try {
+        const yuan_list = JSON.parse(localStorage.getItem(yuan_KEY) || '[]');
+        return Array.isArray(yuan_list) ? yuan_list.map(Number) : [];
+      } catch (yuan_error) {
+        return [];
+      }
+    };
+
+    const yuan_paint = () => {
+      const yuan_saved = yuan_read().includes(Number(yuan_articleId));
+      yuan_favBtn.textContent = yuan_saved ? '已收藏 · 点击取消' : '收藏这篇文章';
+      yuan_favBtn.classList.toggle('is-saved', yuan_saved);
+    };
+
+    yuan_favBtn.hidden = false;
+    yuan_paint();
+
+    yuan_favBtn.addEventListener('click', () => {
+      const yuan_list = yuan_read();
+      const yuan_idNum = Number(yuan_articleId);
+      const yuan_next = yuan_list.includes(yuan_idNum)
+        ? yuan_list.filter((yuan_item) => yuan_item !== yuan_idNum)
+        : [...yuan_list, yuan_idNum];
+
+      localStorage.setItem(yuan_KEY, JSON.stringify(yuan_next));
+      yuan_paint();
+      console.log('[文章详情] 收藏列表更新：', yuan_next);
+    });
+  }
+
   async function yuan_init() {
     if (!yuan_id) {
       yuan_showError('缺少文章编号');
@@ -44,6 +80,8 @@
       }
 
       yuan_contentNode.innerHTML = yuan_article.yuan_content;
+
+      yuan_initFavorite(yuan_article.yuan_id);
 
       if (yuan_article.yuan_related && yuan_article.yuan_related.length) {
         yuan_relatedSection.hidden = false;

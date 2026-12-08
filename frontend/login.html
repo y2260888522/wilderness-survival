@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 | 荒野求生科普站</title>
+  <meta name="description" content="登录荒野求生科普站后台，管理知识库、装备与评论数据。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-yuan-auth-page="true">
+  <header class="yuan_site-header">
+    <div class="yuan_container yuan_header-inner">
+      <a class="yuan_brand" href="index.html">
+        <span class="yuan_brand-mark" data-icon="mountain"></span>
+        <span class="yuan_brand-text">荒野求生<em>科普站</em></span>
+      </a>
+      <nav class="yuan_nav" id="siteNav" aria-label="主导航"></nav>
+      <button class="yuan_nav-toggle" id="navToggle" type="button" aria-label="打开导航">
+        <span data-icon="menu"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="yuan_auth-page">
+    <div class="yuan_auth-card">
+      <h1>登录</h1>
+      <p class="yuan_auth-sub">登录后可管理知识库、装备与评论数据。</p>
+
+      <form id="loginForm" novalidate>
+        <div class="yuan_form-group">
+          <label for="loginUsername">用户名</label>
+          <input type="text" id="loginUsername" name="username" autocomplete="username" placeholder="4-20 位字母、数字或下划线" required>
+        </div>
+        <div class="yuan_form-group">
+          <label for="loginPassword">密码</label>
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="请输入密码" required>
+        </div>
+        <p class="yuan_form-error" id="loginError" role="alert" hidden></p>
+        <button class="yuan_btn yuan_btn-primary yuan_auth-submit" type="submit" id="loginSubmit">登录</button>
+      </form>
+
+      <p class="yuan_auth-switch">还没有账号？<a href="register.html">立即注册</a></p>
+      <div class="yuan_auth-demo">
+        <strong>测试账号</strong>
+        <span>管理员：admin / admin123</span>
+        <span>普通用户：yuan001 / 123456</span>
+      </div>
+      <p class="yuan_auth-back"><a href="index.html">← 返回首页</a></p>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+  <script>
+    document.querySelectorAll('[data-icon]').forEach(function (yuan_node) {
+      yuan_node.innerHTML = window.yuan_survival.icon(yuan_node.getAttribute('data-icon'));
+    });
+  </script>
+</body>
+</html>

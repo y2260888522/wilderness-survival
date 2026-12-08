@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 | 荒野求生科普站</title>
+  <meta name="description" content="注册荒野求生科普站账号，密码使用 bcrypt 加密存储。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-yuan-auth-page="true">
+  <header class="yuan_site-header">
+    <div class="yuan_container yuan_header-inner">
+      <a class="yuan_brand" href="index.html">
+        <span class="yuan_brand-mark" data-icon="mountain"></span>
+        <span class="yuan_brand-text">荒野求生<em>科普站</em></span>
+      </a>
+      <nav class="yuan_nav" id="siteNav" aria-label="主导航"></nav>
+      <button class="yuan_nav-toggle" id="navToggle" type="button" aria-label="打开导航">
+        <span data-icon="menu"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="yuan_auth-page">
+    <div class="yuan_auth-card">
+      <h1>注册账号</h1>
+      <p class="yuan_auth-sub">密码将以 bcrypt 哈希形式保存，不会存储明文。</p>
+
+      <form id="registerForm" novalidate>
+        <div class="yuan_form-group">
+          <label for="regUsername">用户名 <i>*</i></label>
+          <input type="text" id="regUsername" name="username" autocomplete="username" placeholder="4-20 位字母、数字或下划线" required>
+          <small>登录时使用，注册后不可修改。</small>
+        </div>
+        <div class="yuan_form-group">
+          <label for="regNickname">昵称</label>
+          <input type="text" id="regNickname" name="nickname" autocomplete="nickname" placeholder="选填，2-20 个字符">
+        </div>
+        <div class="yuan_form-group">
+          <label for="regPassword">密码 <i>*</i></label>
+          <input type="password" id="regPassword" name="password" autocomplete="new-password" placeholder="6-20 位，需包含字母和数字" required>
+        </div>
+        <div class="yuan_form-group">
+          <label for="regConfirm">确认密码 <i>*</i></label>
+          <input type="password" id="regConfirm" name="confirmPassword" autocomplete="new-password" placeholder="再次输入密码" required>
+        </div>
+        <p class="yuan_form-error" id="registerError" role="alert" hidden></p>
+        <button class="yuan_btn yuan_btn-primary yuan_auth-submit" type="submit" id="registerSubmit">注册并登录</button>
+      </form>
+
+      <p class="yuan_auth-switch">已有账号？<a href="login.html">返回登录</a></p>
+      <p class="yuan_auth-back"><a href="index.html">← 返回首页</a></p>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+  <script>
+    document.querySelectorAll('[data-icon]').forEach(function (yuan_node) {
+      yuan_node.innerHTML = window.yuan_survival.icon(yuan_node.getAttribute('data-icon'));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="封面占位图">
+  <!-- 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash -->
+  <rect width="640" height="360" fill="#eef2e8"/>
+  <path d="M0 300 L150 170 L250 250 L340 150 L470 280 L640 190 L640 360 L0 360 Z" fill="#cfe0d2"/>
+  <path d="M0 330 L120 240 L230 310 L330 220 L460 320 L640 250 L640 360 L0 360 Z" fill="#a9c9b4"/>
+  <circle cx="516" cy="92" r="34" fill="#e4d6b4"/>
+  <text x="320" y="196" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#456152">封面占位图</text>
+</svg>
