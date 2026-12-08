@@ -30,7 +30,7 @@ async function yuan_main() {
   await yuan_connection.query(yuan_schema);
   await yuan_connection.query(yuan_seed);
 
-  const yuan_tables = ['yuan_categories', 'yuan_articles', 'yuan_skills', 'yuan_gear', 'yuan_quiz_questions', 'yuan_tips'];
+  const yuan_tables = ['yuan_categories', 'yuan_articles', 'yuan_skills', 'yuan_gear', 'yuan_quiz_questions', 'yuan_tips', 'yuan_kb_files', 'yuan_kb_chunks', 'yuan_users'];
   for (const yuan_table of yuan_tables) {
     const [yuan_rows] = await yuan_connection.query(`SELECT COUNT(*) AS yuan_total FROM \`${yuan_table}\``);
     console.log(`${yuan_table}: ${yuan_rows[0].yuan_total} 条`);
