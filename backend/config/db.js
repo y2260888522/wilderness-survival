@@ -1,10 +1,10 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
-const yuan_path = require('path');
-const yuan_mysql = require('mysql2/promise');
+const yang_path = require('path');
+const yang_mysql = require('mysql2/promise');
 
-require('dotenv').config({ path: yuan_path.join(__dirname, '..', '.env') });
+require('dotenv').config({ path: yang_path.join(__dirname, '..', '.env') });
 
-const yuan_pool = yuan_mysql.createPool({
+const yang_pool = yang_mysql.createPool({
   host: process.env.DB_HOST || '127.0.0.1',
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
@@ -15,4 +15,4 @@ const yuan_pool = yuan_mysql.createPool({
   charset: 'utf8mb4_unicode_ci'
 });
 
-module.exports = yuan_pool;
+module.exports = yang_pool;

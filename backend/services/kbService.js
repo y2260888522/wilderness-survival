@@ -1,161 +1,161 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
 /* 知识库服务：文档解析、文本切分、向量化与相关性检索 */
-const yuan_fs = require('fs/promises');
-const yuan_WordExtractor = require('word-extractor');
-const yuan_pdfParse = require('pdf-parse');
-const { yuan_createEmbeddings } = require('./llmService');
+const yang_fs = require('fs/promises');
+const yang_WordExtractor = require('word-extractor');
+const yang_pdfParse = require('pdf-parse');
+const { yang_createEmbeddings } = require('./llmService');
 
-const yuan_ALLOWED_EXT = ['.doc', '.docx', '.pdf', '.txt'];
-const yuan_CHUNK_SIZE = 520;
-const yuan_CHUNK_OVERLAP = 80;
-const yuan_EMBED_BATCH = 16;
+const yang_ALLOWED_EXT = ['.doc', '.docx', '.pdf', '.txt'];
+const yang_CHUNK_SIZE = 520;
+const yang_CHUNK_OVERLAP = 80;
+const yang_EMBED_BATCH = 16;
 
-async function yuan_parseFile(yuan_filePath, yuan_ext) {
-  if (yuan_ext === '.txt') {
-    const yuan_text = await yuan_fs.readFile(yuan_filePath, 'utf8');
-    return { yuan_text, yuan_parser: 'txt' };
+async function yang_parseFile(yang_filePath, yang_ext) {
+  if (yang_ext === '.txt') {
+    const yang_text = await yang_fs.readFile(yang_filePath, 'utf8');
+    return { yang_text, yang_parser: 'txt' };
   }
 
-  if (yuan_ext === '.doc' || yuan_ext === '.docx') {
-    const yuan_extractor = new yuan_WordExtractor();
-    const yuan_doc = await yuan_extractor.extract(yuan_filePath);
-    return { yuan_text: yuan_doc.getBody(), yuan_parser: 'word-extractor' };
+  if (yang_ext === '.doc' || yang_ext === '.docx') {
+    const yang_extractor = new yang_WordExtractor();
+    const yang_doc = await yang_extractor.extract(yang_filePath);
+    return { yang_text: yang_doc.getBody(), yang_parser: 'word-extractor' };
   }
 
-  if (yuan_ext === '.pdf') {
-    const yuan_buffer = await yuan_fs.readFile(yuan_filePath);
-    const yuan_parsed = await yuan_pdfParse(yuan_buffer);
-    return { yuan_text: yuan_parsed.text, yuan_parser: 'pdf-parse' };
+  if (yang_ext === '.pdf') {
+    const yang_buffer = await yang_fs.readFile(yang_filePath);
+    const yang_parsed = await yang_pdfParse(yang_buffer);
+    return { yang_text: yang_parsed.text, yang_parser: 'pdf-parse' };
   }
 
-  throw new Error(`不支持的文件类型：${yuan_ext}`);
+  throw new Error(`不支持的文件类型：${yang_ext}`);
 }
 
-function yuan_splitText(yuan_text) {
-  const yuan_cleanText = String(yuan_text || '')
+function yang_splitText(yang_text) {
+  const yang_cleanText = String(yang_text || '')
     .replace(/\r/g, '')
     .replace(/\u00a0/g, ' ')
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
-  if (!yuan_cleanText) return [];
+  if (!yang_cleanText) return [];
 
-  const yuan_paragraphs = yuan_cleanText
+  const yang_paragraphs = yang_cleanText
     .split(/\n+/)
-    .map((yuan_item) => yuan_item.trim())
+    .map((yang_item) => yang_item.trim())
     .filter(Boolean);
 
-  const yuan_chunks = [];
-  let yuan_buffer = '';
+  const yang_chunks = [];
+  let yang_buffer = '';
 
-  function yuan_pushBuffer() {
-    if (yuan_buffer.trim()) {
-      yuan_chunks.push(yuan_buffer.trim());
+  function yang_pushBuffer() {
+    if (yang_buffer.trim()) {
+      yang_chunks.push(yang_buffer.trim());
     }
-    yuan_buffer = '';
+    yang_buffer = '';
   }
 
-  yuan_paragraphs.forEach((yuan_paragraph) => {
-    if (yuan_paragraph.length > yuan_CHUNK_SIZE) {
-      yuan_pushBuffer();
-      for (let yuan_start = 0; yuan_start < yuan_paragraph.length; yuan_start += yuan_CHUNK_SIZE - yuan_CHUNK_OVERLAP) {
-        yuan_chunks.push(yuan_paragraph.slice(yuan_start, yuan_start + yuan_CHUNK_SIZE));
+  yang_paragraphs.forEach((yang_paragraph) => {
+    if (yang_paragraph.length > yang_CHUNK_SIZE) {
+      yang_pushBuffer();
+      for (let yang_start = 0; yang_start < yang_paragraph.length; yang_start += yang_CHUNK_SIZE - yang_CHUNK_OVERLAP) {
+        yang_chunks.push(yang_paragraph.slice(yang_start, yang_start + yang_CHUNK_SIZE));
       }
       return;
     }
 
-    if ((yuan_buffer + '\n' + yuan_paragraph).length > yuan_CHUNK_SIZE) {
-      yuan_pushBuffer();
+    if ((yang_buffer + '\n' + yang_paragraph).length > yang_CHUNK_SIZE) {
+      yang_pushBuffer();
     }
-    yuan_buffer = yuan_buffer ? `${yuan_buffer}\n${yuan_paragraph}` : yuan_paragraph;
+    yang_buffer = yang_buffer ? `${yang_buffer}\n${yang_paragraph}` : yang_paragraph;
   });
-  yuan_pushBuffer();
+  yang_pushBuffer();
 
-  return yuan_chunks.filter((yuan_chunk) => yuan_chunk.length >= 20);
+  return yang_chunks.filter((yang_chunk) => yang_chunk.length >= 20);
 }
 
-async function yuan_embedTexts(yuan_texts) {
-  const yuan_vectors = [];
-  for (let yuan_start = 0; yuan_start < yuan_texts.length; yuan_start += yuan_EMBED_BATCH) {
-    const yuan_batch = yuan_texts.slice(yuan_start, yuan_start + yuan_EMBED_BATCH);
-    const yuan_part = await yuan_createEmbeddings(yuan_batch);
-    yuan_vectors.push(...yuan_part);
+async function yang_embedTexts(yang_texts) {
+  const yang_vectors = [];
+  for (let yang_start = 0; yang_start < yang_texts.length; yang_start += yang_EMBED_BATCH) {
+    const yang_batch = yang_texts.slice(yang_start, yang_start + yang_EMBED_BATCH);
+    const yang_part = await yang_createEmbeddings(yang_batch);
+    yang_vectors.push(...yang_part);
   }
-  return yuan_vectors;
+  return yang_vectors;
 }
 
-function yuan_cosine(yuan_a, yuan_b) {
-  if (!Array.isArray(yuan_a) || !Array.isArray(yuan_b) || yuan_a.length !== yuan_b.length) return 0;
-  let yuan_dot = 0;
-  let yuan_normA = 0;
-  let yuan_normB = 0;
-  for (let yuan_i = 0; yuan_i < yuan_a.length; yuan_i += 1) {
-    yuan_dot += yuan_a[yuan_i] * yuan_b[yuan_i];
-    yuan_normA += yuan_a[yuan_i] ** 2;
-    yuan_normB += yuan_b[yuan_i] ** 2;
+function yang_cosine(yang_a, yang_b) {
+  if (!Array.isArray(yang_a) || !Array.isArray(yang_b) || yang_a.length !== yang_b.length) return 0;
+  let yang_dot = 0;
+  let yang_normA = 0;
+  let yang_normB = 0;
+  for (let yang_i = 0; yang_i < yang_a.length; yang_i += 1) {
+    yang_dot += yang_a[yang_i] * yang_b[yang_i];
+    yang_normA += yang_a[yang_i] ** 2;
+    yang_normB += yang_b[yang_i] ** 2;
   }
-  if (!yuan_normA || !yuan_normB) return 0;
-  return yuan_dot / (Math.sqrt(yuan_normA) * Math.sqrt(yuan_normB));
+  if (!yang_normA || !yang_normB) return 0;
+  return yang_dot / (Math.sqrt(yang_normA) * Math.sqrt(yang_normB));
 }
 
-function yuan_bigrams(yuan_text) {
-  const yuan_clean = String(yuan_text || '').replace(/[\s，。、；：！？,.;:!?"'()（）【】\[\]]/g, '');
-  const yuan_result = new Set();
-  for (let yuan_i = 0; yuan_i < yuan_clean.length - 1; yuan_i += 1) {
-    yuan_result.add(yuan_clean.slice(yuan_i, yuan_i + 2));
+function yang_bigrams(yang_text) {
+  const yang_clean = String(yang_text || '').replace(/[\s，。、；：！？,.;:!?"'()（）【】\[\]]/g, '');
+  const yang_result = new Set();
+  for (let yang_i = 0; yang_i < yang_clean.length - 1; yang_i += 1) {
+    yang_result.add(yang_clean.slice(yang_i, yang_i + 2));
   }
-  return yuan_result;
+  return yang_result;
 }
 
-function yuan_keywordScore(yuan_question, yuan_content) {
-  const yuan_questionGrams = yuan_bigrams(yuan_question);
-  if (!yuan_questionGrams.size) return 0;
-  const yuan_contentGrams = yuan_bigrams(yuan_content);
-  let yuan_hit = 0;
-  yuan_questionGrams.forEach((yuan_gram) => {
-    if (yuan_contentGrams.has(yuan_gram)) yuan_hit += 1;
+function yang_keywordScore(yang_question, yang_content) {
+  const yang_questionGrams = yang_bigrams(yang_question);
+  if (!yang_questionGrams.size) return 0;
+  const yang_contentGrams = yang_bigrams(yang_content);
+  let yang_hit = 0;
+  yang_questionGrams.forEach((yang_gram) => {
+    if (yang_contentGrams.has(yang_gram)) yang_hit += 1;
   });
-  return yuan_hit / yuan_questionGrams.size;
+  return yang_hit / yang_questionGrams.size;
 }
 
-async function yuan_retrieve(yuan_question, yuan_chunks, yuan_topK) {
-  const yuan_top = Math.min(8, Math.max(1, yuan_topK || 4));
-  let yuan_questionVector = null;
-  let yuan_mode = 'keyword';
+async function yang_retrieve(yang_question, yang_chunks, yang_topK) {
+  const yang_top = Math.min(8, Math.max(1, yang_topK || 4));
+  let yang_questionVector = null;
+  let yang_mode = 'keyword';
 
   try {
-    const yuan_vectors = await yuan_createEmbeddings([yuan_question]);
-    yuan_questionVector = yuan_vectors[0] || null;
-    if (yuan_questionVector) yuan_mode = 'embedding';
-  } catch (yuan_error) {
-    console.warn('[知识库] 问题向量化失败，改用关键词检索：', yuan_error.message);
+    const yang_vectors = await yang_createEmbeddings([yang_question]);
+    yang_questionVector = yang_vectors[0] || null;
+    if (yang_questionVector) yang_mode = 'embedding';
+  } catch (yang_error) {
+    console.warn('[知识库] 问题向量化失败，改用关键词检索：', yang_error.message);
   }
 
-  const yuan_scored = yuan_chunks.map((yuan_chunk) => {
-    let yuan_score = 0;
-    if (yuan_mode === 'embedding') {
-      let yuan_embedding = null;
+  const yang_scored = yang_chunks.map((yang_chunk) => {
+    let yang_score = 0;
+    if (yang_mode === 'embedding') {
+      let yang_embedding = null;
       try {
-        yuan_embedding = yuan_chunk.yuan_embedding ? JSON.parse(yuan_chunk.yuan_embedding) : null;
-      } catch (yuan_parseError) {
-        yuan_embedding = null;
+        yang_embedding = yang_chunk.yang_embedding ? JSON.parse(yang_chunk.yang_embedding) : null;
+      } catch (yang_parseError) {
+        yang_embedding = null;
       }
-      yuan_score = yuan_embedding ? yuan_cosine(yuan_questionVector, yuan_embedding) : 0;
+      yang_score = yang_embedding ? yang_cosine(yang_questionVector, yang_embedding) : 0;
     }
-    if (!yuan_score) {
-      yuan_score = yuan_keywordScore(yuan_question, yuan_chunk.yuan_content);
+    if (!yang_score) {
+      yang_score = yang_keywordScore(yang_question, yang_chunk.yang_content);
     }
-    return { ...yuan_chunk, yuan_score: Number(yuan_score.toFixed(4)) };
+    return { ...yang_chunk, yang_score: Number(yang_score.toFixed(4)) };
   });
 
-  yuan_scored.sort((yuan_a, yuan_b) => yuan_b.yuan_score - yuan_a.yuan_score);
-  const yuan_result = yuan_scored.filter((yuan_chunk) => yuan_chunk.yuan_score > 0).slice(0, yuan_top);
+  yang_scored.sort((yang_a, yang_b) => yang_b.yang_score - yang_a.yang_score);
+  const yang_result = yang_scored.filter((yang_chunk) => yang_chunk.yang_score > 0).slice(0, yang_top);
 
-  console.log(`[知识库] 检索方式：${yuan_mode}，命中 ${yuan_result.length} 条：`,
-    yuan_result.map((yuan_chunk) => `${yuan_chunk.yuan_file_name}#${yuan_chunk.yuan_chunk_index}(${yuan_chunk.yuan_score})`).join('，') || '无');
+  console.log(`[知识库] 检索方式：${yang_mode}，命中 ${yang_result.length} 条：`,
+    yang_result.map((yang_chunk) => `${yang_chunk.yang_file_name}#${yang_chunk.yang_chunk_index}(${yang_chunk.yang_score})`).join('，') || '无');
 
-  return { yuan_list: yuan_result, yuan_mode };
+  return { yang_list: yang_result, yang_mode };
 }
 
-module.exports = { yuan_ALLOWED_EXT, yuan_parseFile, yuan_splitText, yuan_embedTexts, yuan_retrieve };
+module.exports = { yang_ALLOWED_EXT, yang_parseFile, yang_splitText, yang_embedTexts, yang_retrieve };

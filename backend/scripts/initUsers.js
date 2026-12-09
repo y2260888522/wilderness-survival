@@ -5,7 +5,7 @@ require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 
-const yuan_users = [
+const yang_users = [
   ['admin', 'admin123', '管理员', 'admin'],
   ['yangchanghong', '123456', '杨长鉷', 'admin'],
   ['yuan001', '123456', '徒步小林', 'user'],
@@ -16,8 +16,8 @@ const yuan_users = [
   ['yuan006', '123456', '求生小何', 'user']
 ];
 
-const yuan_init = async () => {
-  const yuan_pool = mysql.createPool({
+const yang_init = async () => {
+  const yang_pool = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
@@ -26,44 +26,44 @@ const yuan_init = async () => {
     connectionLimit: 5
   });
 
-  await yuan_pool.query(`
-    CREATE TABLE IF NOT EXISTS yuan_users (
-      yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '用户主键',
-      yuan_username VARCHAR(20) NOT NULL COMMENT '登录账号',
-      yuan_password VARCHAR(100) NOT NULL COMMENT 'bcrypt 密码哈希',
-      yuan_nickname VARCHAR(30) NOT NULL DEFAULT '' COMMENT '昵称',
-      yuan_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：admin/user',
-      yuan_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
-      PRIMARY KEY (yuan_id),
-      UNIQUE KEY yuan_uk_username (yuan_username)
+  await yang_pool.query(`
+    CREATE TABLE IF NOT EXISTS yang_users (
+      yang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '用户主键',
+      yang_username VARCHAR(20) NOT NULL COMMENT '登录账号',
+      yang_password VARCHAR(100) NOT NULL COMMENT 'bcrypt 密码哈希',
+      yang_nickname VARCHAR(30) NOT NULL DEFAULT '' COMMENT '昵称',
+      yang_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：admin/user',
+      yang_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
+      PRIMARY KEY (yang_id),
+      UNIQUE KEY yang_uk_username (yang_username)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='后台用户表'
   `);
 
-  const yuan_values = yuan_users.map(([yuan_username, yuan_password, yuan_nickname, yuan_role]) => [
-    yuan_username,
-    bcrypt.hashSync(yuan_password, 10),
-    yuan_nickname,
-    yuan_role
+  const yang_values = yang_users.map(([yang_username, yang_password, yang_nickname, yang_role]) => [
+    yang_username,
+    bcrypt.hashSync(yang_password, 10),
+    yang_nickname,
+    yang_role
   ]);
 
-  await yuan_pool.query(
-    'INSERT IGNORE INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ?',
-    [yuan_values]
+  await yang_pool.query(
+    'INSERT IGNORE INTO yang_users (yang_username, yang_password, yang_nickname, yang_role) VALUES ?',
+    [yang_values]
   );
 
-  const [yuan_rows] = await yuan_pool.query(
-    'SELECT yuan_id, yuan_username, yuan_password, yuan_nickname, yuan_role FROM yuan_users ORDER BY yuan_id'
+  const [yang_rows] = await yang_pool.query(
+    'SELECT yang_id, yang_username, yang_password, yang_nickname, yang_role FROM yang_users ORDER BY yang_id'
   );
 
-  console.log(`用户表就绪，共 ${yuan_rows.length} 个账号`);
-  yuan_rows.forEach((yuan_row) => {
-    console.log(`INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('${yuan_row.yuan_username}', '${yuan_row.yuan_password}', '${yuan_row.yuan_nickname}', '${yuan_row.yuan_role}');`);
+  console.log(`用户表就绪，共 ${yang_rows.length} 个账号`);
+  yang_rows.forEach((yang_row) => {
+    console.log(`INSERT INTO yang_users (yang_username, yang_password, yang_nickname, yang_role) VALUES ('${yang_row.yang_username}', '${yang_row.yang_password}', '${yang_row.yang_nickname}', '${yang_row.yang_role}');`);
   });
 
-  await yuan_pool.end();
+  await yang_pool.end();
 };
 
-yuan_init().catch((yuan_error) => {
-  console.error('初始化用户表失败：', yuan_error);
+yang_init().catch((yang_error) => {
+  console.error('初始化用户表失败：', yang_error);
   process.exit(1);
 });

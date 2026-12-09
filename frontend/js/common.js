@@ -2,7 +2,7 @@
 /* 公共脚本：图标、接口请求、格式化与导航交互 */
 (function () {
   /* 统一导航配置：所有页面共用，避免各页导航不一致 */
-  const yuan_NAV_CONFIG = [
+  const yang_NAV_CONFIG = [
     { label: '首页', href: 'index.html' },
     {
       label: '知识内容',
@@ -36,66 +36,66 @@
     }
   ];
 
-  function yuan_currentPage() {
-    const yuan_file = window.location.pathname.split('/').pop() || 'index.html';
-    return yuan_file === '' ? 'index.html' : yuan_file;
+  function yang_currentPage() {
+    const yang_file = window.location.pathname.split('/').pop() || 'index.html';
+    return yang_file === '' ? 'index.html' : yang_file;
   }
 
-  function yuan_renderNav() {
-    const yuan_nav = document.getElementById('siteNav');
-    if (!yuan_nav || yuan_nav.dataset.yuanRendered === 'true') return;
+  function yang_renderNav() {
+    const yang_nav = document.getElementById('siteNav');
+    if (!yang_nav || yang_nav.dataset.yuanRendered === 'true') return;
 
-    const yuan_current = yuan_currentPage();
-    const yuan_html = yuan_NAV_CONFIG.map((yuan_item) => {
-      if (!yuan_item.children) {
-        const yuan_active = yuan_item.href === yuan_current ? ' class="yuan_active"' : '';
-        return `<a href="${yuan_item.href}"${yuan_active}>${yuan_item.label}</a>`;
+    const yang_current = yang_currentPage();
+    const yang_html = yang_NAV_CONFIG.map((yang_item) => {
+      if (!yang_item.children) {
+        const yang_active = yang_item.href === yang_current ? ' class="yang_active"' : '';
+        return `<a href="${yang_item.href}"${yang_active}>${yang_item.label}</a>`;
       }
 
-      const yuan_hasActive = yuan_item.children.some((yuan_child) => yuan_child.href === yuan_current);
-      const yuan_items = yuan_item.children.map((yuan_child) => {
-        const yuan_active = yuan_child.href === yuan_current ? ' class="yuan_active"' : '';
-        return `<a href="${yuan_child.href}"${yuan_active}>${yuan_child.label}</a>`;
+      const yang_hasActive = yang_item.children.some((yang_child) => yang_child.href === yang_current);
+      const yang_items = yang_item.children.map((yang_child) => {
+        const yang_active = yang_child.href === yang_current ? ' class="yang_active"' : '';
+        return `<a href="${yang_child.href}"${yang_active}>${yang_child.label}</a>`;
       }).join('');
 
-      return `<div class="yuan_nav-group${yuan_hasActive ? ' is-active' : ''}">
-        <button type="button" class="yuan_nav-grouptitle" aria-haspopup="true" aria-expanded="false">${yuan_item.label}<span class="yuan_nav-caret" aria-hidden="true"></span></button>
-        <div class="yuan_nav-menu">${yuan_items}</div>
+      return `<div class="yang_nav-group${yang_hasActive ? ' is-active' : ''}">
+        <button type="button" class="yang_nav-grouptitle" aria-haspopup="true" aria-expanded="false">${yang_item.label}<span class="yang_nav-caret" aria-hidden="true"></span></button>
+        <div class="yang_nav-menu">${yang_items}</div>
       </div>`;
     }).join('');
 
-    yuan_nav.innerHTML = yuan_html;
-    yuan_nav.dataset.yuanRendered = 'true';
+    yang_nav.innerHTML = yang_html;
+    yang_nav.dataset.yuanRendered = 'true';
 
-    yuan_nav.querySelectorAll('.yuan_nav-group').forEach((yuan_group) => {
-      const yuan_btn = yuan_group.querySelector('.yuan_nav-grouptitle');
+    yang_nav.querySelectorAll('.yang_nav-group').forEach((yang_group) => {
+      const yang_btn = yang_group.querySelector('.yang_nav-grouptitle');
 
-      yuan_btn.addEventListener('click', (yuan_event) => {
-        yuan_event.preventDefault();
-        const yuan_opened = yuan_group.classList.contains('is-open');
-        yuan_nav.querySelectorAll('.yuan_nav-group.is-open').forEach((yuan_other) => {
-          yuan_other.classList.remove('is-open');
-          yuan_other.querySelector('.yuan_nav-grouptitle').setAttribute('aria-expanded', 'false');
+      yang_btn.addEventListener('click', (yang_event) => {
+        yang_event.preventDefault();
+        const yang_opened = yang_group.classList.contains('is-open');
+        yang_nav.querySelectorAll('.yang_nav-group.is-open').forEach((yang_other) => {
+          yang_other.classList.remove('is-open');
+          yang_other.querySelector('.yang_nav-grouptitle').setAttribute('aria-expanded', 'false');
         });
-        if (!yuan_opened) {
-          yuan_group.classList.add('is-open');
-          yuan_btn.setAttribute('aria-expanded', 'true');
+        if (!yang_opened) {
+          yang_group.classList.add('is-open');
+          yang_btn.setAttribute('aria-expanded', 'true');
         }
       });
     });
 
-    document.addEventListener('click', (yuan_event) => {
-      if (yuan_nav.contains(yuan_event.target)) return;
-      yuan_nav.querySelectorAll('.yuan_nav-group.is-open').forEach((yuan_group) => {
-        yuan_group.classList.remove('is-open');
-        yuan_group.querySelector('.yuan_nav-grouptitle').setAttribute('aria-expanded', 'false');
+    document.addEventListener('click', (yang_event) => {
+      if (yang_nav.contains(yang_event.target)) return;
+      yang_nav.querySelectorAll('.yang_nav-group.is-open').forEach((yang_group) => {
+        yang_group.classList.remove('is-open');
+        yang_group.querySelector('.yang_nav-grouptitle').setAttribute('aria-expanded', 'false');
       });
     });
   }
 
-  yuan_renderNav();
+  yang_renderNav();
 
-  const yuan_ICONS = {
+  const yang_ICONS = {
     mountain: '<path d="M3 20h18L14.5 8l-2.6 5-2.4-4L3 20z"/><path d="M10.9 9.2l1 1.9"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -122,46 +122,46 @@
     warning: '<path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 9v5M12 17.2h.01"/>'
   };
 
-  function yuan_icon(yuan_name, yuan_className) {
-    const yuan_body = yuan_ICONS[yuan_name] || '';
-    return `<svg class="${yuan_className || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${yuan_body}</svg>`;
+  function yang_icon(yang_name, yang_className) {
+    const yang_body = yang_ICONS[yang_name] || '';
+    return `<svg class="${yang_className || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${yang_body}</svg>`;
   }
 
-  async function yuan_get(yuan_path, yuan_params) {
-    const yuan_base = window.location.protocol === 'file:' ? 'http://localhost:8325' : window.location.origin;
-    const yuan_url = new URL(yuan_path, yuan_base);
-    if (yuan_params) {
-      Object.keys(yuan_params).forEach((yuan_key) => {
-        const yuan_value = yuan_params[yuan_key];
-        if (yuan_value !== undefined && yuan_value !== null && yuan_value !== '' && yuan_value !== 0) {
-          yuan_url.searchParams.set(yuan_key, yuan_value);
+  async function yang_get(yang_path, yang_params) {
+    const yang_base = window.location.protocol === 'file:' ? 'http://localhost:8325' : window.location.origin;
+    const yang_url = new URL(yang_path, yang_base);
+    if (yang_params) {
+      Object.keys(yang_params).forEach((yang_key) => {
+        const yang_value = yang_params[yang_key];
+        if (yang_value !== undefined && yang_value !== null && yang_value !== '' && yang_value !== 0) {
+          yang_url.searchParams.set(yang_key, yang_value);
         }
       });
     }
 
-    let yuan_response;
+    let yang_response;
     try {
-      yuan_response = await fetch(yuan_url.toString());
-    } catch (yuan_error) {
-      console.error(`[接口] ${yuan_url.toString()} 请求失败`, yuan_error);
+      yang_response = await fetch(yang_url.toString());
+    } catch (yang_error) {
+      console.error(`[接口] ${yang_url.toString()} 请求失败`, yang_error);
       throw new Error('无法连接后端服务，请先启动 http://localhost:8325 后再访问');
     }
 
-    if (!yuan_response.ok) {
-      throw new Error(`请求失败（${yuan_response.status}）`);
+    if (!yang_response.ok) {
+      throw new Error(`请求失败（${yang_response.status}）`);
     }
 
-    const yuan_payload = await yuan_response.json();
-    console.log(`[接口] ${yuan_url.pathname}${yuan_url.search} →`, yuan_payload);
+    const yang_payload = await yang_response.json();
+    console.log(`[接口] ${yang_url.pathname}${yang_url.search} →`, yang_payload);
 
-    if (yuan_payload.code !== 0) {
-      throw new Error(yuan_payload.msg || '接口返回异常');
+    if (yang_payload.code !== 0) {
+      throw new Error(yang_payload.msg || '接口返回异常');
     }
-    return yuan_payload.data;
+    return yang_payload.data;
   }
 
-  function yuan_escapeHtml(yuan_value) {
-    return String(yuan_value === null || yuan_value === undefined ? '' : yuan_value)
+  function yang_escapeHtml(yang_value) {
+    return String(yang_value === null || yang_value === undefined ? '' : yang_value)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -169,168 +169,168 @@
       .replace(/'/g, '&#39;');
   }
 
-  function yuan_formatNumber(yuan_value) {
-    const yuan_number = Number(yuan_value) || 0;
-    if (yuan_number >= 10000) {
-      return `${(yuan_number / 10000).toFixed(1).replace(/\.0$/, '')} 万`;
+  function yang_formatNumber(yang_value) {
+    const yang_number = Number(yang_value) || 0;
+    if (yang_number >= 10000) {
+      return `${(yang_number / 10000).toFixed(1).replace(/\.0$/, '')} 万`;
     }
-    return String(yuan_number);
+    return String(yang_number);
   }
 
-  function yuan_formatDate(yuan_value) {
-    if (!yuan_value) return '';
-    const yuan_date = new Date(yuan_value);
-    if (Number.isNaN(yuan_date.getTime())) return String(yuan_value).slice(0, 10);
-    const yuan_pad = (yuan_num) => String(yuan_num).padStart(2, '0');
-    return `${yuan_date.getFullYear()}-${yuan_pad(yuan_date.getMonth() + 1)}-${yuan_pad(yuan_date.getDate())}`;
+  function yang_formatDate(yang_value) {
+    if (!yang_value) return '';
+    const yang_date = new Date(yang_value);
+    if (Number.isNaN(yang_date.getTime())) return String(yang_value).slice(0, 10);
+    const yang_pad = (yang_num) => String(yang_num).padStart(2, '0');
+    return `${yang_date.getFullYear()}-${yang_pad(yang_date.getMonth() + 1)}-${yang_pad(yang_date.getDate())}`;
   }
 
-  function yuan_initNav() {
-    const yuan_header = document.querySelector('.yuan_site-header');
-    const yuan_toggle = document.getElementById('navToggle');
-    const yuan_nav = document.getElementById('siteNav');
+  function yang_initNav() {
+    const yang_header = document.querySelector('.yang_site-header');
+    const yang_toggle = document.getElementById('navToggle');
+    const yang_nav = document.getElementById('siteNav');
 
-    if (yuan_toggle && yuan_nav) {
-      yuan_toggle.addEventListener('click', () => {
-        yuan_nav.classList.toggle('yuan_is-open');
+    if (yang_toggle && yang_nav) {
+      yang_toggle.addEventListener('click', () => {
+        yang_nav.classList.toggle('yang_is-open');
       });
     }
 
-    if (yuan_header) {
-      const yuan_onScroll = () => yuan_header.classList.toggle('yuan_is-scrolled', window.scrollY > 8);
-      yuan_onScroll();
-      window.addEventListener('scroll', yuan_onScroll, { passive: true });
+    if (yang_header) {
+      const yang_onScroll = () => yang_header.classList.toggle('yang_is-scrolled', window.scrollY > 8);
+      yang_onScroll();
+      window.addEventListener('scroll', yang_onScroll, { passive: true });
     }
 
-    const yuan_year = document.getElementById('currentYear');
-    if (yuan_year) {
-      yuan_year.textContent = new Date().getFullYear();
+    const yang_year = document.getElementById('currentYear');
+    if (yang_year) {
+      yang_year.textContent = new Date().getFullYear();
     }
   }
 
-  function yuan_renderArticleCard(yuan_article) {
-    const yuan_cover = yuan_article.yuan_cover_image
-      ? `<img src="${yuan_escapeHtml(yuan_article.yuan_cover_image)}" alt="${yuan_escapeHtml(yuan_article.yuan_title)}" loading="lazy">`
+  function yang_renderArticleCard(yang_article) {
+    const yang_cover = yang_article.yang_cover_image
+      ? `<img src="${yang_escapeHtml(yang_article.yang_cover_image)}" alt="${yang_escapeHtml(yang_article.yang_title)}" loading="lazy">`
       : '';
     return `
-      <a class="yuan_article-card" href="detail.html?id=${yuan_article.yuan_id}">
-        <div class="yuan_article-cover">
-          ${yuan_cover}
-          <span class="yuan_article-tag">${yuan_escapeHtml(yuan_article.yuan_category_name || '科普')}</span>
+      <a class="yang_article-card" href="detail.html?id=${yang_article.yang_id}">
+        <div class="yang_article-cover">
+          ${yang_cover}
+          <span class="yang_article-tag">${yang_escapeHtml(yang_article.yang_category_name || '科普')}</span>
         </div>
-        <div class="yuan_article-body">
-          <h3>${yuan_escapeHtml(yuan_article.yuan_title)}</h3>
-          <p>${yuan_escapeHtml(yuan_article.yuan_summary)}</p>
-          <div class="yuan_article-meta">
-            <span>${yuan_icon('calendar')}${yuan_formatDate(yuan_article.yuan_published_at)}</span>
-            <span>${yuan_icon('eye')}${yuan_formatNumber(yuan_article.yuan_read_count)}</span>
+        <div class="yang_article-body">
+          <h3>${yang_escapeHtml(yang_article.yang_title)}</h3>
+          <p>${yang_escapeHtml(yang_article.yang_summary)}</p>
+          <div class="yang_article-meta">
+            <span>${yang_icon('calendar')}${yang_formatDate(yang_article.yang_published_at)}</span>
+            <span>${yang_icon('eye')}${yang_formatNumber(yang_article.yang_read_count)}</span>
           </div>
         </div>
       </a>`;
   }
 
-  function yuan_renderSkillCard(yuan_skill) {
-    const yuan_steps = String(yuan_skill.yuan_steps || '')
+  function yang_renderSkillCard(yang_skill) {
+    const yang_steps = String(yang_skill.yang_steps || '')
       .split('\n')
-      .map((yuan_step) => yuan_step.trim())
+      .map((yang_step) => yang_step.trim())
       .filter(Boolean)
-      .map((yuan_step) => `<li>${yuan_escapeHtml(yuan_step)}</li>`)
+      .map((yang_step) => `<li>${yang_escapeHtml(yang_step)}</li>`)
       .join('');
     return `
-      <article class="yuan_skill-card">
-        <div class="yuan_skill-top">
-          <h3>${yuan_escapeHtml(yuan_skill.yuan_name)}</h3>
-          <span class="yuan_skill-badge yuan_level-${yuan_escapeHtml(yuan_skill.yuan_difficulty)}">${yuan_escapeHtml(yuan_skill.yuan_difficulty)}</span>
+      <article class="yang_skill-card">
+        <div class="yang_skill-top">
+          <h3>${yang_escapeHtml(yang_skill.yang_name)}</h3>
+          <span class="yang_skill-badge yang_level-${yang_escapeHtml(yang_skill.yang_difficulty)}">${yang_escapeHtml(yang_skill.yang_difficulty)}</span>
         </div>
-        <div class="yuan_skill-meta">
-          <span>${yuan_icon('pin')}${yuan_escapeHtml(yuan_skill.yuan_environment)}</span>
-          <span>${yuan_icon('clock')}${yuan_escapeHtml(yuan_skill.yuan_duration)}</span>
+        <div class="yang_skill-meta">
+          <span>${yang_icon('pin')}${yang_escapeHtml(yang_skill.yang_environment)}</span>
+          <span>${yang_icon('clock')}${yang_escapeHtml(yang_skill.yang_duration)}</span>
         </div>
         <details>
-          <summary>${yuan_icon('chevronRight')}查看操作步骤</summary>
-          <ol class="yuan_skill-steps">${yuan_steps}</ol>
-          <p class="yuan_skill-caution">${yuan_escapeHtml(yuan_skill.yuan_caution)}</p>
+          <summary>${yang_icon('chevronRight')}查看操作步骤</summary>
+          <ol class="yang_skill-steps">${yang_steps}</ol>
+          <p class="yang_skill-caution">${yang_escapeHtml(yang_skill.yang_caution)}</p>
         </details>
       </article>`;
   }
 
-  function yuan_renderGearCard(yuan_gear) {
+  function yang_renderGearCard(yang_gear) {
     return `
-      <article class="yuan_gear-card">
-        <div class="yuan_gear-image">
-          <img src="${yuan_escapeHtml(yuan_gear.yuan_image)}" alt="${yuan_escapeHtml(yuan_gear.yuan_name)}" loading="lazy">
+      <article class="yang_gear-card">
+        <div class="yang_gear-image">
+          <img src="${yang_escapeHtml(yang_gear.yang_image)}" alt="${yang_escapeHtml(yang_gear.yang_name)}" loading="lazy">
         </div>
-        <div class="yuan_gear-body">
-          <span class="yuan_gear-cat">${yuan_escapeHtml(yuan_gear.yuan_category)}</span>
-          <h3>${yuan_escapeHtml(yuan_gear.yuan_name)}</h3>
-          <p class="yuan_gear-purpose">${yuan_escapeHtml(yuan_gear.yuan_purpose)}</p>
-          <div class="yuan_gear-meta">
-            <span>${yuan_escapeHtml(yuan_gear.yuan_weight)} · 评分 ${Number(yuan_gear.yuan_rating)}</span>
-            <span class="yuan_gear-price">¥${Number(yuan_gear.yuan_price).toFixed(0)}</span>
+        <div class="yang_gear-body">
+          <span class="yang_gear-cat">${yang_escapeHtml(yang_gear.yang_category)}</span>
+          <h3>${yang_escapeHtml(yang_gear.yang_name)}</h3>
+          <p class="yang_gear-purpose">${yang_escapeHtml(yang_gear.yang_purpose)}</p>
+          <div class="yang_gear-meta">
+            <span>${yang_escapeHtml(yang_gear.yang_weight)} · 评分 ${Number(yang_gear.yang_rating)}</span>
+            <span class="yang_gear-price">¥${Number(yang_gear.yang_price).toFixed(0)}</span>
           </div>
         </div>
       </article>`;
   }
 
-  function yuan_renderTipItem(yuan_tip) {
+  function yang_renderTipItem(yang_tip) {
     return `
-      <li class="yuan_tip-item">
-        <span class="yuan_tip-level yuan_level-${yuan_escapeHtml(yuan_tip.yuan_level)}">${yuan_escapeHtml(yuan_tip.yuan_level)}</span>
+      <li class="yang_tip-item">
+        <span class="yang_tip-level yang_level-${yang_escapeHtml(yang_tip.yang_level)}">${yang_escapeHtml(yang_tip.yang_level)}</span>
         <div>
-          <h4>${yuan_escapeHtml(yuan_tip.yuan_title)}</h4>
-          <p>${yuan_escapeHtml(yuan_tip.yuan_content)}</p>
+          <h4>${yang_escapeHtml(yang_tip.yang_title)}</h4>
+          <p>${yang_escapeHtml(yang_tip.yang_content)}</p>
         </div>
       </li>`;
   }
 
-  window.yuan_survival = {
-    icon: yuan_icon,
-    get: yuan_get,
-    escapeHtml: yuan_escapeHtml,
-    formatNumber: yuan_formatNumber,
-    formatDate: yuan_formatDate,
-    renderArticleCard: yuan_renderArticleCard,
-    renderSkillCard: yuan_renderSkillCard,
-    renderGearCard: yuan_renderGearCard,
-    renderTipItem: yuan_renderTipItem,
-    initNav: yuan_initNav
+  window.yang_survival = {
+    icon: yang_icon,
+    get: yang_get,
+    escapeHtml: yang_escapeHtml,
+    formatNumber: yang_formatNumber,
+    formatDate: yang_formatDate,
+    renderArticleCard: yang_renderArticleCard,
+    renderSkillCard: yang_renderSkillCard,
+    renderGearCard: yang_renderGearCard,
+    renderTipItem: yang_renderTipItem,
+    initNav: yang_initNav
   };
 
-  yuan_initNav();
+  yang_initNav();
 })();
 
 /* 登录状态入口：已登录显示昵称与退出，未登录显示登录 */
 (function () {
-  const yuan_authNav = document.getElementById('siteNav');
-  if (!yuan_authNav || document.body.dataset.yuanAuthPage === 'true') return;
+  const yang_authNav = document.getElementById('siteNav');
+  if (!yang_authNav || document.body.dataset.yuanAuthPage === 'true') return;
 
-  const yuan_token = localStorage.getItem('yuan_token');
-  let yuan_user = null;
+  const yang_token = localStorage.getItem('yang_token');
+  let yang_user = null;
   try {
-    yuan_user = JSON.parse(localStorage.getItem('yuan_user') || 'null');
-  } catch (yuan_error) {
-    yuan_user = null;
+    yang_user = JSON.parse(localStorage.getItem('yang_user') || 'null');
+  } catch (yang_error) {
+    yang_user = null;
   }
 
-  const yuan_link = document.createElement('a');
-  yuan_link.id = 'yuanNavAuth';
+  const yang_link = document.createElement('a');
+  yang_link.id = 'yuanNavAuth';
 
-  if (yuan_token && yuan_user) {
-    yuan_link.href = '#';
-    yuan_link.className = 'yuan_nav-auth';
-    yuan_link.textContent = `${yuan_user.yuan_nickname || yuan_user.yuan_username} · 退出`;
-    yuan_link.addEventListener('click', (yuan_event) => {
-      yuan_event.preventDefault();
-      localStorage.removeItem('yuan_token');
-      localStorage.removeItem('yuan_user');
+  if (yang_token && yang_user) {
+    yang_link.href = '#';
+    yang_link.className = 'yang_nav-auth';
+    yang_link.textContent = `${yang_user.yang_nickname || yang_user.yang_username} · 退出`;
+    yang_link.addEventListener('click', (yang_event) => {
+      yang_event.preventDefault();
+      localStorage.removeItem('yang_token');
+      localStorage.removeItem('yang_user');
       window.location.reload();
     });
-    console.log('[登录状态] 当前登录用户：', yuan_user);
+    console.log('[登录状态] 当前登录用户：', yang_user);
   } else {
-    yuan_link.href = 'login.html';
-    yuan_link.className = 'yuan_nav-auth';
-    yuan_link.textContent = '登录';
+    yang_link.href = 'login.html';
+    yang_link.className = 'yang_nav-auth';
+    yang_link.textContent = '登录';
   }
 
-  yuan_authNav.appendChild(yuan_link);
+  yang_authNav.appendChild(yang_link);
 })();

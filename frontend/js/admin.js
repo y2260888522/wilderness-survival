@@ -1,18 +1,18 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash */
 /* 后台管理：登录拦截 + 仪表盘 + 文章/技能/用户三个实体的增删改查、搜索与分页 */
 (function () {
-  const yuan_TOKEN_KEY = 'yuan_token';
-  const yuan_USER_KEY = 'yuan_user';
-  const yuan_BASE = window.location.protocol === 'file:' ? 'http://localhost:8325' : window.location.origin;
+  const yang_TOKEN_KEY = 'yang_token';
+  const yang_USER_KEY = 'yang_user';
+  const yang_BASE = window.location.protocol === 'file:' ? 'http://localhost:8325' : window.location.origin;
 
-  const yuan_token = localStorage.getItem(yuan_TOKEN_KEY);
-  if (!yuan_token) {
+  const yang_token = localStorage.getItem(yang_TOKEN_KEY);
+  if (!yang_token) {
     window.location.replace('login.html?redirect=admin.html');
     return;
   }
 
-  const yuan_el = (yuan_id) => document.getElementById(yuan_id);
-  const yuan_state = {
+  const yang_el = (yang_id) => document.getElementById(yang_id);
+  const yang_state = {
     view: 'dashboard',
     article: { page: 1, pageSize: 8, keyword: '', categoryId: '' },
     skill: { page: 1, pageSize: 8, keyword: '', difficulty: '' },
@@ -22,161 +22,161 @@
     editing: null
   };
 
-  function yuan_escape(yuan_value) {
-    return String(yuan_value == null ? '' : yuan_value)
+  function yang_escape(yang_value) {
+    return String(yang_value == null ? '' : yang_value)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
 
-  function yuan_date(yuan_value) {
-    if (!yuan_value) return '—';
-    const yuan_dateObj = new Date(yuan_value);
-    if (Number.isNaN(yuan_dateObj.getTime())) return String(yuan_value).slice(0, 10);
-    const yuan_pad = (yuan_num) => String(yuan_num).padStart(2, '0');
-    return `${yuan_dateObj.getFullYear()}-${yuan_pad(yuan_dateObj.getMonth() + 1)}-${yuan_pad(yuan_dateObj.getDate())}`;
+  function yang_date(yang_value) {
+    if (!yang_value) return '—';
+    const yang_dateObj = new Date(yang_value);
+    if (Number.isNaN(yang_dateObj.getTime())) return String(yang_value).slice(0, 10);
+    const yang_pad = (yang_num) => String(yang_num).padStart(2, '0');
+    return `${yang_dateObj.getFullYear()}-${yang_pad(yang_dateObj.getMonth() + 1)}-${yang_pad(yang_dateObj.getDate())}`;
   }
 
-  function yuan_localInput(yuan_value) {
-    const yuan_dateObj = new Date(yuan_value || Date.now());
-    if (Number.isNaN(yuan_dateObj.getTime())) return '';
-    const yuan_pad = (yuan_num) => String(yuan_num).padStart(2, '0');
-    return `${yuan_dateObj.getFullYear()}-${yuan_pad(yuan_dateObj.getMonth() + 1)}-${yuan_pad(yuan_dateObj.getDate())}T${yuan_pad(yuan_dateObj.getHours())}:${yuan_pad(yuan_dateObj.getMinutes())}`;
+  function yang_localInput(yang_value) {
+    const yang_dateObj = new Date(yang_value || Date.now());
+    if (Number.isNaN(yang_dateObj.getTime())) return '';
+    const yang_pad = (yang_num) => String(yang_num).padStart(2, '0');
+    return `${yang_dateObj.getFullYear()}-${yang_pad(yang_dateObj.getMonth() + 1)}-${yang_pad(yang_dateObj.getDate())}T${yang_pad(yang_dateObj.getHours())}:${yang_pad(yang_dateObj.getMinutes())}`;
   }
 
-  function yuan_toast(yuan_message, yuan_type) {
-    const yuan_box = yuan_el('formMsg');
-    if (!yuan_box) return;
-    yuan_box.textContent = yuan_message;
-    yuan_box.hidden = false;
-    yuan_box.className = `yuan_admin-formmsg ${yuan_type === 'error' ? 'is-error' : 'is-ok'}`;
+  function yang_toast(yang_message, yang_type) {
+    const yang_box = yang_el('formMsg');
+    if (!yang_box) return;
+    yang_box.textContent = yang_message;
+    yang_box.hidden = false;
+    yang_box.className = `yang_admin-formmsg ${yang_type === 'error' ? 'is-error' : 'is-ok'}`;
   }
 
-  async function yuan_api(yuan_path, yuan_options) {
-    const yuan_optionsFinal = yuan_options || {};
-    const yuan_headers = Object.assign(
-      { Authorization: `Bearer ${yuan_token}` },
-      yuan_optionsFinal.body ? { 'Content-Type': 'application/json' } : {}
+  async function yang_api(yang_path, yang_options) {
+    const yang_optionsFinal = yang_options || {};
+    const yang_headers = Object.assign(
+      { Authorization: `Bearer ${yang_token}` },
+      yang_optionsFinal.body ? { 'Content-Type': 'application/json' } : {}
     );
 
-    const yuan_response = await fetch(`${yuan_BASE}${yuan_path}`, {
-      ...yuan_optionsFinal,
-      headers: Object.assign(yuan_headers, yuan_optionsFinal.headers || {})
+    const yang_response = await fetch(`${yang_BASE}${yang_path}`, {
+      ...yang_optionsFinal,
+      headers: Object.assign(yang_headers, yang_optionsFinal.headers || {})
     });
 
-    let yuan_data = null;
+    let yang_data = null;
     try {
-      yuan_data = await yuan_response.json();
-    } catch (yuan_error) {
-      yuan_data = { code: yuan_response.status, msg: '响应解析失败' };
+      yang_data = await yang_response.json();
+    } catch (yang_error) {
+      yang_data = { code: yang_response.status, msg: '响应解析失败' };
     }
 
-    console.log(`[后台] ${yuan_optionsFinal.method || 'GET'} ${yuan_path} →`, yuan_data);
+    console.log(`[后台] ${yang_optionsFinal.method || 'GET'} ${yang_path} →`, yang_data);
 
-    if (yuan_response.status === 401 || yuan_data.code === 401) {
-      localStorage.removeItem(yuan_TOKEN_KEY);
-      localStorage.removeItem(yuan_USER_KEY);
+    if (yang_response.status === 401 || yang_data.code === 401) {
+      localStorage.removeItem(yang_TOKEN_KEY);
+      localStorage.removeItem(yang_USER_KEY);
       window.location.replace('login.html?redirect=admin.html');
       throw new Error('未登录');
     }
 
-    if (yuan_data.code !== 0) throw new Error(yuan_data.msg || '请求失败');
-    return yuan_data.data;
+    if (yang_data.code !== 0) throw new Error(yang_data.msg || '请求失败');
+    return yang_data.data;
   }
 
   /* ---------------- 视图切换 ---------------- */
-  const yuan_VIEW_META = {
+  const yang_VIEW_META = {
     dashboard: { title: '仪表盘', subtitle: '数据来自 /api/admin/overview，全部由真实数据库统计生成。' },
     articles: { title: '文章管理', subtitle: '支持按标题/摘要搜索、按分类筛选，以及新增、编辑、删除。' },
     skills: { title: '技能管理', subtitle: '支持按名称/环境搜索、按难度筛选，以及新增、编辑、删除。' },
     users: { title: '用户管理', subtitle: '支持按账号/昵称搜索、按角色筛选；不能删除当前登录账号。' }
   };
 
-  function yuan_setView(yuan_view) {
-    yuan_state.view = yuan_view;
-    ['dashboard', 'articles', 'skills', 'users'].forEach((yuan_key) => {
-      yuan_el(`view${yuan_key.charAt(0).toUpperCase()}${yuan_key.slice(1)}`).hidden = yuan_key !== yuan_view;
+  function yang_setView(yang_view) {
+    yang_state.view = yang_view;
+    ['dashboard', 'articles', 'skills', 'users'].forEach((yang_key) => {
+      yang_el(`view${yang_key.charAt(0).toUpperCase()}${yang_key.slice(1)}`).hidden = yang_key !== yang_view;
     });
-    document.querySelectorAll('.yuan_admin-navitem').forEach((yuan_btn) => {
-      yuan_btn.classList.toggle('is-active', yuan_btn.dataset.view === yuan_view);
+    document.querySelectorAll('.yang_admin-navitem').forEach((yang_btn) => {
+      yang_btn.classList.toggle('is-active', yang_btn.dataset.view === yang_view);
     });
-    yuan_el('adminTitle').textContent = yuan_VIEW_META[yuan_view].title;
-    yuan_el('adminSubtitle').textContent = yuan_VIEW_META[yuan_view].subtitle;
+    yang_el('adminTitle').textContent = yang_VIEW_META[yang_view].title;
+    yang_el('adminSubtitle').textContent = yang_VIEW_META[yang_view].subtitle;
 
-    if (yuan_view === 'dashboard') yuan_loadDashboard();
-    if (yuan_view === 'articles') yuan_loadArticles();
-    if (yuan_view === 'skills') yuan_loadSkills();
-    if (yuan_view === 'users') yuan_loadUsers();
+    if (yang_view === 'dashboard') yang_loadDashboard();
+    if (yang_view === 'articles') yang_loadArticles();
+    if (yang_view === 'skills') yang_loadSkills();
+    if (yang_view === 'users') yang_loadUsers();
   }
 
   /* ---------------- 仪表盘 ---------------- */
-  async function yuan_loadDashboard() {
-    const yuan_data = await yuan_api('/api/admin/overview');
-    const yuan_totals = yuan_data.totals || {};
+  async function yang_loadDashboard() {
+    const yang_data = await yang_api('/api/admin/overview');
+    const yang_totals = yang_data.totals || {};
 
-    const yuan_cards = [
-      { label: '文章总数', value: yuan_totals.yuan_articles, unit: '篇' },
-      { label: '技能总数', value: yuan_totals.yuan_skills, unit: '项' },
-      { label: '注册用户', value: yuan_totals.yuan_users, unit: '人' },
-      { label: '分类数量', value: yuan_totals.yuan_categories, unit: '类' },
-      { label: '装备条目', value: yuan_totals.yuan_gear, unit: '件' },
-      { label: '累计阅读', value: yuan_totals.yuan_reads, unit: '次' }
+    const yang_cards = [
+      { label: '文章总数', value: yang_totals.yang_articles, unit: '篇' },
+      { label: '技能总数', value: yang_totals.yang_skills, unit: '项' },
+      { label: '注册用户', value: yang_totals.yang_users, unit: '人' },
+      { label: '分类数量', value: yang_totals.yang_categories, unit: '类' },
+      { label: '装备条目', value: yang_totals.yang_gear, unit: '件' },
+      { label: '累计阅读', value: yang_totals.yang_reads, unit: '次' }
     ];
 
-    yuan_el('statCards').innerHTML = yuan_cards.map((yuan_item) => `
-      <div class="yuan_admin-stat">
-        <span>${yuan_escape(yuan_item.label)}</span>
-        <strong>${yuan_escape(yuan_item.value)}<em>${yuan_escape(yuan_item.unit)}</em></strong>
+    yang_el('statCards').innerHTML = yang_cards.map((yang_item) => `
+      <div class="yang_admin-stat">
+        <span>${yang_escape(yang_item.label)}</span>
+        <strong>${yang_escape(yang_item.value)}<em>${yang_escape(yang_item.unit)}</em></strong>
       </div>`).join('');
 
-    yuan_renderCharts(yuan_data);
+    yang_renderCharts(yang_data);
   }
 
-  function yuan_chart(yuan_id) {
-    const yuan_dom = yuan_el(yuan_id);
-    if (!yuan_dom || !window.echarts) return null;
-    if (!yuan_state.charts[yuan_id]) {
-      yuan_state.charts[yuan_id] = window.echarts.init(yuan_dom, null, { renderer: 'canvas' });
+  function yang_chart(yang_id) {
+    const yang_dom = yang_el(yang_id);
+    if (!yang_dom || !window.echarts) return null;
+    if (!yang_state.charts[yang_id]) {
+      yang_state.charts[yang_id] = window.echarts.init(yang_dom, null, { renderer: 'canvas' });
     }
-    return yuan_state.charts[yuan_id];
+    return yang_state.charts[yang_id];
   }
 
-  function yuan_renderCharts(yuan_data) {
-    const yuan_green = '#2f7a52';
-    const yuan_axis = {
+  function yang_renderCharts(yang_data) {
+    const yang_green = '#2f7a52';
+    const yang_axis = {
       axisLine: { lineStyle: { color: '#dfe3d8' } },
       axisLabel: { color: '#6b7568', fontSize: 11 },
       splitLine: { lineStyle: { color: '#eef1ea' } }
     };
 
-    const yuan_categoryChart = yuan_chart('chartCategory');
-    if (yuan_categoryChart) {
-      const yuan_list = yuan_data.categories || [];
-      yuan_categoryChart.setOption({
-        color: [yuan_green],
+    const yang_categoryChart = yang_chart('chartCategory');
+    if (yang_categoryChart) {
+      const yang_list = yang_data.categories || [];
+      yang_categoryChart.setOption({
+        color: [yang_green],
         grid: { left: 8, right: 16, top: 24, bottom: 8, containLabel: true },
         tooltip: { trigger: 'axis' },
         xAxis: {
           type: 'category',
-          data: yuan_list.map((yuan_item) => yuan_item.yuan_name),
-          axisLine: yuan_axis.axisLine,
-          axisLabel: { color: yuan_axis.axisLabel.color, fontSize: 10, interval: 0, rotate: 32 }
+          data: yang_list.map((yang_item) => yang_item.yang_name),
+          axisLine: yang_axis.axisLine,
+          axisLabel: { color: yang_axis.axisLabel.color, fontSize: 10, interval: 0, rotate: 32 }
         },
-        yAxis: { type: 'value', minInterval: 1, ...yuan_axis },
+        yAxis: { type: 'value', minInterval: 1, ...yang_axis },
         series: [{
           type: 'bar',
           barMaxWidth: 22,
           itemStyle: { borderRadius: [6, 6, 0, 0] },
-          data: yuan_list.map((yuan_item) => Number(yuan_item.yuan_count))
+          data: yang_list.map((yang_item) => Number(yang_item.yang_count))
         }]
       });
     }
 
-    const yuan_difficultyChart = yuan_chart('chartDifficulty');
-    if (yuan_difficultyChart) {
-      const yuan_list = yuan_data.difficulties || [];
-      yuan_difficultyChart.setOption({
+    const yang_difficultyChart = yang_chart('chartDifficulty');
+    if (yang_difficultyChart) {
+      const yang_list = yang_data.difficulties || [];
+      yang_difficultyChart.setOption({
         color: ['#4f9b6e', '#c8a35a', '#1f4d36'],
         tooltip: { trigger: 'item', formatter: '{b}：{c} 项（{d}%）' },
         legend: { bottom: 0, icon: 'circle', textStyle: { color: '#55645a', fontSize: 11 } },
@@ -187,425 +187,425 @@
           avoidLabelOverlap: true,
           itemStyle: { borderColor: '#fffdf8', borderWidth: 3 },
           label: { color: '#3c4d43', fontSize: 11, formatter: '{b}\n{c}' },
-          data: yuan_list.map((yuan_item) => ({ name: yuan_item.yuan_name, value: Number(yuan_item.yuan_count) }))
+          data: yang_list.map((yang_item) => ({ name: yang_item.yang_name, value: Number(yang_item.yang_count) }))
         }]
       });
     }
 
-    const yuan_topChart = yuan_chart('chartTop');
-    if (yuan_topChart) {
-      const yuan_list = (yuan_data.topArticles || []).slice().reverse();
-      yuan_topChart.setOption({
+    const yang_topChart = yang_chart('chartTop');
+    if (yang_topChart) {
+      const yang_list = (yang_data.topArticles || []).slice().reverse();
+      yang_topChart.setOption({
         color: ['#c8a35a'],
         grid: { left: 8, right: 30, top: 12, bottom: 8, containLabel: true },
         tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-        xAxis: { type: 'value', ...yuan_axis },
+        xAxis: { type: 'value', ...yang_axis },
         yAxis: {
           type: 'category',
-          data: yuan_list.map((yuan_item) => yuan_item.yuan_title.length > 18
-            ? `${yuan_item.yuan_title.slice(0, 18)}…`
-            : yuan_item.yuan_title),
-          axisLine: yuan_axis.axisLine,
-          axisLabel: { color: yuan_axis.axisLabel.color, fontSize: 11 }
+          data: yang_list.map((yang_item) => yang_item.yang_title.length > 18
+            ? `${yang_item.yang_title.slice(0, 18)}…`
+            : yang_item.yang_title),
+          axisLine: yang_axis.axisLine,
+          axisLabel: { color: yang_axis.axisLabel.color, fontSize: 11 }
         },
         series: [{
           type: 'bar',
           barMaxWidth: 16,
           itemStyle: { borderRadius: [0, 6, 6, 0] },
-          data: yuan_list.map((yuan_item) => Number(yuan_item.yuan_read_count))
+          data: yang_list.map((yang_item) => Number(yang_item.yang_read_count))
         }]
       });
     }
   }
 
   /* ---------------- 分页 ---------------- */
-  function yuan_renderPager(yuan_id, yuan_total, yuan_page, yuan_pageSize, yuan_onChange) {
-    const yuan_pages = Math.max(1, Math.ceil(yuan_total / yuan_pageSize));
-    const yuan_box = yuan_el(yuan_id);
-    yuan_box.innerHTML = `
-      <span>共 ${yuan_total} 条 · 第 ${yuan_page} / ${yuan_pages} 页</span>
-      <div class="yuan_admin-pagebtns">
-        <button type="button" class="yuan_chip" data-page="${yuan_page - 1}" ${yuan_page <= 1 ? 'disabled' : ''}>上一页</button>
-        <button type="button" class="yuan_chip" data-page="${yuan_page + 1}" ${yuan_page >= yuan_pages ? 'disabled' : ''}>下一页</button>
+  function yang_renderPager(yang_id, yang_total, yang_page, yang_pageSize, yang_onChange) {
+    const yang_pages = Math.max(1, Math.ceil(yang_total / yang_pageSize));
+    const yang_box = yang_el(yang_id);
+    yang_box.innerHTML = `
+      <span>共 ${yang_total} 条 · 第 ${yang_page} / ${yang_pages} 页</span>
+      <div class="yang_admin-pagebtns">
+        <button type="button" class="yang_chip" data-page="${yang_page - 1}" ${yang_page <= 1 ? 'disabled' : ''}>上一页</button>
+        <button type="button" class="yang_chip" data-page="${yang_page + 1}" ${yang_page >= yang_pages ? 'disabled' : ''}>下一页</button>
       </div>`;
-    yuan_box.querySelectorAll('button[data-page]').forEach((yuan_btn) => {
-      yuan_btn.addEventListener('click', () => {
-        const yuan_target = Number(yuan_btn.dataset.page);
-        if (yuan_target >= 1 && yuan_target <= yuan_pages) yuan_onChange(yuan_target);
+    yang_box.querySelectorAll('button[data-page]').forEach((yang_btn) => {
+      yang_btn.addEventListener('click', () => {
+        const yang_target = Number(yang_btn.dataset.page);
+        if (yang_target >= 1 && yang_target <= yang_pages) yang_onChange(yang_target);
       });
     });
   }
 
   /* ---------------- 文章 ---------------- */
-  async function yuan_loadCategories() {
-    const yuan_data = await yuan_api('/api/admin/categories');
-    yuan_state.categories = yuan_data.list || [];
-    const yuan_select = yuan_el('articleCategory');
-    const yuan_optionsHtml = ['<option value="">全部分类</option>'].concat(
-      yuan_state.categories.map((yuan_item) => `<option value="${yuan_item.yuan_id}">${yuan_escape(yuan_item.yuan_name)}</option>`)
+  async function yang_loadCategories() {
+    const yang_data = await yang_api('/api/admin/categories');
+    yang_state.categories = yang_data.list || [];
+    const yang_select = yang_el('articleCategory');
+    const yang_optionsHtml = ['<option value="">全部分类</option>'].concat(
+      yang_state.categories.map((yang_item) => `<option value="${yang_item.yang_id}">${yang_escape(yang_item.yang_name)}</option>`)
     ).join('');
-    if (yuan_select) yuan_select.innerHTML = yuan_optionsHtml;
-    return yuan_state.categories;
+    if (yang_select) yang_select.innerHTML = yang_optionsHtml;
+    return yang_state.categories;
   }
 
-  async function yuan_loadArticles() {
-    const yuan_query = yuan_state.article;
-    const yuan_data = await yuan_api(
-      `/api/admin/articles?page=${yuan_query.page}&pageSize=${yuan_query.pageSize}` +
-      `&keyword=${encodeURIComponent(yuan_query.keyword)}&categoryId=${yuan_query.categoryId || ''}`
+  async function yang_loadArticles() {
+    const yang_query = yang_state.article;
+    const yang_data = await yang_api(
+      `/api/admin/articles?page=${yang_query.page}&pageSize=${yang_query.pageSize}` +
+      `&keyword=${encodeURIComponent(yang_query.keyword)}&categoryId=${yang_query.categoryId || ''}`
     );
 
-    yuan_el('articleBody').innerHTML = (yuan_data.list || []).map((yuan_item) => `
+    yang_el('articleBody').innerHTML = (yang_data.list || []).map((yang_item) => `
       <tr>
-        <td>${yuan_item.yuan_id}</td>
-        <td class="yuan_admin-cell-title">${yuan_escape(yuan_item.yuan_title)}</td>
-        <td>${yuan_escape(yuan_item.yuan_category_name)}</td>
-        <td>${yuan_escape(yuan_item.yuan_author)}</td>
-        <td>${yuan_item.yuan_read_count}</td>
-        <td>${yuan_item.yuan_is_featured ? '<span class="yuan_admin-badge">精选</span>' : '—'}</td>
-        <td>${yuan_escape(yuan_date(yuan_item.yuan_published_at))}</td>
-        <td class="yuan_admin-ops">
-          <button type="button" data-edit="${yuan_item.yuan_id}">编辑</button>
-          <button type="button" class="is-danger" data-del="${yuan_item.yuan_id}">删除</button>
+        <td>${yang_item.yang_id}</td>
+        <td class="yang_admin-cell-title">${yang_escape(yang_item.yang_title)}</td>
+        <td>${yang_escape(yang_item.yang_category_name)}</td>
+        <td>${yang_escape(yang_item.yang_author)}</td>
+        <td>${yang_item.yang_read_count}</td>
+        <td>${yang_item.yang_is_featured ? '<span class="yang_admin-badge">精选</span>' : '—'}</td>
+        <td>${yang_escape(yang_date(yang_item.yang_published_at))}</td>
+        <td class="yang_admin-ops">
+          <button type="button" data-edit="${yang_item.yang_id}">编辑</button>
+          <button type="button" class="is-danger" data-del="${yang_item.yang_id}">删除</button>
         </td>
-      </tr>`).join('') || '<tr><td colspan="8" class="yuan_admin-empty">暂无数据</td></tr>';
+      </tr>`).join('') || '<tr><td colspan="8" class="yang_admin-empty">暂无数据</td></tr>';
 
-    yuan_el('articleBody').querySelectorAll('[data-edit]').forEach((yuan_btn) => {
-      yuan_btn.addEventListener('click', () => yuan_openArticleForm(Number(yuan_btn.dataset.edit)));
+    yang_el('articleBody').querySelectorAll('[data-edit]').forEach((yang_btn) => {
+      yang_btn.addEventListener('click', () => yang_openArticleForm(Number(yang_btn.dataset.edit)));
     });
-    yuan_el('articleBody').querySelectorAll('[data-del]').forEach((yuan_btn) => {
-      yuan_btn.addEventListener('click', () => yuan_remove('articles', Number(yuan_btn.dataset.del)));
+    yang_el('articleBody').querySelectorAll('[data-del]').forEach((yang_btn) => {
+      yang_btn.addEventListener('click', () => yang_remove('articles', Number(yang_btn.dataset.del)));
     });
 
-    yuan_renderPager('articlePager', yuan_data.total, yuan_data.page, yuan_data.pageSize, (yuan_page) => {
-      yuan_state.article.page = yuan_page;
-      yuan_loadArticles();
+    yang_renderPager('articlePager', yang_data.total, yang_data.page, yang_data.pageSize, (yang_page) => {
+      yang_state.article.page = yang_page;
+      yang_loadArticles();
     });
   }
 
-  async function yuan_openArticleForm(yuan_id) {
-    let yuan_row = null;
-    if (yuan_id) {
-      const yuan_data = await yuan_api(`/api/admin/articles/${yuan_id}`);
-      yuan_row = yuan_data.article;
+  async function yang_openArticleForm(yang_id) {
+    let yang_row = null;
+    if (yang_id) {
+      const yang_data = await yang_api(`/api/admin/articles/${yang_id}`);
+      yang_row = yang_data.article;
     }
 
-    yuan_state.editing = { entity: 'articles', id: yuan_id || 0 };
-    yuan_el('formTitle').textContent = yuan_id ? `编辑文章 #${yuan_id}` : '新增文章';
-    yuan_el('formBody').innerHTML = `
-      <label>标题<input name="title" required maxlength="120" value="${yuan_escape(yuan_row ? yuan_row.yuan_title : '')}"></label>
-      <label>所属分类<select name="categoryId" required>${yuan_state.categories.map((yuan_item) => `
-        <option value="${yuan_item.yuan_id}" ${yuan_row && Number(yuan_row.yuan_category_id) === yuan_item.yuan_id ? 'selected' : ''}>${yuan_escape(yuan_item.yuan_name)}</option>`).join('')}</select></label>
-      <label>作者<input name="author" required maxlength="40" value="${yuan_escape(yuan_row ? yuan_row.yuan_author : '杨长鉷')}"></label>
-      <label class="is-wide">摘要<textarea name="summary" rows="2" required maxlength="300">${yuan_escape(yuan_row ? yuan_row.yuan_summary : '')}</textarea></label>
-      <label class="is-wide">正文（支持 HTML）<textarea name="content" rows="6" required>${yuan_escape(yuan_row ? (yuan_row.yuan_content || '') : '')}</textarea></label>
-      <label>封面图路径<input name="coverImage" maxlength="500" value="${yuan_escape(yuan_row ? yuan_row.yuan_cover_image : 'images/placeholder.svg')}"></label>
-      <label>阅读量<input name="readCount" type="number" min="0" value="${yuan_row ? yuan_row.yuan_read_count : 0}"></label>
-      <label>发布时间<input name="publishedAt" type="datetime-local" value="${yuan_row ? yuan_localInput(yuan_row.yuan_published_at) : yuan_localInput()}"></label>
-      <label class="is-check"><input name="isFeatured" type="checkbox" ${yuan_row && yuan_row.yuan_is_featured ? 'checked' : ''}> 设为精选</label>`;
-    yuan_showModal();
+    yang_state.editing = { entity: 'articles', id: yang_id || 0 };
+    yang_el('formTitle').textContent = yang_id ? `编辑文章 #${yang_id}` : '新增文章';
+    yang_el('formBody').innerHTML = `
+      <label>标题<input name="title" required maxlength="120" value="${yang_escape(yang_row ? yang_row.yang_title : '')}"></label>
+      <label>所属分类<select name="categoryId" required>${yang_state.categories.map((yang_item) => `
+        <option value="${yang_item.yang_id}" ${yang_row && Number(yang_row.yang_category_id) === yang_item.yang_id ? 'selected' : ''}>${yang_escape(yang_item.yang_name)}</option>`).join('')}</select></label>
+      <label>作者<input name="author" required maxlength="40" value="${yang_escape(yang_row ? yang_row.yang_author : '杨长鉷')}"></label>
+      <label class="is-wide">摘要<textarea name="summary" rows="2" required maxlength="300">${yang_escape(yang_row ? yang_row.yang_summary : '')}</textarea></label>
+      <label class="is-wide">正文（支持 HTML）<textarea name="content" rows="6" required>${yang_escape(yang_row ? (yang_row.yang_content || '') : '')}</textarea></label>
+      <label>封面图路径<input name="coverImage" maxlength="500" value="${yang_escape(yang_row ? yang_row.yang_cover_image : 'images/placeholder.svg')}"></label>
+      <label>阅读量<input name="readCount" type="number" min="0" value="${yang_row ? yang_row.yang_read_count : 0}"></label>
+      <label>发布时间<input name="publishedAt" type="datetime-local" value="${yang_row ? yang_localInput(yang_row.yang_published_at) : yang_localInput()}"></label>
+      <label class="is-check"><input name="isFeatured" type="checkbox" ${yang_row && yang_row.yang_is_featured ? 'checked' : ''}> 设为精选</label>`;
+    yang_showModal();
   }
 
   /* ---------------- 技能 ---------------- */
-  async function yuan_loadSkills() {
-    const yuan_query = yuan_state.skill;
-    const yuan_data = await yuan_api(
-      `/api/admin/skills?page=${yuan_query.page}&pageSize=${yuan_query.pageSize}` +
-      `&keyword=${encodeURIComponent(yuan_query.keyword)}&difficulty=${encodeURIComponent(yuan_query.difficulty)}`
+  async function yang_loadSkills() {
+    const yang_query = yang_state.skill;
+    const yang_data = await yang_api(
+      `/api/admin/skills?page=${yang_query.page}&pageSize=${yang_query.pageSize}` +
+      `&keyword=${encodeURIComponent(yang_query.keyword)}&difficulty=${encodeURIComponent(yang_query.difficulty)}`
     );
 
-    yuan_el('skillBody').innerHTML = (yuan_data.list || []).map((yuan_item) => `
+    yang_el('skillBody').innerHTML = (yang_data.list || []).map((yang_item) => `
       <tr>
-        <td>${yuan_item.yuan_id}</td>
-        <td class="yuan_admin-cell-title">${yuan_escape(yuan_item.yuan_name)}</td>
-        <td>${yuan_escape(yuan_item.yuan_category_name)}</td>
-        <td>${yuan_escape(yuan_item.yuan_difficulty)}</td>
-        <td>${yuan_escape(yuan_item.yuan_environment)}</td>
-        <td>${yuan_escape(yuan_item.yuan_duration)}</td>
-        <td class="yuan_admin-ops">
-          <button type="button" data-edit="${yuan_item.yuan_id}">编辑</button>
-          <button type="button" class="is-danger" data-del="${yuan_item.yuan_id}">删除</button>
+        <td>${yang_item.yang_id}</td>
+        <td class="yang_admin-cell-title">${yang_escape(yang_item.yang_name)}</td>
+        <td>${yang_escape(yang_item.yang_category_name)}</td>
+        <td>${yang_escape(yang_item.yang_difficulty)}</td>
+        <td>${yang_escape(yang_item.yang_environment)}</td>
+        <td>${yang_escape(yang_item.yang_duration)}</td>
+        <td class="yang_admin-ops">
+          <button type="button" data-edit="${yang_item.yang_id}">编辑</button>
+          <button type="button" class="is-danger" data-del="${yang_item.yang_id}">删除</button>
         </td>
-      </tr>`).join('') || '<tr><td colspan="7" class="yuan_admin-empty">暂无数据</td></tr>';
+      </tr>`).join('') || '<tr><td colspan="7" class="yang_admin-empty">暂无数据</td></tr>';
 
-    yuan_el('skillBody').querySelectorAll('[data-edit]').forEach((yuan_btn) => {
-      yuan_btn.addEventListener('click', () => yuan_openSkillForm(Number(yuan_btn.dataset.edit), yuan_data.list));
+    yang_el('skillBody').querySelectorAll('[data-edit]').forEach((yang_btn) => {
+      yang_btn.addEventListener('click', () => yang_openSkillForm(Number(yang_btn.dataset.edit), yang_data.list));
     });
-    yuan_el('skillBody').querySelectorAll('[data-del]').forEach((yuan_btn) => {
-      yuan_btn.addEventListener('click', () => yuan_remove('skills', Number(yuan_btn.dataset.del)));
+    yang_el('skillBody').querySelectorAll('[data-del]').forEach((yang_btn) => {
+      yang_btn.addEventListener('click', () => yang_remove('skills', Number(yang_btn.dataset.del)));
     });
 
-    yuan_renderPager('skillPager', yuan_data.total, yuan_data.page, yuan_data.pageSize, (yuan_page) => {
-      yuan_state.skill.page = yuan_page;
-      yuan_loadSkills();
+    yang_renderPager('skillPager', yang_data.total, yang_data.page, yang_data.pageSize, (yang_page) => {
+      yang_state.skill.page = yang_page;
+      yang_loadSkills();
     });
   }
 
-  function yuan_openSkillForm(yuan_id, yuan_rows) {
-    const yuan_row = yuan_id ? (yuan_rows || []).find((yuan_item) => yuan_item.yuan_id === yuan_id) : null;
-    yuan_state.editing = { entity: 'skills', id: yuan_id || 0 };
-    yuan_el('formTitle').textContent = yuan_id ? `编辑技能 #${yuan_id}` : '新增技能';
-    yuan_el('formBody').innerHTML = `
-      <label>技能名称<input name="name" required maxlength="80" value="${yuan_escape(yuan_row ? yuan_row.yuan_name : '')}"></label>
-      <label>所属分类<select name="categoryId" required>${yuan_state.categories.map((yuan_item) => `
-        <option value="${yuan_item.yuan_id}" ${yuan_row && Number(yuan_row.yuan_category_id) === yuan_item.yuan_id ? 'selected' : ''}>${yuan_escape(yuan_item.yuan_name)}</option>`).join('')}</select></label>
-      <label>难度<select name="difficulty">${['入门', '进阶', '高阶'].map((yuan_item) => `
-        <option value="${yuan_item}" ${yuan_row && yuan_row.yuan_difficulty === yuan_item ? 'selected' : ''}>${yuan_item}</option>`).join('')}</select></label>
-      <label>预计耗时<input name="duration" required maxlength="40" value="${yuan_escape(yuan_row ? yuan_row.yuan_duration : '约 30 分钟')}"></label>
-      <label class="is-wide">适用环境<input name="environment" required maxlength="80" value="${yuan_escape(yuan_row ? yuan_row.yuan_environment : '')}"></label>
-      <label class="is-wide">操作步骤（每行一步）<textarea name="steps" rows="5" required>${yuan_escape(yuan_row ? yuan_row.yuan_steps : '')}</textarea></label>
-      <label class="is-wide">安全提示<textarea name="caution" rows="2" required maxlength="300">${yuan_escape(yuan_row ? yuan_row.yuan_caution : '')}</textarea></label>`;
-    yuan_showModal();
+  function yang_openSkillForm(yang_id, yang_rows) {
+    const yang_row = yang_id ? (yang_rows || []).find((yang_item) => yang_item.yang_id === yang_id) : null;
+    yang_state.editing = { entity: 'skills', id: yang_id || 0 };
+    yang_el('formTitle').textContent = yang_id ? `编辑技能 #${yang_id}` : '新增技能';
+    yang_el('formBody').innerHTML = `
+      <label>技能名称<input name="name" required maxlength="80" value="${yang_escape(yang_row ? yang_row.yang_name : '')}"></label>
+      <label>所属分类<select name="categoryId" required>${yang_state.categories.map((yang_item) => `
+        <option value="${yang_item.yang_id}" ${yang_row && Number(yang_row.yang_category_id) === yang_item.yang_id ? 'selected' : ''}>${yang_escape(yang_item.yang_name)}</option>`).join('')}</select></label>
+      <label>难度<select name="difficulty">${['入门', '进阶', '高阶'].map((yang_item) => `
+        <option value="${yang_item}" ${yang_row && yang_row.yang_difficulty === yang_item ? 'selected' : ''}>${yang_item}</option>`).join('')}</select></label>
+      <label>预计耗时<input name="duration" required maxlength="40" value="${yang_escape(yang_row ? yang_row.yang_duration : '约 30 分钟')}"></label>
+      <label class="is-wide">适用环境<input name="environment" required maxlength="80" value="${yang_escape(yang_row ? yang_row.yang_environment : '')}"></label>
+      <label class="is-wide">操作步骤（每行一步）<textarea name="steps" rows="5" required>${yang_escape(yang_row ? yang_row.yang_steps : '')}</textarea></label>
+      <label class="is-wide">安全提示<textarea name="caution" rows="2" required maxlength="300">${yang_escape(yang_row ? yang_row.yang_caution : '')}</textarea></label>`;
+    yang_showModal();
   }
 
   /* ---------------- 用户 ---------------- */
-  async function yuan_loadUsers() {
-    const yuan_query = yuan_state.user;
-    const yuan_data = await yuan_api(
-      `/api/admin/users?page=${yuan_query.page}&pageSize=${yuan_query.pageSize}` +
-      `&keyword=${encodeURIComponent(yuan_query.keyword)}&role=${encodeURIComponent(yuan_query.role)}`
+  async function yang_loadUsers() {
+    const yang_query = yang_state.user;
+    const yang_data = await yang_api(
+      `/api/admin/users?page=${yang_query.page}&pageSize=${yang_query.pageSize}` +
+      `&keyword=${encodeURIComponent(yang_query.keyword)}&role=${encodeURIComponent(yang_query.role)}`
     );
 
-    yuan_el('userBody').innerHTML = (yuan_data.list || []).map((yuan_item) => `
+    yang_el('userBody').innerHTML = (yang_data.list || []).map((yang_item) => `
       <tr>
-        <td>${yuan_item.yuan_id}</td>
-        <td class="yuan_admin-cell-title">${yuan_escape(yuan_item.yuan_username)}</td>
-        <td>${yuan_escape(yuan_item.yuan_nickname)}</td>
-        <td><span class="yuan_admin-badge ${yuan_item.yuan_role === 'admin' ? 'is-admin' : ''}">${yuan_escape(yuan_item.yuan_role)}</span></td>
-        <td>${yuan_escape(yuan_date(yuan_item.yuan_created_at))}</td>
-        <td class="yuan_admin-ops">
-          <button type="button" data-edit="${yuan_item.yuan_id}">编辑</button>
-          <button type="button" class="is-danger" data-del="${yuan_item.yuan_id}">删除</button>
+        <td>${yang_item.yang_id}</td>
+        <td class="yang_admin-cell-title">${yang_escape(yang_item.yang_username)}</td>
+        <td>${yang_escape(yang_item.yang_nickname)}</td>
+        <td><span class="yang_admin-badge ${yang_item.yang_role === 'admin' ? 'is-admin' : ''}">${yang_escape(yang_item.yang_role)}</span></td>
+        <td>${yang_escape(yang_date(yang_item.yang_created_at))}</td>
+        <td class="yang_admin-ops">
+          <button type="button" data-edit="${yang_item.yang_id}">编辑</button>
+          <button type="button" class="is-danger" data-del="${yang_item.yang_id}">删除</button>
         </td>
-      </tr>`).join('') || '<tr><td colspan="6" class="yuan_admin-empty">暂无数据</td></tr>';
+      </tr>`).join('') || '<tr><td colspan="6" class="yang_admin-empty">暂无数据</td></tr>';
 
-    yuan_el('userBody').querySelectorAll('[data-edit]').forEach((yuan_btn) => {
-      yuan_btn.addEventListener('click', () => yuan_openUserForm(Number(yuan_btn.dataset.edit), yuan_data.list));
+    yang_el('userBody').querySelectorAll('[data-edit]').forEach((yang_btn) => {
+      yang_btn.addEventListener('click', () => yang_openUserForm(Number(yang_btn.dataset.edit), yang_data.list));
     });
-    yuan_el('userBody').querySelectorAll('[data-del]').forEach((yuan_btn) => {
-      yuan_btn.addEventListener('click', () => yuan_remove('users', Number(yuan_btn.dataset.del)));
+    yang_el('userBody').querySelectorAll('[data-del]').forEach((yang_btn) => {
+      yang_btn.addEventListener('click', () => yang_remove('users', Number(yang_btn.dataset.del)));
     });
 
-    yuan_renderPager('userPager', yuan_data.total, yuan_data.page, yuan_data.pageSize, (yuan_page) => {
-      yuan_state.user.page = yuan_page;
-      yuan_loadUsers();
+    yang_renderPager('userPager', yang_data.total, yang_data.page, yang_data.pageSize, (yang_page) => {
+      yang_state.user.page = yang_page;
+      yang_loadUsers();
     });
   }
 
-  function yuan_openUserForm(yuan_id, yuan_rows) {
-    const yuan_row = yuan_id ? (yuan_rows || []).find((yuan_item) => yuan_item.yuan_id === yuan_id) : null;
-    yuan_state.editing = { entity: 'users', id: yuan_id || 0 };
-    yuan_el('formTitle').textContent = yuan_id ? `编辑用户 #${yuan_id}` : '新增用户';
-    yuan_el('formBody').innerHTML = `
-      <label>登录账号<input name="username" required maxlength="20" ${yuan_row ? 'disabled' : ''} value="${yuan_escape(yuan_row ? yuan_row.yuan_username : '')}" placeholder="4-20 位字母、数字或下划线"></label>
-      <label>角色<select name="role">${['user', 'admin'].map((yuan_item) => `
-        <option value="${yuan_item}" ${yuan_row && yuan_row.yuan_role === yuan_item ? 'selected' : ''}>${yuan_item}</option>`).join('')}</select></label>
-      <label>昵称<input name="nickname" maxlength="30" value="${yuan_escape(yuan_row ? yuan_row.yuan_nickname : '')}"></label>
-      <label>${yuan_row ? '重置密码（留空则不修改）' : '登录密码'}<input name="password" type="password" ${yuan_row ? '' : 'required'} placeholder="6-20 位，含字母和数字"></label>`;
-    yuan_showModal();
+  function yang_openUserForm(yang_id, yang_rows) {
+    const yang_row = yang_id ? (yang_rows || []).find((yang_item) => yang_item.yang_id === yang_id) : null;
+    yang_state.editing = { entity: 'users', id: yang_id || 0 };
+    yang_el('formTitle').textContent = yang_id ? `编辑用户 #${yang_id}` : '新增用户';
+    yang_el('formBody').innerHTML = `
+      <label>登录账号<input name="username" required maxlength="20" ${yang_row ? 'disabled' : ''} value="${yang_escape(yang_row ? yang_row.yang_username : '')}" placeholder="4-20 位字母、数字或下划线"></label>
+      <label>角色<select name="role">${['user', 'admin'].map((yang_item) => `
+        <option value="${yang_item}" ${yang_row && yang_row.yang_role === yang_item ? 'selected' : ''}>${yang_item}</option>`).join('')}</select></label>
+      <label>昵称<input name="nickname" maxlength="30" value="${yang_escape(yang_row ? yang_row.yang_nickname : '')}"></label>
+      <label>${yang_row ? '重置密码（留空则不修改）' : '登录密码'}<input name="password" type="password" ${yang_row ? '' : 'required'} placeholder="6-20 位，含字母和数字"></label>`;
+    yang_showModal();
   }
 
   /* ---------------- 删除 ---------------- */
-  let yuan_confirmResolve = null;
+  let yang_confirmResolve = null;
 
-  function yuan_confirm(yuan_message) {
-    yuan_el('confirmText').textContent = yuan_message;
-    yuan_el('confirmModal').hidden = false;
+  function yang_confirm(yang_message) {
+    yang_el('confirmText').textContent = yang_message;
+    yang_el('confirmModal').hidden = false;
     document.body.style.overflow = 'hidden';
-    return new Promise((yuan_resolve) => {
-      yuan_confirmResolve = yuan_resolve;
+    return new Promise((yang_resolve) => {
+      yang_confirmResolve = yang_resolve;
     });
   }
 
-  function yuan_closeConfirm(yuan_result) {
-    yuan_el('confirmModal').hidden = true;
+  function yang_closeConfirm(yang_result) {
+    yang_el('confirmModal').hidden = true;
     document.body.style.overflow = '';
-    if (yuan_confirmResolve) {
-      yuan_confirmResolve(yuan_result);
-      yuan_confirmResolve = null;
+    if (yang_confirmResolve) {
+      yang_confirmResolve(yang_result);
+      yang_confirmResolve = null;
     }
   }
 
-  document.querySelectorAll('[data-cclose]').forEach((yuan_node) => {
-    yuan_node.addEventListener('click', () => yuan_closeConfirm(false));
+  document.querySelectorAll('[data-cclose]').forEach((yang_node) => {
+    yang_node.addEventListener('click', () => yang_closeConfirm(false));
   });
-  yuan_el('confirmOk').addEventListener('click', () => yuan_closeConfirm(true));
+  yang_el('confirmOk').addEventListener('click', () => yang_closeConfirm(true));
 
-  async function yuan_remove(yuan_entity, yuan_id) {
-    const yuan_label = { articles: '文章', skills: '技能', users: '用户' }[yuan_entity];
-    const yuan_ok = await yuan_confirm(`确定删除这条${yuan_label}记录吗？该操作不可撤销。`);
-    if (!yuan_ok) return;
+  async function yang_remove(yang_entity, yang_id) {
+    const yang_label = { articles: '文章', skills: '技能', users: '用户' }[yang_entity];
+    const yang_ok = await yang_confirm(`确定删除这条${yang_label}记录吗？该操作不可撤销。`);
+    if (!yang_ok) return;
 
     try {
-      await yuan_api(`/api/admin/${yuan_entity}/${yuan_id}`, { method: 'DELETE' });
-      if (yuan_entity === 'articles') yuan_loadArticles();
-      if (yuan_entity === 'skills') yuan_loadSkills();
-      if (yuan_entity === 'users') yuan_loadUsers();
-    } catch (yuan_error) {
-      window.setTimeout(() => yuan_alert(`删除失败：${yuan_error.message}`), 0);
+      await yang_api(`/api/admin/${yang_entity}/${yang_id}`, { method: 'DELETE' });
+      if (yang_entity === 'articles') yang_loadArticles();
+      if (yang_entity === 'skills') yang_loadSkills();
+      if (yang_entity === 'users') yang_loadUsers();
+    } catch (yang_error) {
+      window.setTimeout(() => yang_alert(`删除失败：${yang_error.message}`), 0);
     }
   }
 
-  function yuan_alert(yuan_message) {
-    yuan_el('formTitle').textContent = '操作提示';
-    yuan_el('formBody').innerHTML = `<p class="yuan_admin-alert-text">${yuan_escape(yuan_message)}</p>`;
-    yuan_el('formDialog').querySelector('.yuan_admin-dialog-foot').querySelector('.yuan_btn').hidden = true;
-    yuan_el('formMsg').hidden = true;
-    yuan_state.editing = { entity: 'alert', id: 0 };
-    yuan_el('formModal').hidden = false;
+  function yang_alert(yang_message) {
+    yang_el('formTitle').textContent = '操作提示';
+    yang_el('formBody').innerHTML = `<p class="yang_admin-alert-text">${yang_escape(yang_message)}</p>`;
+    yang_el('formDialog').querySelector('.yang_admin-dialog-foot').querySelector('.yang_btn').hidden = true;
+    yang_el('formMsg').hidden = true;
+    yang_state.editing = { entity: 'alert', id: 0 };
+    yang_el('formModal').hidden = false;
   }
 
   /* ---------------- 表单弹窗 ---------------- */
-  function yuan_showModal() {
-    yuan_el('formMsg').hidden = true;
-    yuan_el('formSubmit').hidden = false;
-    yuan_el('formModal').hidden = false;
+  function yang_showModal() {
+    yang_el('formMsg').hidden = true;
+    yang_el('formSubmit').hidden = false;
+    yang_el('formModal').hidden = false;
     document.body.style.overflow = 'hidden';
   }
 
-  function yuan_hideModal() {
-    yuan_el('formModal').hidden = true;
+  function yang_hideModal() {
+    yang_el('formModal').hidden = true;
     document.body.style.overflow = '';
-    yuan_state.editing = null;
+    yang_state.editing = null;
   }
 
-  function yuan_readForm() {
-    const yuan_form = yuan_el('formDialog');
-    const yuan_data = {};
-    yuan_form.querySelectorAll('input, select, textarea').forEach((yuan_field) => {
-      if (!yuan_field.name) return;
-      if (yuan_field.type === 'checkbox') {
-        yuan_data[yuan_field.name] = yuan_field.checked;
-      } else if (!yuan_field.disabled) {
-        yuan_data[yuan_field.name] = yuan_field.value;
+  function yang_readForm() {
+    const yang_form = yang_el('formDialog');
+    const yang_data = {};
+    yang_form.querySelectorAll('input, select, textarea').forEach((yang_field) => {
+      if (!yang_field.name) return;
+      if (yang_field.type === 'checkbox') {
+        yang_data[yang_field.name] = yang_field.checked;
+      } else if (!yang_field.disabled) {
+        yang_data[yang_field.name] = yang_field.value;
       }
     });
-    return yuan_data;
+    return yang_data;
   }
 
-  yuan_el('formDialog').addEventListener('submit', async (yuan_event) => {
-    yuan_event.preventDefault();
-    const yuan_editing = yuan_state.editing;
-    if (!yuan_editing || yuan_editing.entity === 'alert') return;
+  yang_el('formDialog').addEventListener('submit', async (yang_event) => {
+    yang_event.preventDefault();
+    const yang_editing = yang_state.editing;
+    if (!yang_editing || yang_editing.entity === 'alert') return;
 
-    const yuan_payload = yuan_readForm();
-    const yuan_submit = yuan_el('formSubmit');
-    yuan_submit.disabled = true;
+    const yang_payload = yang_readForm();
+    const yang_submit = yang_el('formSubmit');
+    yang_submit.disabled = true;
 
     try {
-      if (yuan_editing.id) {
-        await yuan_api(`/api/admin/${yuan_editing.entity}/${yuan_editing.id}`, {
+      if (yang_editing.id) {
+        await yang_api(`/api/admin/${yang_editing.entity}/${yang_editing.id}`, {
           method: 'PUT',
-          body: JSON.stringify(yuan_payload)
+          body: JSON.stringify(yang_payload)
         });
       } else {
-        await yuan_api(`/api/admin/${yuan_editing.entity}`, {
+        await yang_api(`/api/admin/${yang_editing.entity}`, {
           method: 'POST',
-          body: JSON.stringify(yuan_payload)
+          body: JSON.stringify(yang_payload)
         });
       }
 
-      yuan_hideModal();
-      if (yuan_editing.entity === 'articles') yuan_loadArticles();
-      if (yuan_editing.entity === 'skills') yuan_loadSkills();
-      if (yuan_editing.entity === 'users') yuan_loadUsers();
-    } catch (yuan_error) {
-      yuan_toast(yuan_error.message, 'error');
+      yang_hideModal();
+      if (yang_editing.entity === 'articles') yang_loadArticles();
+      if (yang_editing.entity === 'skills') yang_loadSkills();
+      if (yang_editing.entity === 'users') yang_loadUsers();
+    } catch (yang_error) {
+      yang_toast(yang_error.message, 'error');
     } finally {
-      yuan_submit.disabled = false;
+      yang_submit.disabled = false;
     }
   });
 
-  document.querySelectorAll('[data-close]').forEach((yuan_node) => {
-    yuan_node.addEventListener('click', yuan_hideModal);
+  document.querySelectorAll('[data-close]').forEach((yang_node) => {
+    yang_node.addEventListener('click', yang_hideModal);
   });
-  document.addEventListener('keydown', (yuan_event) => {
-    if (yuan_event.key === 'Escape' && !yuan_el('formModal').hidden) yuan_hideModal();
+  document.addEventListener('keydown', (yang_event) => {
+    if (yang_event.key === 'Escape' && !yang_el('formModal').hidden) yang_hideModal();
   });
 
   /* ---------------- 事件绑定 ---------------- */
-  function yuan_debounce(yuan_fn, yuan_delay) {
-    let yuan_timer = 0;
+  function yang_debounce(yang_fn, yang_delay) {
+    let yang_timer = 0;
     return function () {
-      window.clearTimeout(yuan_timer);
-      yuan_timer = window.setTimeout(yuan_fn, yuan_delay);
+      window.clearTimeout(yang_timer);
+      yang_timer = window.setTimeout(yang_fn, yang_delay);
     };
   }
 
-  document.querySelectorAll('.yuan_admin-navitem').forEach((yuan_btn) => {
-    yuan_btn.addEventListener('click', () => yuan_setView(yuan_btn.dataset.view));
+  document.querySelectorAll('.yang_admin-navitem').forEach((yang_btn) => {
+    yang_btn.addEventListener('click', () => yang_setView(yang_btn.dataset.view));
   });
 
-  yuan_el('articleKeyword').addEventListener('input', yuan_debounce(function () {
-    yuan_state.article.keyword = yuan_el('articleKeyword').value.trim();
-    yuan_state.article.page = 1;
-    yuan_loadArticles();
+  yang_el('articleKeyword').addEventListener('input', yang_debounce(function () {
+    yang_state.article.keyword = yang_el('articleKeyword').value.trim();
+    yang_state.article.page = 1;
+    yang_loadArticles();
   }, 350));
 
-  yuan_el('articleCategory').addEventListener('change', function () {
-    yuan_state.article.categoryId = yuan_el('articleCategory').value;
-    yuan_state.article.page = 1;
-    yuan_loadArticles();
+  yang_el('articleCategory').addEventListener('change', function () {
+    yang_state.article.categoryId = yang_el('articleCategory').value;
+    yang_state.article.page = 1;
+    yang_loadArticles();
   });
 
-  yuan_el('skillKeyword').addEventListener('input', yuan_debounce(function () {
-    yuan_state.skill.keyword = yuan_el('skillKeyword').value.trim();
-    yuan_state.skill.page = 1;
-    yuan_loadSkills();
+  yang_el('skillKeyword').addEventListener('input', yang_debounce(function () {
+    yang_state.skill.keyword = yang_el('skillKeyword').value.trim();
+    yang_state.skill.page = 1;
+    yang_loadSkills();
   }, 350));
 
-  yuan_el('skillDifficulty').addEventListener('change', function () {
-    yuan_state.skill.difficulty = yuan_el('skillDifficulty').value;
-    yuan_state.skill.page = 1;
-    yuan_loadSkills();
+  yang_el('skillDifficulty').addEventListener('change', function () {
+    yang_state.skill.difficulty = yang_el('skillDifficulty').value;
+    yang_state.skill.page = 1;
+    yang_loadSkills();
   });
 
-  yuan_el('userKeyword').addEventListener('input', yuan_debounce(function () {
-    yuan_state.user.keyword = yuan_el('userKeyword').value.trim();
-    yuan_state.user.page = 1;
-    yuan_loadUsers();
+  yang_el('userKeyword').addEventListener('input', yang_debounce(function () {
+    yang_state.user.keyword = yang_el('userKeyword').value.trim();
+    yang_state.user.page = 1;
+    yang_loadUsers();
   }, 350));
 
-  yuan_el('userRole').addEventListener('change', function () {
-    yuan_state.user.role = yuan_el('userRole').value;
-    yuan_state.user.page = 1;
-    yuan_loadUsers();
+  yang_el('userRole').addEventListener('change', function () {
+    yang_state.user.role = yang_el('userRole').value;
+    yang_state.user.page = 1;
+    yang_loadUsers();
   });
 
-  yuan_el('articleAdd').addEventListener('click', () => yuan_openArticleForm(0));
-  yuan_el('skillAdd').addEventListener('click', () => yuan_openSkillForm(0));
-  yuan_el('userAdd').addEventListener('click', () => yuan_openUserForm(0));
+  yang_el('articleAdd').addEventListener('click', () => yang_openArticleForm(0));
+  yang_el('skillAdd').addEventListener('click', () => yang_openSkillForm(0));
+  yang_el('userAdd').addEventListener('click', () => yang_openUserForm(0));
 
-  yuan_el('adminLogout').addEventListener('click', function () {
-    localStorage.removeItem(yuan_TOKEN_KEY);
-    localStorage.removeItem(yuan_USER_KEY);
+  yang_el('adminLogout').addEventListener('click', function () {
+    localStorage.removeItem(yang_TOKEN_KEY);
+    localStorage.removeItem(yang_USER_KEY);
     window.location.href = 'login.html';
   });
 
-  window.addEventListener('resize', yuan_debounce(function () {
-    Object.values(yuan_state.charts).forEach((yuan_chartInstance) => yuan_chartInstance.resize());
+  window.addEventListener('resize', yang_debounce(function () {
+    Object.values(yang_state.charts).forEach((yang_chartInstance) => yang_chartInstance.resize());
   }, 180));
 
   /* ---------------- 初始化 ---------------- */
-  function yuan_initUser() {
-    let yuan_user = null;
+  function yang_initUser() {
+    let yang_user = null;
     try {
-      yuan_user = JSON.parse(localStorage.getItem(yuan_USER_KEY) || 'null');
-    } catch (yuan_error) {
-      yuan_user = null;
+      yang_user = JSON.parse(localStorage.getItem(yang_USER_KEY) || 'null');
+    } catch (yang_error) {
+      yang_user = null;
     }
-    const yuan_name = (yuan_user && (yuan_user.yuan_nickname || yuan_user.yuan_username)) || '管理员';
-    yuan_el('adminUser').textContent = yuan_name;
-    yuan_el('adminAvatar').textContent = yuan_name.slice(0, 1);
+    const yang_name = (yang_user && (yang_user.yang_nickname || yang_user.yang_username)) || '管理员';
+    yang_el('adminUser').textContent = yang_name;
+    yang_el('adminAvatar').textContent = yang_name.slice(0, 1);
   }
 
-  (async function yuan_init() {
-    yuan_initUser();
+  (async function yang_init() {
+    yang_initUser();
     try {
-      await yuan_loadCategories();
-    } catch (yuan_error) {
-      console.error('[后台] 分类加载失败：', yuan_error);
+      await yang_loadCategories();
+    } catch (yang_error) {
+      console.error('[后台] 分类加载失败：', yang_error);
     }
-    yuan_setView('dashboard');
+    yang_setView('dashboard');
   })();
 })();

@@ -1,7 +1,7 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
 SET NAMES utf8mb4;
 
-INSERT INTO yuan_categories (yuan_id, yuan_name, yuan_slug, yuan_icon, yuan_description, yuan_sort_order) VALUES
+INSERT INTO yang_categories (yang_id, yang_name, yang_slug, yang_icon, yang_description, yang_sort_order) VALUES
 (1, '水源获取', 'water', 'water', '寻找、收集与净化野外饮用水，避免脱水与水源性疾病。', 1),
 (2, '野外取火', 'fire', 'fire', '掌握多种生火方式，用火取暖、净水、烹饪与求救。', 2),
 (3, '庇护所搭建', 'shelter', 'shelter', '在风雨与低温中搭建可靠庇护所，保存核心体温。', 3),
@@ -11,7 +11,7 @@ INSERT INTO yuan_categories (yuan_id, yuan_name, yuan_slug, yuan_icon, yuan_desc
 (7, '天气判断', 'weather', 'weather', '读懂云、风与水位变化，提前规避暴雨与山洪。', 7),
 (8, '求救信号', 'signal', 'signal', '使用声、光、烟与地面标记发出标准化求救信号。', 8);
 
-INSERT INTO yuan_articles (yuan_id, yuan_category_id, yuan_title, yuan_summary, yuan_content, yuan_cover_image, yuan_author, yuan_read_count, yuan_is_featured, yuan_published_at) VALUES
+INSERT INTO yang_articles (yang_id, yang_category_id, yang_title, yang_summary, yang_content, yang_cover_image, yang_author, yang_read_count, yang_is_featured, yang_published_at) VALUES
 (1, 1, '野外如何找到安全饮用水：从寻源到消毒',
 '缺水比饥饿更快致命。本文梳理寻源顺序、取水禁忌与三种可靠的水质处理方法，帮你在荒野喝到安全的水。',
 '<p>在荒野中，缺水比饥饿更快致命。高温环境下，成年人每天至少需要 2 至 3 升水；一旦出现口渴、尿色加深、头晕或注意力涣散，说明脱水已经开始。</p><h3>寻找水源的优先级</h3><ul><li>流动的地表水：山涧、溪流，尽量取上游位置。</li><li>泉水与渗水：岩壁苔藓处常有渗水，可挖小坑汇集。</li><li>雨水：用防雨布、大树叶或容器收集。</li><li>植物取水：清晨收集露水，谨慎取用含水量高的藤本植物汁液。</li></ul><h3>这些水不要直接饮用</h3><p>看似清澈的溪水也可能携带动物粪便带来的细菌与寄生虫。所有野外水源都应处理后再饮用：煮沸 1 分钟以上、使用滤水器过滤、或按说明投加净水片。其中煮沸是最可靠的消毒方式。</p><h3>简易三级过滤</h3><p>用塑料瓶、细沙、木炭碎、碎石与布片可制作三级过滤器，它能去除泥沙与部分杂质，但不能杀灭微生物，过滤后的水仍需煮沸或消毒。</p><p>最后提醒：死水、发绿的水、有异味的水、营地下游的水，一律不取。</p>',
@@ -63,7 +63,7 @@ INSERT INTO yuan_articles (yuan_id, yuan_category_id, yuan_title, yuan_summary, 
 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tent%20campsite%20by%20a%20lake%20at%20sunset%2C%20mountains%2C%20realistic&image_size=landscape_16_9',
 '陈岩', 640, 0, '2026-10-26 08:40:00');
 
-INSERT INTO yuan_skills (yuan_id, yuan_category_id, yuan_name, yuan_difficulty, yuan_environment, yuan_duration, yuan_steps, yuan_caution) VALUES
+INSERT INTO yang_skills (yang_id, yang_category_id, yang_name, yang_difficulty, yang_environment, yang_duration, yang_steps, yang_caution) VALUES
 (1, 2, '弓钻取火', '高阶', '干燥林地，避风处', '40 至 60 分钟',
 '1. 准备干燥的引火绒与接火物，铺在避风处。
 2. 用有弹性的硬木做弓，藤条或鞋带做弓弦。
@@ -129,7 +129,7 @@ INSERT INTO yuan_skills (yuan_id, yuan_category_id, yuan_name, yuan_difficulty, 
 6. 配合哨声与鲜艳衣物提高被发现概率。',
 '不要直视反射光以免灼伤眼睛；光斑扫动频率控制在每分钟 3 至 4 次，避免误导救援人员。');
 
-INSERT INTO yuan_gear (yuan_id, yuan_name, yuan_category, yuan_purpose, yuan_weight, yuan_price, yuan_rating, yuan_image) VALUES
+INSERT INTO yang_gear (yang_id, yang_name, yang_category, yang_purpose, yang_weight, yang_price, yang_rating, yang_image) VALUES
 (1, '求生直刀', '刀具', '切割绳索、劈柴、削制引火物，是全场景基础工具', '280g', 398.00, 4.8,
 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=survival%20knife%20with%20black%20handle%20on%20wooden%20table%2C%20product%20photo&image_size=landscape_4_3'),
 (2, '镁棒打火石', '火源', '潮湿环境下可靠点火，可反复使用上千次', '30g', 45.00, 4.7,
@@ -147,7 +147,7 @@ INSERT INTO yuan_gear (yuan_id, yuan_name, yuan_category, yuan_purpose, yuan_wei
 (8, '压缩能量棒', '食物', '高热量应急补给，轻便耐储存', '240g', 59.00, 4.2,
 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=energy%20bars%20and%20nuts%20on%20hiking%20map%2C%20product%20photo&image_size=landscape_4_3');
 
-INSERT INTO yuan_quiz_questions (yuan_id, yuan_category, yuan_question, yuan_option_a, yuan_option_b, yuan_option_c, yuan_option_d, yuan_answer, yuan_explanation) VALUES
+INSERT INTO yang_quiz_questions (yang_id, yang_category, yang_question, yang_option_a, yang_option_b, yang_option_c, yang_option_d, yang_answer, yang_explanation) VALUES
 (1, '水源获取', '野外取到清澈的溪水后，最可靠的消毒方式是？', '直接饮用', '静置沉淀两小时', '煮沸一分钟以上', '用布过滤', 'C', '煮沸能杀灭绝大多数细菌、病毒与寄生虫，是最可靠的消毒方式；布过滤只能去除泥沙。'),
 (2, '野外取火', '下列哪种材料最适合做引火绒？', '新鲜松针', '干燥的桦树皮', '湿苔藓', '粗大的湿树枝', 'B', '干燥桦树皮含油脂、易点燃，是优质的天然引火物。'),
 (3, '庇护所搭建', '营地选址时，离水源的正确距离是？', '紧贴水边', '50 米以上', '越远越好，至少 2 公里', '不限距离', 'B', '离水源 50 米以上既能方便取水，又能减少蚊虫与污染水源的风险。'),
@@ -159,7 +159,7 @@ INSERT INTO yuan_quiz_questions (yuan_id, yuan_category, yuan_question, yuan_opt
 (9, '野外急救', '疑似重度失温者出现意识模糊时，正确做法是？', '让其饮酒取暖', '用力搓揉四肢', '缓慢复温并尽快送医，不要喂食', '让其站立活动', 'C', '重度失温需缓慢复温并尽快就医，饮酒和搓揉四肢会加重风险，意识不清者禁止喂食。'),
 (10, '野外急救', '热射病（重度中暑）的典型表现是？', '皮肤湿冷、剧烈发抖', '皮肤干热、意识障碍', '持续打喷嚏', '手脚麻木', 'B', '热射病表现为皮肤干热、核心体温升高并伴意识障碍，属于致命急症，需立即降温送医。');
 
-INSERT INTO yuan_tips (yuan_id, yuan_title, yuan_content, yuan_scene, yuan_level) VALUES
+INSERT INTO yang_tips (yang_id, yang_title, yang_content, yang_scene, yang_level) VALUES
 (1, '三三制原则', '迷路后先停下，保证三小时内的保暖、饮水与庇护，再决定下一步行动。', '迷路', '必知'),
 (2, '尿液颜色自检', '尿液呈深黄色说明补水不足，应尽快寻找水源并减少剧烈运动。', '高温徒步', '必知'),
 (3, '备份火种', '把打火石、火柴与引火物分开放进不同口袋，避免一次落水全部失效。', '涉水行程', '建议'),
@@ -174,5 +174,5 @@ INSERT INTO yuan_tips (yuan_id, yuan_title, yuan_content, yuan_scene, yuan_level
 -- 原封面/装备图使用在线图片地址（CDN），不符合"静态资源全部本地"的要求。
 -- 已下载到 frontend/images/covers/，此处统一改为本地相对路径。
 -- ============================================================
-UPDATE yuan_articles SET yuan_cover_image = CONCAT('images/covers/article-', yuan_id, '.jpg');
-UPDATE yuan_gear SET yuan_image = CONCAT('images/covers/gear-', yuan_id, '.jpg');
+UPDATE yang_articles SET yang_cover_image = CONCAT('images/covers/article-', yang_id, '.jpg');
+UPDATE yang_gear SET yang_image = CONCAT('images/covers/gear-', yang_id, '.jpg');

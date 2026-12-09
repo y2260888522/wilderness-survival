@@ -1,17 +1,17 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
 
 /* ===== 内页页头 ===== */
-.yuan_page-hero {
+.yang_page-hero {
   position: relative;
   overflow: hidden;
   padding: 60px 0 54px;
   background:
     radial-gradient(circle at 84% 12%, rgba(191, 101, 41, 0.12), transparent 40%),
-    linear-gradient(180deg, #eee7d8 0%, var(--yuan_bg) 100%);
-  border-bottom: 1px solid var(--yuan_line);
+    linear-gradient(180deg, #eee7d8 0%, var(--yang_bg) 100%);
+  border-bottom: 1px solid var(--yang_line);
 }
 
-.yuan_page-hero::after {
+.yang_page-hero::after {
   content: "";
   position: absolute;
   right: -80px;
@@ -22,44 +22,44 @@
   border: 1px solid rgba(44, 95, 69, 0.16);
 }
 
-.yuan_breadcrumb {
+.yang_breadcrumb {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 18px;
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_breadcrumb a:hover {
-  color: var(--yuan_green);
+.yang_breadcrumb a:hover {
+  color: var(--yang_green);
 }
 
-.yuan_breadcrumb svg {
+.yang_breadcrumb svg {
   width: 13px;
   height: 13px;
 }
 
-.yuan_page-hero h1 {
-  font-family: var(--yuan_font-serif);
+.yang_page-hero h1 {
+  font-family: var(--yang_font-serif);
   font-size: clamp(32px, 4vw, 48px);
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_page-hero p {
+.yang_page-hero p {
   max-width: 620px;
   margin-top: 14px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   font-size: 15.5px;
 }
 
-.yuan_page-hero-inner {
+.yang_page-hero-inner {
   position: relative;
   z-index: 2;
 }
 
 /* ===== 筛选栏 ===== */
-.yuan_filter-bar {
+.yang_filter-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -68,67 +68,67 @@
   margin-bottom: 30px;
 }
 
-.yuan_chips {
+.yang_chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.yuan_chip {
+.yang_chip {
   padding: 8px 16px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 999px;
-  background: var(--yuan_card);
-  color: var(--yuan_ink-2);
+  background: var(--yang_card);
+  color: var(--yang_ink-2);
   font-size: 13.5px;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.yuan_chip:hover {
+.yang_chip:hover {
   border-color: rgba(44, 95, 69, 0.4);
-  color: var(--yuan_green);
+  color: var(--yang_green);
 }
 
-.yuan_chip.yuan_active {
-  background: var(--yuan_green);
-  border-color: var(--yuan_green);
+.yang_chip.yang_active {
+  background: var(--yang_green);
+  border-color: var(--yang_green);
   color: #fbf8ef;
 }
 
-.yuan_search-box {
+.yang_search-box {
   display: flex;
   align-items: center;
   gap: 8px;
   height: 44px;
   padding: 0 8px 0 16px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 999px;
-  background: var(--yuan_card);
+  background: var(--yang_card);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.yuan_search-box:focus-within {
+.yang_search-box:focus-within {
   border-color: rgba(44, 95, 69, 0.45);
   box-shadow: 0 0 0 4px rgba(44, 95, 69, 0.08);
 }
 
-.yuan_search-box svg {
+.yang_search-box svg {
   flex: none;
   width: 17px;
   height: 17px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_search-box input {
+.yang_search-box input {
   width: 210px;
   border: none;
   outline: none;
   background: transparent;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
   font-size: 14px;
 }
 
-.yuan_search-box button {
+.yang_search-box button {
   flex: none;
   width: 32px;
   height: 32px;
@@ -136,18 +136,18 @@
   place-items: center;
   border: none;
   border-radius: 50%;
-  background: var(--yuan_green);
+  background: var(--yang_green);
   color: #fbf8ef;
 }
 
-.yuan_search-box button svg {
+.yang_search-box button svg {
   width: 15px;
   height: 15px;
   color: currentColor;
 }
 
 /* ===== 分页 ===== */
-.yuan_pager {
+.yang_pager {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -155,115 +155,115 @@
   margin-top: 40px;
 }
 
-.yuan_pager button {
+.yang_pager button {
   min-width: 40px;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 10px;
-  background: var(--yuan_card);
-  color: var(--yuan_ink-2);
+  background: var(--yang_card);
+  color: var(--yang_ink-2);
   font-size: 14px;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.yuan_pager button:hover:not(:disabled) {
-  border-color: var(--yuan_green);
-  color: var(--yuan_green);
+.yang_pager button:hover:not(:disabled) {
+  border-color: var(--yang_green);
+  color: var(--yang_green);
 }
 
-.yuan_pager button.yuan_active {
-  background: var(--yuan_green);
-  border-color: var(--yuan_green);
+.yang_pager button.yang_active {
+  background: var(--yang_green);
+  border-color: var(--yang_green);
   color: #fbf8ef;
 }
 
-.yuan_pager button:disabled {
+.yang_pager button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-.yuan_pager-info {
+.yang_pager-info {
   margin-left: 8px;
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
 /* ===== 文章详情 ===== */
-.yuan_article-page {
+.yang_article-page {
   padding: 56px 0 84px;
 }
 
-.yuan_article-head {
+.yang_article-head {
   max-width: 780px;
   margin: 0 auto;
   text-align: center;
 }
 
-.yuan_article-head .yuan_article-tag-inline {
+.yang_article-head .yang_article-tag-inline {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 5px 14px;
   border-radius: 999px;
-  background: var(--yuan_green-soft);
-  color: var(--yuan_green-deep);
+  background: var(--yang_green-soft);
+  color: var(--yang_green-deep);
   font-size: 12.5px;
   font-weight: 600;
 }
 
-.yuan_article-head h1 {
+.yang_article-head h1 {
   margin: 18px 0 16px;
-  font-family: var(--yuan_font-serif);
+  font-family: var(--yang_font-serif);
   font-size: clamp(28px, 4vw, 44px);
   line-height: 1.25;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_article-head .yuan_article-meta {
+.yang_article-head .yang_article-meta {
   justify-content: center;
   padding-top: 0;
   font-size: 13px;
 }
 
-.yuan_article-main-cover {
+.yang_article-main-cover {
   max-width: 920px;
   margin: 36px auto 0;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 22px;
-  background: var(--yuan_bg-soft);
-  box-shadow: var(--yuan_shadow-sm);
+  background: var(--yang_bg-soft);
+  box-shadow: var(--yang_shadow-sm);
 }
 
-.yuan_article-main-cover img {
+.yang_article-main-cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.yuan_article-content {
+.yang_article-content {
   max-width: 760px;
   margin: 48px auto 0;
   font-size: 16.5px;
   line-height: 1.95;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_article-content h3 {
+.yang_article-content h3 {
   margin: 36px 0 12px;
-  font-family: var(--yuan_font-serif);
+  font-family: var(--yang_font-serif);
   font-size: 24px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
   padding-left: 14px;
-  border-left: 3px solid var(--yuan_orange);
+  border-left: 3px solid var(--yang_orange);
 }
 
-.yuan_article-content p {
+.yang_article-content p {
   margin: 14px 0;
 }
 
-.yuan_article-content ul {
+.yang_article-content ul {
   display: grid;
   gap: 8px;
   margin: 16px 0;
@@ -271,12 +271,12 @@
   list-style: none;
 }
 
-.yuan_article-content ul li {
+.yang_article-content ul li {
   position: relative;
   padding-left: 22px;
 }
 
-.yuan_article-content ul li::before {
+.yang_article-content ul li::before {
   content: "";
   position: absolute;
   left: 4px;
@@ -284,77 +284,77 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--yuan_orange);
+  background: var(--yang_orange);
 }
 
-.yuan_related-section {
+.yang_related-section {
   max-width: 1160px;
   margin: 72px auto 0;
   padding-top: 44px;
-  border-top: 1px solid var(--yuan_line);
+  border-top: 1px solid var(--yang_line);
 }
 
-.yuan_related-section h2 {
-  font-family: var(--yuan_font-serif);
+.yang_related-section h2 {
+  font-family: var(--yang_font-serif);
   font-size: 26px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_related-grid {
+.yang_related-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   margin-top: 24px;
 }
 
-.yuan_related-card {
+.yang_related-card {
   display: block;
   padding: 22px 24px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius);
-  background: var(--yuan_card);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius);
+  background: var(--yang_card);
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-.yuan_related-card:hover {
+.yang_related-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--yuan_shadow-sm);
+  box-shadow: var(--yang_shadow-sm);
 }
 
-.yuan_related-card h3 {
+.yang_related-card h3 {
   font-size: 16px;
   line-height: 1.5;
 }
 
-.yuan_related-card p {
+.yang_related-card p {
   margin-top: 8px;
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.yuan_related-card span {
+.yang_related-card span {
   display: inline-block;
   margin-top: 14px;
   font-size: 12.5px;
-  color: var(--yuan_green);
+  color: var(--yang_green);
   font-weight: 600;
 }
 
 /* ===== 自测页 ===== */
-.yuan_quiz-page {
+.yang_quiz-page {
   padding: 48px 0 84px;
 }
 
-.yuan_quiz-shell {
+.yang_quiz-shell {
   max-width: 900px;
   margin: 0 auto;
 }
 
-.yuan_quiz-progress-card {
+.yang_quiz-progress-card {
   position: sticky;
   top: 88px;
   z-index: 10;
@@ -362,52 +362,52 @@
   align-items: center;
   gap: 24px;
   padding: 18px 24px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius);
   background: rgba(255, 253, 248, 0.94);
   backdrop-filter: blur(10px);
-  box-shadow: var(--yuan_shadow-sm);
+  box-shadow: var(--yang_shadow-sm);
   margin-bottom: 26px;
 }
 
-.yuan_quiz-progress-card strong {
-  font-family: var(--yuan_font-serif);
+.yang_quiz-progress-card strong {
+  font-family: var(--yang_font-serif);
   font-size: 20px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
   white-space: nowrap;
 }
 
-.yuan_quiz-progress-track {
+.yang_quiz-progress-track {
   flex: 1;
   height: 8px;
   border-radius: 999px;
-  background: var(--yuan_bg-soft);
+  background: var(--yang_bg-soft);
   overflow: hidden;
 }
 
-.yuan_quiz-progress-fill {
+.yang_quiz-progress-fill {
   height: 100%;
   width: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--yuan_green), var(--yuan_orange));
+  background: linear-gradient(90deg, var(--yang_green), var(--yang_orange));
   transition: width 0.35s ease;
 }
 
-.yuan_quiz-progress-text {
+.yang_quiz-progress-text {
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   white-space: nowrap;
 }
 
-.yuan_question-card {
+.yang_question-card {
   padding: 30px 32px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius);
-  background: var(--yuan_card);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius);
+  background: var(--yang_card);
   margin-bottom: 18px;
 }
 
-.yuan_question-top {
+.yang_question-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -415,125 +415,125 @@
   margin-bottom: 12px;
 }
 
-.yuan_question-index {
+.yang_question-index {
   font-size: 12.5px;
   letter-spacing: 0.12em;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_question-cat {
+.yang_question-cat {
   padding: 3px 10px;
   border-radius: 6px;
-  background: var(--yuan_bg-soft);
-  color: var(--yuan_ink-2);
+  background: var(--yang_bg-soft);
+  color: var(--yang_ink-2);
   font-size: 12px;
 }
 
-.yuan_question-card h3 {
+.yang_question-card h3 {
   font-size: 17.5px;
   line-height: 1.6;
 }
 
-.yuan_options {
+.yang_options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 20px;
 }
 
-.yuan_option {
+.yang_option {
   display: flex;
   align-items: flex-start;
   gap: 12px;
   padding: 14px 16px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius-sm);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius-sm);
   background: #fffdf8;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-.yuan_option:hover {
+.yang_option:hover {
   border-color: rgba(44, 95, 69, 0.4);
   transform: translateY(-1px);
 }
 
-.yuan_option input {
+.yang_option input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
-.yuan_option-key {
+.yang_option-key {
   flex: none;
   display: grid;
   place-items: center;
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  background: var(--yuan_bg-soft);
-  color: var(--yuan_ink-2);
+  background: var(--yang_bg-soft);
+  color: var(--yang_ink-2);
   font-size: 12.5px;
   font-weight: 700;
 }
 
-.yuan_option-text {
+.yang_option-text {
   font-size: 14.5px;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
   line-height: 1.6;
 }
 
-.yuan_option.yuan_is-checked {
-  border-color: var(--yuan_green);
+.yang_option.yang_is-checked {
+  border-color: var(--yang_green);
   background: rgba(44, 95, 69, 0.06);
 }
 
-.yuan_option.yuan_is-checked .yuan_option-key {
-  background: var(--yuan_green);
+.yang_option.yang_is-checked .yang_option-key {
+  background: var(--yang_green);
   color: #fff;
 }
 
-.yuan_option.yuan_is-correct {
+.yang_option.yang_is-correct {
   border-color: #3d7a52;
   background: rgba(61, 122, 82, 0.1);
 }
 
-.yuan_option.yuan_is-correct .yuan_option-key {
+.yang_option.yang_is-correct .yang_option-key {
   background: #3d7a52;
   color: #fff;
 }
 
-.yuan_option.yuan_is-wrong {
+.yang_option.yang_is-wrong {
   border-color: #b4594a;
   background: rgba(180, 89, 74, 0.1);
 }
 
-.yuan_option.yuan_is-wrong .yuan_option-key {
+.yang_option.yang_is-wrong .yang_option-key {
   background: #b4594a;
   color: #fff;
 }
 
-.yuan_option.yuan_is-disabled {
+.yang_option.yang_is-disabled {
   cursor: default;
 }
 
-.yuan_explanation {
+.yang_explanation {
   display: none;
   margin-top: 18px;
   padding: 14px 16px;
-  border-left: 3px solid var(--yuan_green);
+  border-left: 3px solid var(--yang_green);
   border-radius: 0 10px 10px 0;
-  background: var(--yuan_green-soft);
+  background: var(--yang_green-soft);
   font-size: 13.5px;
   line-height: 1.75;
   color: #24493a;
 }
 
-.yuan_question-card.yuan_is-answered .yuan_explanation {
+.yang_question-card.yang_is-answered .yang_explanation {
   display: block;
 }
 
-.yuan_quiz-actions {
+.yang_quiz-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -541,28 +541,28 @@
   margin-top: 26px;
 }
 
-.yuan_quiz-actions .yuan_btn:disabled {
+.yang_quiz-actions .yang_btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
 }
 
-.yuan_quiz-hint {
+.yang_quiz-hint {
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_result-panel {
+.yang_result-panel {
   display: none;
   margin-top: 30px;
   padding: 40px 42px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 24px;
-  background: var(--yuan_card);
-  box-shadow: var(--yuan_shadow-sm);
+  background: var(--yang_card);
+  box-shadow: var(--yang_shadow-sm);
 }
 
-.yuan_result-panel.yuan_is-visible {
+.yang_result-panel.yang_is-visible {
   display: block;
   animation: rise 0.45s ease both;
 }
@@ -572,126 +572,126 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.yuan_result-main {
+.yang_result-main {
   display: flex;
   align-items: center;
   gap: 32px;
 }
 
-.yuan_score-ring {
+.yang_score-ring {
   flex: none;
   display: grid;
   place-items: center;
   width: 128px;
   height: 128px;
   border-radius: 50%;
-  background: conic-gradient(var(--yuan_green) calc(var(--yuan_score, 0) * 1%), var(--yuan_bg-soft) 0);
+  background: conic-gradient(var(--yang_green) calc(var(--yang_score, 0) * 1%), var(--yang_bg-soft) 0);
   position: relative;
 }
 
-.yuan_score-ring::before {
+.yang_score-ring::before {
   content: "";
   position: absolute;
   inset: 10px;
   border-radius: 50%;
-  background: var(--yuan_card);
+  background: var(--yang_card);
 }
 
-.yuan_score-ring span {
+.yang_score-ring span {
   position: relative;
   z-index: 2;
-  font-family: var(--yuan_font-serif);
+  font-family: var(--yang_font-serif);
   font-size: 36px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_result-copy h2 {
-  font-family: var(--yuan_font-serif);
+.yang_result-copy h2 {
+  font-family: var(--yang_font-serif);
   font-size: 26px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_result-copy p {
+.yang_result-copy p {
   margin-top: 10px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   font-size: 14.5px;
   max-width: 520px;
 }
 
-.yuan_result-actions {
+.yang_result-actions {
   display: flex;
   gap: 12px;
   margin-top: 22px;
 }
 
 @media (max-width: 900px) {
-  .yuan_options {
+  .yang_options {
     grid-template-columns: 1fr;
   }
 
-  .yuan_related-grid {
+  .yang_related-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .yuan_result-main {
+  .yang_result-main {
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
   }
 
-  .yuan_quiz-progress-card {
+  .yang_quiz-progress-card {
     top: 76px;
   }
 }
 
 @media (max-width: 560px) {
-  .yuan_page-hero {
+  .yang_page-hero {
     padding: 42px 0 38px;
   }
 
-  .yuan_search-box {
+  .yang_search-box {
     width: 100%;
   }
 
-  .yuan_search-box input {
+  .yang_search-box input {
     flex: 1;
     width: auto;
   }
 
-  .yuan_article-page {
+  .yang_article-page {
     padding: 36px 0 60px;
   }
 
-  .yuan_article-content {
+  .yang_article-content {
     font-size: 15.5px;
   }
 
-  .yuan_question-card {
+  .yang_question-card {
     padding: 22px 20px;
   }
 
-  .yuan_quiz-progress-card {
+  .yang_quiz-progress-card {
     position: static;
     flex-wrap: wrap;
     gap: 12px;
   }
 
-  .yuan_quiz-progress-track {
+  .yang_quiz-progress-track {
     order: 3;
     flex-basis: 100%;
   }
 
-  .yuan_result-panel {
+  .yang_result-panel {
     padding: 28px 22px;
   }
 
-  .yuan_related-grid {
+  .yang_related-grid {
     grid-template-columns: 1fr;
   }
 }
 
 /* ===== 首页 Canvas 背景动画 ===== */
-.yuan_canvas-bg {
+.yang_canvas-bg {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -707,7 +707,7 @@ body > footer {
 }
 
 /* ===== 首页作者信息 ===== */
-.yuan_hero-author {
+.yang_hero-author {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -716,140 +716,140 @@ body > footer {
   list-style: none;
 }
 
-.yuan_hero-author li {
+.yang_hero-author li {
   display: flex;
   flex-direction: column;
   gap: 2px;
   padding: 10px 14px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: var(--yuan_radius-sm);
+  border-radius: var(--yang_radius-sm);
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(4px);
 }
 
-.yuan_hero-author span {
+.yang_hero-author span {
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.66);
 }
 
-.yuan_hero-author strong {
+.yang_hero-author strong {
   font-size: 15px;
   color: #fdfbf4;
 }
 
 /* ===== 首页页面导航 ===== */
-.yuan_pagenav-section {
+.yang_pagenav-section {
   padding-top: 56px;
 }
 
-.yuan_pagenav-count {
+.yang_pagenav-count {
   flex-shrink: 0;
   padding: 6px 14px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 999px;
   font-size: 13px;
-  color: var(--yuan_muted);
-  background: var(--yuan_card);
+  color: var(--yang_muted);
+  background: var(--yang_card);
 }
 
-.yuan_pagenav-grid {
+.yang_pagenav-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
-.yuan_pagenav-card {
+.yang_pagenav-card {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 26px 24px 22px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius);
-  background: var(--yuan_card);
-  box-shadow: var(--yuan_shadow-sm);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius);
+  background: var(--yang_card);
+  box-shadow: var(--yang_shadow-sm);
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
-.yuan_pagenav-card:hover {
+.yang_pagenav-card:hover {
   transform: translateY(-4px);
   border-color: rgba(44, 95, 69, 0.32);
-  box-shadow: var(--yuan_shadow);
+  box-shadow: var(--yang_shadow);
 }
 
-.yuan_pagenav-card.yuan_is-current {
+.yang_pagenav-card.yang_is-current {
   border-color: rgba(44, 95, 69, 0.4);
-  background: linear-gradient(160deg, #f4f8f2 0%, var(--yuan_card) 60%);
+  background: linear-gradient(160deg, #f4f8f2 0%, var(--yang_card) 60%);
 }
 
-.yuan_pagenav-icon {
+.yang_pagenav-icon {
   display: grid;
   place-items: center;
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: var(--yuan_green-soft);
-  color: var(--yuan_green-deep);
+  background: var(--yang_green-soft);
+  color: var(--yang_green-deep);
 }
 
-.yuan_pagenav-icon svg {
+.yang_pagenav-icon svg {
   width: 22px;
   height: 22px;
 }
 
-.yuan_pagenav-index {
+.yang_pagenav-index {
   position: absolute;
   top: 22px;
   right: 24px;
-  font-family: var(--yuan_font-serif);
+  font-family: var(--yang_font-serif);
   font-size: 26px;
   color: rgba(44, 95, 69, 0.16);
 }
 
-.yuan_pagenav-card h3 {
+.yang_pagenav-card h3 {
   font-size: 18px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_pagenav-card p {
+.yang_pagenav-card p {
   font-size: 14px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   line-height: 1.65;
 }
 
-.yuan_pagenav-card code {
+.yang_pagenav-card code {
   align-self: flex-start;
   padding: 2px 8px;
   border-radius: 6px;
-  background: var(--yuan_bg-soft);
+  background: var(--yang_bg-soft);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12.5px;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_pagenav-go {
+.yang_pagenav-go {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-top: 6px;
   font-size: 13px;
-  color: var(--yuan_orange);
+  color: var(--yang_orange);
 }
 
-.yuan_pagenav-go svg {
+.yang_pagenav-go svg {
   width: 14px;
   height: 14px;
   transition: transform 0.2s ease;
 }
 
-.yuan_pagenav-card:hover .yuan_pagenav-go svg {
+.yang_pagenav-card:hover .yang_pagenav-go svg {
   transform: translateX(3px);
 }
 
 /* ===== 本页数据接口 ===== */
-.yuan_api-link {
+.yang_api-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -858,217 +858,217 @@ body > footer {
   border: 1px dashed rgba(44, 95, 69, 0.34);
   border-radius: 999px;
   font-size: 13.5px !important;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_api-link a {
+.yang_api-link a {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color: var(--yuan_green);
+  color: var(--yang_green);
   border-bottom: 1px solid rgba(44, 95, 69, 0.4);
 }
 
-.yuan_api-link a:hover {
-  color: var(--yuan_orange);
+.yang_api-link a:hover {
+  color: var(--yang_orange);
 }
 
 /* ===== 数据库连接测试 ===== */
-.yuan_db-layout {
+.yang_db-layout {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 26px;
   align-items: start;
 }
 
-.yuan_db-card,
-.yuan_db-aside {
+.yang_db-card,
+.yang_db-aside {
   padding: 32px 30px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius);
-  background: var(--yuan_card);
-  box-shadow: var(--yuan_shadow-sm);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius);
+  background: var(--yang_card);
+  box-shadow: var(--yang_shadow-sm);
 }
 
-.yuan_db-card h2,
-.yuan_db-aside h2 {
-  font-family: var(--yuan_font-serif);
+.yang_db-card h2,
+.yang_db-aside h2 {
+  font-family: var(--yang_font-serif);
   font-size: 22px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_db-desc {
+.yang_db-desc {
   margin: 10px 0 24px;
   font-size: 14px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_form-field {
+.yang_form-field {
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin-bottom: 18px;
   font-size: 14px;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_form-field input {
+.yang_form-field input {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius-sm);
-  background: var(--yuan_bg);
-  color: var(--yuan_ink);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius-sm);
+  background: var(--yang_bg);
+  color: var(--yang_ink);
   font-family: inherit;
   font-size: 15px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.yuan_form-field input:focus {
+.yang_form-field input:focus {
   outline: none;
-  border-color: var(--yuan_green);
+  border-color: var(--yang_green);
   box-shadow: 0 0 0 3px rgba(44, 95, 69, 0.12);
 }
 
-.yuan_db-actions {
+.yang_db-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 6px;
 }
 
-.yuan_db-actions .yuan_btn[disabled] {
+.yang_db-actions .yang_btn[disabled] {
   opacity: 0.65;
   cursor: not-allowed;
 }
 
-.yuan_db-result {
+.yang_db-result {
   margin-top: 22px;
   padding: 18px 20px;
-  border-radius: var(--yuan_radius-sm);
+  border-radius: var(--yang_radius-sm);
   border: 1px solid transparent;
   font-size: 14px;
 }
 
-.yuan_db-result h3 {
+.yang_db-result h3 {
   margin-bottom: 6px;
   font-size: 16px;
 }
 
-.yuan_db-result ul {
+.yang_db-result ul {
   margin-top: 10px;
   padding-left: 18px;
   list-style: disc;
   color: inherit;
 }
 
-.yuan_db-result li {
+.yang_db-result li {
   margin-bottom: 4px;
   word-break: break-all;
 }
 
-.yuan_db-ok {
+.yang_db-ok {
   border-color: rgba(44, 95, 69, 0.32);
   background: rgba(44, 95, 69, 0.08);
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_db-error {
+.yang_db-error {
   border-color: rgba(176, 48, 41, 0.32);
   background: rgba(176, 48, 41, 0.07);
   color: #9d2f28;
 }
 
-.yuan_db-aside h3 {
+.yang_db-aside h3 {
   margin: 22px 0 8px;
   font-size: 14px;
   letter-spacing: 0.06em;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_db-aside p {
+.yang_db-aside p {
   font-size: 14px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_db-aside a {
-  color: var(--yuan_green);
+.yang_db-aside a {
+  color: var(--yang_green);
   border-bottom: 1px solid rgba(44, 95, 69, 0.4);
 }
 
-.yuan_db-aside pre {
+.yang_db-aside pre {
   margin: 0;
   padding: 14px 16px;
   overflow-x: auto;
-  border-radius: var(--yuan_radius-sm);
+  border-radius: var(--yang_radius-sm);
   background: #1f2a22;
   color: #e8ead9;
   font-size: 12.5px;
   line-height: 1.6;
 }
 
-.yuan_db-aside code {
+.yang_db-aside code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.yuan_db-notes {
+.yang_db-notes {
   padding-left: 18px;
   list-style: disc;
   font-size: 13.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_db-notes li {
+.yang_db-notes li {
   margin-bottom: 6px;
 }
 
 @media (max-width: 1024px) {
-  .yuan_pagenav-grid {
+  .yang_pagenav-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .yuan_db-layout {
+  .yang_db-layout {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .yuan_pagenav-grid {
+  .yang_pagenav-grid {
     grid-template-columns: 1fr;
   }
 
-  .yuan_hero-author {
+  .yang_hero-author {
     grid-template-columns: 1fr;
   }
 
-  .yuan_db-card,
-  .yuan_db-aside {
+  .yang_db-card,
+  .yang_db-aside {
     padding: 26px 20px;
   }
 }
 
 /* ===== AI 求生问答 ===== */
-.yuan_ai-layout {
+.yang_ai-layout {
   display: grid;
   grid-template-columns: 1.4fr 0.6fr;
   gap: 26px;
   align-items: start;
 }
 
-.yuan_ai-card,
-.yuan_ai-aside {
+.yang_ai-card,
+.yang_ai-aside {
   padding: 28px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius);
-  background: var(--yuan_card);
-  box-shadow: var(--yuan_shadow-sm);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius);
+  background: var(--yang_card);
+  box-shadow: var(--yang_shadow-sm);
 }
 
-.yuan_ai-card {
+.yang_ai-card {
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-.yuan_ai-thread {
+.yang_ai-thread {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1077,325 +1077,325 @@ body > footer {
   padding-right: 4px;
 }
 
-.yuan_ai-msg {
+.yang_ai-msg {
   display: flex;
   flex-direction: column;
   gap: 6px;
   max-width: 92%;
 }
 
-.yuan_ai-user {
+.yang_ai-user {
   align-self: flex-end;
   align-items: flex-end;
 }
 
-.yuan_ai-role {
+.yang_ai-role {
   font-size: 12px;
   letter-spacing: 0.08em;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_ai-bubble {
+.yang_ai-bubble {
   padding: 14px 16px;
   border-radius: 14px;
-  background: var(--yuan_bg-soft);
-  color: var(--yuan_ink);
+  background: var(--yang_bg-soft);
+  color: var(--yang_ink);
   font-size: 14.5px;
   line-height: 1.75;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
-.yuan_ai-user .yuan_ai-bubble {
-  background: var(--yuan_green);
+.yang_ai-user .yang_ai-bubble {
+  background: var(--yang_green);
   color: #fdfbf4;
 }
 
-.yuan_ai-pending .yuan_ai-bubble {
-  color: var(--yuan_muted);
+.yang_ai-pending .yang_ai-bubble {
+  color: var(--yang_muted);
 }
 
-.yuan_ai-form {
+.yang_ai-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding-top: 18px;
-  border-top: 1px solid var(--yuan_line);
+  border-top: 1px solid var(--yang_line);
 }
 
-.yuan_ai-form textarea {
+.yang_ai-form textarea {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius-sm);
-  background: var(--yuan_bg);
-  color: var(--yuan_ink);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius-sm);
+  background: var(--yang_bg);
+  color: var(--yang_ink);
   font-family: inherit;
   font-size: 15px;
   line-height: 1.6;
   resize: vertical;
 }
 
-.yuan_ai-form textarea:focus {
+.yang_ai-form textarea:focus {
   outline: none;
-  border-color: var(--yuan_green);
+  border-color: var(--yang_green);
   box-shadow: 0 0 0 3px rgba(44, 95, 69, 0.12);
 }
 
-.yuan_ai-actions {
+.yang_ai-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.yuan_ai-hint {
+.yang_ai-hint {
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_ai-actions .yuan_btn[disabled] {
+.yang_ai-actions .yang_btn[disabled] {
   opacity: 0.65;
   cursor: not-allowed;
 }
 
-.yuan_ai-aside h2 {
-  font-family: var(--yuan_font-serif);
+.yang_ai-aside h2 {
+  font-family: var(--yang_font-serif);
   font-size: 22px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_ai-aside p {
+.yang_ai-aside p {
   margin-top: 10px;
   font-size: 14px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_ai-aside h3 {
+.yang_ai-aside h3 {
   margin: 22px 0 8px;
   font-size: 14px;
   letter-spacing: 0.06em;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_ai-aside pre {
+.yang_ai-aside pre {
   margin: 0;
   padding: 14px 16px;
   overflow-x: auto;
-  border-radius: var(--yuan_radius-sm);
+  border-radius: var(--yang_radius-sm);
   background: #1f2a22;
   color: #e8ead9;
   font-size: 12.5px;
   line-height: 1.6;
 }
 
-.yuan_ai-aside code {
+.yang_ai-aside code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.yuan_ai-samples {
+.yang_ai-samples {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
 @media (max-width: 1024px) {
-  .yuan_ai-layout {
+  .yang_ai-layout {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .yuan_ai-card,
-  .yuan_ai-aside {
+  .yang_ai-card,
+  .yang_ai-aside {
     padding: 22px 18px;
   }
 
-  .yuan_ai-actions {
+  .yang_ai-actions {
     flex-direction: column;
     align-items: stretch;
   }
 }
 
 /* ===== RAG 知识库 ===== */
-.yuan_kb-top {
+.yang_kb-top {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 22px;
   align-items: start;
 }
 
-.yuan_kb-card {
+.yang_kb-card {
   padding: 26px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius);
-  background: var(--yuan_card);
-  box-shadow: var(--yuan_shadow-sm);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius);
+  background: var(--yang_card);
+  box-shadow: var(--yang_shadow-sm);
 }
 
-.yuan_kb-card h3 {
-  font-family: var(--yuan_font-serif);
+.yang_kb-card h3 {
+  font-family: var(--yang_font-serif);
   font-size: 20px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_kb-desc {
+.yang_kb-desc {
   margin: 8px 0 18px;
   font-size: 13.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_kb-drop {
+.yang_kb-drop {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   padding: 26px 18px;
   border: 1.5px dashed rgba(44, 95, 69, 0.35);
-  border-radius: var(--yuan_radius-sm);
+  border-radius: var(--yang_radius-sm);
   background: rgba(44, 95, 69, 0.04);
   text-align: center;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.yuan_kb-drop:hover {
-  border-color: var(--yuan_green);
+.yang_kb-drop:hover {
+  border-color: var(--yang_green);
   background: rgba(44, 95, 69, 0.08);
 }
 
-.yuan_kb-drop svg {
+.yang_kb-drop svg {
   width: 22px;
   height: 22px;
-  color: var(--yuan_green);
+  color: var(--yang_green);
 }
 
-.yuan_kb-drop strong {
+.yang_kb-drop strong {
   font-size: 15px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_kb-drop em {
+.yang_kb-drop em {
   font-style: normal;
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   word-break: break-all;
 }
 
-.yuan_kb-progress {
+.yang_kb-progress {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-top: 14px;
 }
 
-.yuan_kb-progress-track {
+.yang_kb-progress-track {
   flex: 1;
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--yuan_bg-soft);
+  background: var(--yang_bg-soft);
 }
 
-.yuan_kb-progress-track span {
+.yang_kb-progress-track span {
   display: block;
   width: 0;
   height: 100%;
   border-radius: 999px;
-  background: var(--yuan_green);
+  background: var(--yang_green);
   transition: width 0.2s ease;
 }
 
-.yuan_kb-progress small {
+.yang_kb-progress small {
   min-width: 42px;
   font-size: 12px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   text-align: right;
 }
 
-.yuan_kb-actions {
+.yang_kb-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 16px;
 }
 
-.yuan_kb-actions .yuan_btn[disabled] {
+.yang_kb-actions .yang_btn[disabled] {
   opacity: 0.65;
   cursor: not-allowed;
 }
 
-.yuan_kb-status {
+.yang_kb-status {
   min-height: 20px;
   margin-top: 12px;
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_kb-status-ok {
-  color: var(--yuan_green);
+.yang_kb-status-ok {
+  color: var(--yang_green);
 }
 
-.yuan_kb-status-error {
+.yang_kb-status-error {
   color: #9d2f28;
 }
 
-.yuan_kb-table-wrap {
+.yang_kb-table-wrap {
   max-height: 340px;
   overflow: auto;
 }
 
-.yuan_kb-table {
+.yang_kb-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 13.5px;
 }
 
-.yuan_kb-table th {
+.yang_kb-table th {
   position: sticky;
   top: 0;
   padding: 10px 8px;
-  background: var(--yuan_bg);
-  border-bottom: 1px solid var(--yuan_line);
+  background: var(--yang_bg);
+  border-bottom: 1px solid var(--yang_line);
   font-weight: 600;
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   text-align: left;
   white-space: nowrap;
 }
 
-.yuan_kb-table td {
+.yang_kb-table td {
   padding: 11px 8px;
-  border-bottom: 1px solid var(--yuan_line);
-  color: var(--yuan_ink-2);
+  border-bottom: 1px solid var(--yang_line);
+  color: var(--yang_ink-2);
   white-space: nowrap;
 }
 
-.yuan_kb-name {
+.yang_kb-name {
   max-width: 190px;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_kb-tag {
+.yang_kb-tag {
   display: inline-block;
   padding: 2px 9px;
   border-radius: 999px;
   font-size: 12px;
 }
 
-.yuan_kb-tag-parsed {
-  background: var(--yuan_green-soft);
-  color: var(--yuan_green-deep);
+.yang_kb-tag-parsed {
+  background: var(--yang_green-soft);
+  color: var(--yang_green-deep);
 }
 
-.yuan_kb-tag-failed {
+.yang_kb-tag-failed {
   background: #f7e0dd;
   color: #9d2f28;
 }
 
-.yuan_kb-del {
+.yang_kb-del {
   padding: 4px 10px;
   border: 1px solid rgba(176, 48, 41, 0.3);
   border-radius: 999px;
@@ -1405,99 +1405,99 @@ body > footer {
   transition: background 0.2s ease;
 }
 
-.yuan_kb-del:hover {
+.yang_kb-del:hover {
   background: rgba(176, 48, 41, 0.08);
 }
 
-.yuan_kb-empty {
+.yang_kb-empty {
   padding: 26px 8px !important;
   text-align: center;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   white-space: normal !important;
 }
 
-.yuan_kb-ask {
+.yang_kb-ask {
   display: grid;
   grid-template-columns: 1.45fr 0.55fr;
   gap: 22px;
   align-items: start;
 }
 
-.yuan_kb-sources {
+.yang_kb-sources {
   padding: 14px 16px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius-sm);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius-sm);
   background: rgba(44, 95, 69, 0.04);
 }
 
-.yuan_kb-sources h4 {
+.yang_kb-sources h4 {
   margin-bottom: 8px;
   font-size: 13px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_kb-source {
+.yang_kb-source {
   padding: 10px 0;
-  border-top: 1px dashed var(--yuan_line);
+  border-top: 1px dashed var(--yang_line);
 }
 
-.yuan_kb-source:first-of-type {
+.yang_kb-source:first-of-type {
   border-top: none;
 }
 
-.yuan_kb-source span {
+.yang_kb-source span {
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_kb-source em {
+.yang_kb-source em {
   margin-left: 8px;
   font-style: normal;
   font-size: 12px;
-  color: var(--yuan_orange);
+  color: var(--yang_orange);
 }
 
-.yuan_kb-source p {
+.yang_kb-source p {
   margin-top: 4px;
   font-size: 12.5px;
   line-height: 1.65;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
 @media (max-width: 1024px) {
-  .yuan_kb-top,
-  .yuan_kb-ask {
+  .yang_kb-top,
+  .yang_kb-ask {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .yuan_kb-card {
+  .yang_kb-card {
     padding: 22px 18px;
   }
 
-  .yuan_kb-table th,
-  .yuan_kb-table td {
+  .yang_kb-table th,
+  .yang_kb-table td {
     padding: 9px 6px;
   }
 }
 /* ===== 商业评论情感分析 ===== */
-.yuan_review-dashboard {
+.yang_review-dashboard {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
   gap: 22px;
   align-items: start;
 }
 
-.yuan_review-chart-card h3,
-.yuan_review-table-card h3 {
-  font-family: var(--yuan_font-serif);
+.yang_review-chart-card h3,
+.yang_review-table-card h3 {
+  font-family: var(--yang_font-serif);
   font-size: 20px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_review-chart-wrap {
+.yang_review-chart-wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1506,51 +1506,51 @@ body > footer {
   margin-top: 18px;
 }
 
-.yuan_review-chart-wrap canvas {
+.yang_review-chart-wrap canvas {
   display: block;
 }
 
-.yuan_review-legend {
+.yang_review-legend {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 0;
   list-style: none;
   font-size: 13.5px;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_review-legend li {
+.yang_review-legend li {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.yuan_review-legend i {
+.yang_review-legend i {
   width: 12px;
   height: 12px;
   border-radius: 3px;
 }
 
-.yuan_review-legend b {
-  color: var(--yuan_green-deep);
+.yang_review-legend b {
+  color: var(--yang_green-deep);
 }
 
-.yuan_review-stats {
+.yang_review-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 16px;
 }
 
-.yuan_review-stat {
+.yang_review-stat {
   padding: 16px 14px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius-sm);
-  background: var(--yuan_bg);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius-sm);
+  background: var(--yang_bg);
 }
 
-.yuan_review-stat span {
+.yang_review-stat span {
   display: block;
   width: 26px;
   height: 4px;
@@ -1558,53 +1558,53 @@ body > footer {
   border-radius: 999px;
 }
 
-.yuan_review-stat strong {
+.yang_review-stat strong {
   display: block;
   font-size: 26px;
-  font-family: var(--yuan_font-serif);
-  color: var(--yuan_ink);
+  font-family: var(--yang_font-serif);
+  color: var(--yang_ink);
 }
 
-.yuan_review-stat em {
+.yang_review-stat em {
   font-style: normal;
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_review-subtitle {
+.yang_review-subtitle {
   margin-top: 26px !important;
   padding-top: 20px;
-  border-top: 1px solid var(--yuan_line);
+  border-top: 1px solid var(--yang_line);
 }
 
-.yuan_review-highlights {
+.yang_review-highlights {
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin-top: 14px;
 }
 
-.yuan_review-highlight {
+.yang_review-highlight {
   padding: 14px 16px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius-sm);
-  background: var(--yuan_bg);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius-sm);
+  background: var(--yang_bg);
 }
 
-.yuan_review-highlight p {
+.yang_review-highlight p {
   margin: 8px 0 6px;
   font-size: 14px;
   line-height: 1.7;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_review-highlight em {
+.yang_review-highlight em {
   font-style: normal;
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_review-badge {
+.yang_review-badge {
   display: inline-block;
   padding: 2px 10px;
   border-radius: 999px;
@@ -1613,159 +1613,159 @@ body > footer {
   white-space: nowrap;
 }
 
-.yuan_review-table-card {
+.yang_review-table-card {
   margin-top: 22px;
 }
 
-.yuan_review-table-card .yuan_kb-table-wrap {
+.yang_review-table-card .yang_kb-table-wrap {
   max-height: 460px;
   margin-top: 14px;
 }
 
-.yuan_review-content {
+.yang_review-content {
   min-width: 260px;
   max-width: 520px;
   white-space: normal !important;
   line-height: 1.6;
 }
 
-.yuan_review-reason {
+.yang_review-reason {
   white-space: normal !important;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
 @media (max-width: 1024px) {
-  .yuan_review-dashboard {
+  .yang_review-dashboard {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .yuan_review-stats {
+  .yang_review-stats {
     grid-template-columns: 1fr;
   }
 }
 /* ===== 图像识别 / 语音识别 ===== */
-.yuan_mm-layout {
+.yang_mm-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 22px;
   align-items: start;
 }
 
-.yuan_mm-drop {
+.yang_mm-drop {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
   padding: 22px 18px;
   border: 1.5px dashed rgba(44, 95, 69, 0.35);
-  border-radius: var(--yuan_radius-sm);
+  border-radius: var(--yang_radius-sm);
   background: rgba(44, 95, 69, 0.04);
   text-align: center;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.yuan_mm-drop:hover {
-  border-color: var(--yuan_green);
+.yang_mm-drop:hover {
+  border-color: var(--yang_green);
   background: rgba(44, 95, 69, 0.08);
 }
 
-.yuan_mm-drop strong {
+.yang_mm-drop strong {
   font-size: 15px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_mm-drop em {
+.yang_mm-drop em {
   font-style: normal;
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   word-break: break-all;
 }
 
-.yuan_mm-drop img {
+.yang_mm-drop img {
   width: 100%;
   max-height: 280px;
   margin-top: 8px;
   object-fit: contain;
-  border-radius: var(--yuan_radius-sm);
-  background: var(--yuan_bg);
+  border-radius: var(--yang_radius-sm);
+  background: var(--yang_bg);
 }
 
-.yuan_mm-empty {
+.yang_mm-empty {
   margin-top: 16px;
   padding: 34px 18px;
-  border: 1px dashed var(--yuan_line);
-  border-radius: var(--yuan_radius-sm);
+  border: 1px dashed var(--yang_line);
+  border-radius: var(--yang_radius-sm);
   text-align: center;
   font-size: 13.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_mm-scene {
+.yang_mm-scene {
   display: flex;
   flex-direction: column;
   gap: 4px;
   margin-top: 16px;
   padding: 14px 16px;
-  border-radius: var(--yuan_radius-sm);
-  background: var(--yuan_green-soft);
+  border-radius: var(--yang_radius-sm);
+  background: var(--yang_green-soft);
 }
 
-.yuan_mm-scene span {
+.yang_mm-scene span {
   font-size: 12px;
   letter-spacing: 0.1em;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
   opacity: 0.7;
 }
 
-.yuan_mm-scene strong {
+.yang_mm-scene strong {
   font-size: 17px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_mm-label {
+.yang_mm-label {
   margin: 18px 0 8px;
   font-size: 13px;
   letter-spacing: 0.06em;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_mm-tags {
+.yang_mm-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.yuan_mm-none {
+.yang_mm-none {
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_mm-advice {
+.yang_mm-advice {
   padding: 12px 14px;
-  border-left: 3px solid var(--yuan_orange);
+  border-left: 3px solid var(--yang_orange);
   border-radius: 6px;
   background: rgba(217, 131, 36, 0.08);
   font-size: 14px;
   line-height: 1.7;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_mm-meta {
+.yang_mm-meta {
   margin-top: 14px;
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_mm-note {
+.yang_mm-note {
   margin-top: 10px;
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_sp-recorder {
+.yang_sp-recorder {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -1773,59 +1773,59 @@ body > footer {
   margin-top: 16px;
 }
 
-.yuan_sp-timer {
+.yang_sp-timer {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 20px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_sp-recorder .yuan_btn[disabled] {
+.yang_sp-recorder .yang_btn[disabled] {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.yuan_kb-card audio {
+.yang_kb-card audio {
   width: 100%;
   margin-top: 14px;
 }
 
-.yuan_sp-divider {
+.yang_sp-divider {
   display: flex;
   align-items: center;
   gap: 12px;
   margin: 22px 0 14px;
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_sp-divider::before,
-.yuan_sp-divider::after {
+.yang_sp-divider::before,
+.yang_sp-divider::after {
   content: '';
   flex: 1;
   height: 1px;
-  background: var(--yuan_line);
+  background: var(--yang_line);
 }
 
-.yuan_sp-text {
+.yang_sp-text {
   margin-top: 16px;
   padding: 16px 18px;
-  border-radius: var(--yuan_radius-sm);
-  background: var(--yuan_bg);
-  border: 1px solid var(--yuan_line);
+  border-radius: var(--yang_radius-sm);
+  background: var(--yang_bg);
+  border: 1px solid var(--yang_line);
   font-size: 15px;
   line-height: 1.8;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 @media (max-width: 1024px) {
-  .yuan_mm-layout {
+  .yang_mm-layout {
     grid-template-columns: 1fr;
   }
 }
 /* ===== 登录 / 注册 ===== */
-.yuan_auth-page {
+.yang_auth-page {
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -1835,250 +1835,250 @@ body > footer {
               radial-gradient(circle at 85% 85%, rgba(217, 131, 36, 0.08), transparent 50%);
 }
 
-.yuan_auth-card {
+.yang_auth-card {
   width: 100%;
   max-width: 430px;
   padding: 34px 32px 28px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius);
-  background: var(--yuan_card);
-  box-shadow: var(--yuan_shadow-sm);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius);
+  background: var(--yang_card);
+  box-shadow: var(--yang_shadow-sm);
 }
 
-.yuan_auth-card h1 {
-  font-family: var(--yuan_font-serif);
+.yang_auth-card h1 {
+  font-family: var(--yang_font-serif);
   font-size: 28px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_auth-sub {
+.yang_auth-sub {
   margin: 8px 0 22px;
   font-size: 13.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_form-group {
+.yang_form-group {
   margin-bottom: 16px;
 }
 
-.yuan_form-group label {
+.yang_form-group label {
   display: block;
   margin-bottom: 6px;
   font-size: 13px;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_form-group label i {
+.yang_form-group label i {
   font-style: normal;
   color: #9d2f28;
 }
 
-.yuan_form-group input {
+.yang_form-group input {
   width: 100%;
   padding: 11px 13px;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius-sm);
-  background: var(--yuan_bg);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius-sm);
+  background: var(--yang_bg);
   font-family: inherit;
   font-size: 14.5px;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.yuan_form-group input:focus {
+.yang_form-group input:focus {
   outline: none;
-  border-color: var(--yuan_green);
+  border-color: var(--yang_green);
   box-shadow: 0 0 0 3px rgba(44, 95, 69, 0.12);
 }
 
-.yuan_form-group input.yuan_input-error {
+.yang_form-group input.yang_input-error {
   border-color: #9d2f28;
   box-shadow: 0 0 0 3px rgba(157, 47, 40, 0.1);
 }
 
-.yuan_form-group small {
+.yang_form-group small {
   display: block;
   margin-top: 5px;
   font-size: 12px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_form-error {
+.yang_form-error {
   margin: 4px 0 12px;
   padding: 9px 12px;
-  border-radius: var(--yuan_radius-sm);
+  border-radius: var(--yang_radius-sm);
   background: rgba(157, 47, 40, 0.08);
   font-size: 13px;
   color: #9d2f28;
 }
 
-.yuan_auth-submit {
+.yang_auth-submit {
   width: 100%;
   margin-top: 4px;
   justify-content: center;
 }
 
-.yuan_auth-submit[disabled] {
+.yang_auth-submit[disabled] {
   opacity: 0.7;
   cursor: not-allowed;
 }
 
-.yuan_auth-switch {
+.yang_auth-switch {
   margin-top: 18px;
   font-size: 13.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   text-align: center;
 }
 
-.yuan_auth-switch a {
-  color: var(--yuan_green);
+.yang_auth-switch a {
+  color: var(--yang_green);
   border-bottom: 1px solid rgba(44, 95, 69, 0.35);
 }
 
-.yuan_auth-demo {
+.yang_auth-demo {
   display: flex;
   flex-direction: column;
   gap: 4px;
   margin-top: 18px;
   padding: 12px 14px;
-  border-radius: var(--yuan_radius-sm);
-  background: var(--yuan_green-soft);
+  border-radius: var(--yang_radius-sm);
+  background: var(--yang_green-soft);
   font-size: 12.5px;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_auth-demo strong {
+.yang_auth-demo strong {
   font-size: 12.5px;
   letter-spacing: 0.06em;
 }
 
-.yuan_auth-back {
+.yang_auth-back {
   margin-top: 16px;
   font-size: 13px;
   text-align: center;
 }
 
-.yuan_auth-back a {
-  color: var(--yuan_muted);
+.yang_auth-back a {
+  color: var(--yang_muted);
 }
 
 @media (max-width: 640px) {
-  .yuan_auth-card {
+  .yang_auth-card {
     padding: 26px 20px 22px;
   }
 }
 
 /* ===== AI 新闻列表 ===== */
-.yuan_news-count {
+.yang_news-count {
   padding: 6px 14px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 999px;
-  background: var(--yuan_card);
+  background: var(--yang_card);
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_news-featured {
+.yang_news-featured {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
-.yuan_news-featured-card {
+.yang_news-featured-card {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--yuan_line);
-  border-radius: var(--yuan_radius);
-  background: var(--yuan_card);
-  box-shadow: var(--yuan_shadow-sm);
+  border: 1px solid var(--yang_line);
+  border-radius: var(--yang_radius);
+  background: var(--yang_card);
+  box-shadow: var(--yang_shadow-sm);
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.yuan_news-featured-card:hover,
-.yuan_news-featured-card:focus-visible {
+.yang_news-featured-card:hover,
+.yang_news-featured-card:focus-visible {
   transform: translateY(-4px);
-  box-shadow: var(--yuan_shadow);
+  box-shadow: var(--yang_shadow);
   outline: none;
 }
 
-.yuan_news-featured-cover {
+.yang_news-featured-cover {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--yuan_bg-soft);
+  background: var(--yang_bg-soft);
 }
 
-.yuan_news-featured-cover img {
+.yang_news-featured-cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.35s ease;
 }
 
-.yuan_news-featured-card:hover .yuan_news-featured-cover img {
+.yang_news-featured-card:hover .yang_news-featured-cover img {
   transform: scale(1.04);
 }
 
-.yuan_news-featured-cover .yuan_article-tag {
+.yang_news-featured-cover .yang_article-tag {
   position: absolute;
   top: 14px;
   left: 14px;
 }
 
-.yuan_news-featured-body {
+.yang_news-featured-body {
   padding: 22px 24px 24px;
 }
 
-.yuan_news-featured-body h3 {
-  font-family: var(--yuan_font-serif);
+.yang_news-featured-body h3 {
+  font-family: var(--yang_font-serif);
   font-size: 19px;
   line-height: 1.45;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_news-featured-body p {
+.yang_news-featured-body p {
   margin-top: 10px;
   font-size: 14px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.yuan_news-card {
+.yang_news-card {
   cursor: pointer;
 }
 
-.yuan_news-card:focus-visible {
-  outline: 2px solid var(--yuan_green);
+.yang_news-card:focus-visible {
+  outline: 2px solid var(--yang_green);
   outline-offset: 2px;
 }
 
-.yuan_news-tags {
+.yang_news-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 12px;
 }
 
-.yuan_news-tags span {
+.yang_news-tags span {
   padding: 3px 9px;
   border-radius: 999px;
-  background: var(--yuan_green-soft);
-  color: var(--yuan_green-deep);
+  background: var(--yang_green-soft);
+  color: var(--yang_green-deep);
   font-size: 11.5px;
   letter-spacing: 0.02em;
 }
 
 /* 详情弹窗 */
-.yuan_news-modal-open {
+.yang_news-modal-open {
   overflow: hidden;
 }
 
-.yuan_news-modal {
+.yang_news-modal {
   position: fixed;
   inset: 0;
   z-index: 200;
@@ -2088,31 +2088,31 @@ body > footer {
   padding: 24px 16px;
 }
 
-.yuan_news-modal[hidden] {
+.yang_news-modal[hidden] {
   display: none;
 }
 
-.yuan_news-modal-mask {
+.yang_news-modal-mask {
   position: absolute;
   inset: 0;
   background: rgba(18, 28, 22, 0.55);
   backdrop-filter: blur(3px);
 }
 
-.yuan_news-modal-panel {
+.yang_news-modal-panel {
   position: relative;
   z-index: 1;
   width: min(760px, 100%);
   max-height: 86vh;
   overflow-y: auto;
   padding: 34px 34px 30px;
-  border-radius: var(--yuan_radius);
-  background: var(--yuan_card);
-  box-shadow: var(--yuan_shadow);
-  animation: yuan_news-modal-in 0.22s ease;
+  border-radius: var(--yang_radius);
+  background: var(--yang_card);
+  box-shadow: var(--yang_shadow);
+  animation: yang_news-modal-in 0.22s ease;
 }
 
-@keyframes yuan_news-modal-in {
+@keyframes yang_news-modal-in {
   from {
     opacity: 0;
     transform: translateY(14px);
@@ -2123,7 +2123,7 @@ body > footer {
   }
 }
 
-.yuan_news-modal-close {
+.yang_news-modal-close {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -2132,156 +2132,156 @@ body > footer {
   justify-content: center;
   width: 34px;
   height: 34px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 50%;
-  background: var(--yuan_bg);
-  color: var(--yuan_ink-2);
+  background: var(--yang_bg);
+  color: var(--yang_ink-2);
   cursor: pointer;
 }
 
-.yuan_news-modal-close svg {
+.yang_news-modal-close svg {
   width: 16px;
   height: 16px;
 }
 
-.yuan_news-modal-cat {
+.yang_news-modal-cat {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--yuan_orange-soft);
-  color: var(--yuan_orange);
+  background: var(--yang_orange-soft);
+  color: var(--yang_orange);
   font-size: 12px;
   letter-spacing: 0.06em;
 }
 
-.yuan_news-modal-panel h2 {
+.yang_news-modal-panel h2 {
   margin-top: 14px;
   padding-right: 40px;
-  font-family: var(--yuan_font-serif);
+  font-family: var(--yang_font-serif);
   font-size: clamp(21px, 2.6vw, 27px);
   line-height: 1.4;
-  color: var(--yuan_green-deep);
+  color: var(--yang_green-deep);
 }
 
-.yuan_news-modal-meta {
+.yang_news-modal-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
   margin-top: 14px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--yuan_line);
+  border-bottom: 1px solid var(--yang_line);
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_news-modal-meta span {
+.yang_news-modal-meta span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
-.yuan_news-modal-meta svg {
+.yang_news-modal-meta svg {
   width: 14px;
   height: 14px;
-  color: var(--yuan_green);
+  color: var(--yang_green);
 }
 
-.yuan_news-modal-content {
+.yang_news-modal-content {
   margin-top: 18px;
   font-size: 15px;
   line-height: 1.85;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_news-modal-content p {
+.yang_news-modal-content p {
   margin-bottom: 14px;
 }
 
 @media (max-width: 860px) {
-  .yuan_news-featured {
+  .yang_news-featured {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 640px) {
-  .yuan_news-modal-panel {
+  .yang_news-modal-panel {
     padding: 26px 20px 22px;
   }
 }
 
 /* Supabase AI 聊天 */
-.yuan_chat-bar {
+.yang_chat-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--yuan_line);
+  border-bottom: 1px solid var(--yang_line);
 }
 
-.yuan_chat-session {
+.yang_chat-session {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_chat-session code {
+.yang_chat-session code {
   padding: 2px 6px;
   border-radius: 6px;
-  background: var(--yuan_bg-soft);
+  background: var(--yang_bg-soft);
   font-size: 12px;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_chat-dot {
+.yang_chat-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--yuan_green);
+  background: var(--yang_green);
   box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.16);
 }
 
-.yuan_chat-actions {
+.yang_chat-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
-.yuan_chat-status {
+.yang_chat-status {
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_chat-status-ok {
-  color: var(--yuan_green);
+.yang_chat-status-ok {
+  color: var(--yang_green);
 }
 
-.yuan_chat-status-error {
+.yang_chat-status-error {
   color: #b4462f;
 }
 
 @media (max-width: 640px) {
-  .yuan_chat-actions {
+  .yang_chat-actions {
     width: 100%;
     justify-content: space-between;
   }
 }
 
-/* ============ 后台管理 ============ */.yuan_admin-page {
+/* ============ 后台管理 ============ */.yang_admin-page {
   background: #f4f2ea;
 }
 
-.yuan_admin-shell {
+.yang_admin-shell {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
   min-height: 100vh;
 }
 
-.yuan_admin-side {
+.yang_admin-side {
   display: flex;
   flex-direction: column;
   gap: 26px;
@@ -2293,7 +2293,7 @@ body > footer {
   height: 100vh;
 }
 
-.yuan_admin-brand {
+.yang_admin-brand {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2304,14 +2304,14 @@ body > footer {
   letter-spacing: 0.06em;
 }
 
-.yuan_admin-brand em {
+.yang_admin-brand em {
   font-style: normal;
-  color: var(--yuan_gold, #c8a35a);
+  color: var(--yang_gold, #c8a35a);
   font-size: 13px;
   letter-spacing: 0.14em;
 }
 
-.yuan_admin-brand .yuan_brand-mark {
+.yang_admin-brand .yang_brand-mark {
   width: 26px;
   height: 26px;
   border-radius: 8px;
@@ -2319,12 +2319,12 @@ body > footer {
   flex: none;
 }
 
-.yuan_admin-nav {
+.yang_admin-nav {
   display: grid;
   gap: 6px;
 }
 
-.yuan_admin-navitem {
+.yang_admin-navitem {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2340,25 +2340,25 @@ body > footer {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.yuan_admin-navitem i {
+.yang_admin-navitem i {
   font-style: normal;
   font-size: 11px;
   letter-spacing: 0.08em;
   color: rgba(200, 163, 90, 0.7);
 }
 
-.yuan_admin-navitem:hover {
+.yang_admin-navitem:hover {
   background: rgba(255, 255, 255, 0.07);
   color: #fff;
 }
 
-.yuan_admin-navitem.is-active {
+.yang_admin-navitem.is-active {
   background: rgba(79, 155, 110, 0.22);
   border-color: rgba(79, 155, 110, 0.5);
   color: #fff;
 }
 
-.yuan_admin-side-foot {
+.yang_admin-side-foot {
   margin-top: auto;
   display: grid;
   gap: 8px;
@@ -2367,126 +2367,126 @@ body > footer {
   font-size: 12.5px;
 }
 
-.yuan_admin-side-foot a {
+.yang_admin-side-foot a {
   color: rgba(233, 239, 230, 0.66);
 }
 
-.yuan_admin-side-foot a:hover {
+.yang_admin-side-foot a:hover {
   color: #fff;
 }
 
-.yuan_admin-body {
+.yang_admin-body {
   display: flex;
   flex-direction: column;
   min-width: 0;
   padding: 26px 30px 18px;
 }
 
-.yuan_admin-top {
+.yang_admin-top {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 18px;
-  border-bottom: 1px solid var(--yuan_line);
+  border-bottom: 1px solid var(--yang_line);
 }
 
-.yuan_admin-top h1 {
+.yang_admin-top h1 {
   margin: 0 0 6px;
   font-family: "Noto Serif SC", "Songti SC", serif;
   font-size: 26px;
   letter-spacing: 0.04em;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_admin-top p {
+.yang_admin-top p {
   margin: 0;
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_admin-user {
+.yang_admin-user {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 13.5px;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_admin-avatar {
+.yang_admin-avatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--yuan_green);
+  background: var(--yang_green);
   color: #fdfbf3;
   font-size: 14px;
 }
 
-.yuan_admin-view {
+.yang_admin-view {
   flex: 1;
   padding: 22px 0 10px;
 }
 
-.yuan_admin-stats {
+.yang_admin-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 14px;
   margin-bottom: 20px;
 }
 
-.yuan_admin-stat {
+.yang_admin-stat {
   padding: 16px 18px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 14px;
   background: #fffdf8;
   box-shadow: 0 14px 30px -28px rgba(20, 35, 27, 0.5);
 }
 
-.yuan_admin-stat span {
+.yang_admin-stat span {
   display: block;
   font-size: 12.5px;
   letter-spacing: 0.06em;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_admin-stat strong {
+.yang_admin-stat strong {
   display: block;
   margin-top: 6px;
   font-family: "Noto Serif SC", "Songti SC", serif;
   font-size: 30px;
   line-height: 1.1;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_admin-stat strong em {
+.yang_admin-stat strong em {
   margin-left: 3px;
   font-style: normal;
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_admin-charts {
+.yang_admin-charts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-.yuan_admin-chart-card {
+.yang_admin-chart-card {
   padding: 16px 18px 10px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 14px;
   background: #fffdf8;
 }
 
-.yuan_admin-chart-wide {
+.yang_admin-chart-wide {
   grid-column: 1 / -1;
 }
 
-.yuan_admin-chart-head {
+.yang_admin-chart-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -2494,72 +2494,72 @@ body > footer {
   margin-bottom: 6px;
 }
 
-.yuan_admin-chart-head h3 {
+.yang_admin-chart-head h3 {
   margin: 0;
   font-size: 14.5px;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_admin-chart-head span {
+.yang_admin-chart-head span {
   font-size: 11.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_admin-chart {
+.yang_admin-chart {
   width: 100%;
   height: 262px;
 }
 
-.yuan_admin-toolbar {
+.yang_admin-toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 14px;
 }
 
-.yuan_admin-toolbar input[type="search"],
-.yuan_admin-toolbar select {
+.yang_admin-toolbar input[type="search"],
+.yang_admin-toolbar select {
   flex: 1 1 190px;
   min-width: 150px;
   max-width: 280px;
   padding: 9px 12px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 10px;
   background: #fffdf8;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
   font-family: inherit;
   font-size: 13.5px;
 }
 
-.yuan_admin-toolbar .yuan_btn {
+.yang_admin-toolbar .yang_btn {
   margin-left: auto;
 }
 
-.yuan_admin-tablewrap {
+.yang_admin-tablewrap {
   overflow-x: auto;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 14px;
   background: #fffdf8;
 }
 
-.yuan_admin-table {
+.yang_admin-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
   min-width: 720px;
 }
 
-.yuan_admin-table th {
+.yang_admin-table th {
   padding: 11px 12px;
   background: #f1f4ee;
   color: #45564b;
   font-weight: 600;
   text-align: left;
   white-space: nowrap;
-  border-bottom: 1px solid var(--yuan_line);
+  border-bottom: 1px solid var(--yang_line);
 }
 
-.yuan_admin-table td {
+.yang_admin-table td {
   padding: 11px 12px;
   border-bottom: 1px solid #eef1ea;
   color: #3c4d43;
@@ -2567,22 +2567,22 @@ body > footer {
   white-space: nowrap;
 }
 
-.yuan_admin-table tr:last-child td {
+.yang_admin-table tr:last-child td {
   border-bottom: none;
 }
 
-.yuan_admin-table tbody tr:hover {
+.yang_admin-table tbody tr:hover {
   background: #f8f9f3;
 }
 
-.yuan_admin-cell-title {
+.yang_admin-cell-title {
   max-width: 300px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.yuan_admin-badge {
+.yang_admin-badge {
   display: inline-block;
   padding: 2px 8px;
   border-radius: 999px;
@@ -2591,49 +2591,49 @@ body > footer {
   font-size: 11.5px;
 }
 
-.yuan_admin-badge.is-admin {
+.yang_admin-badge.is-admin {
   background: rgba(47, 122, 82, 0.14);
   color: #276445;
 }
 
-.yuan_admin-ops {
+.yang_admin-ops {
   white-space: nowrap;
 }
 
-.yuan_admin-ops button {
+.yang_admin-ops button {
   padding: 4px 10px;
   margin-right: 6px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 7px;
   background: #fff;
-  color: var(--yuan_green, #1f4d36);
+  color: var(--yang_green, #1f4d36);
   font-family: inherit;
   font-size: 12.5px;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.yuan_admin-ops button:hover {
+.yang_admin-ops button:hover {
   background: #f2f7ef;
-  border-color: var(--yuan_green);
+  border-color: var(--yang_green);
 }
 
-.yuan_admin-ops button.is-danger {
+.yang_admin-ops button.is-danger {
   color: #b4462f;
 }
 
-.yuan_admin-ops button.is-danger:hover {
+.yang_admin-ops button.is-danger:hover {
   background: #fdf1ed;
   border-color: #d98b74;
 }
 
-.yuan_admin-empty {
+.yang_admin-empty {
   padding: 34px 12px;
   text-align: center;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_admin-pager {
+.yang_admin-pager {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2641,34 +2641,34 @@ body > footer {
   gap: 12px;
   margin-top: 14px;
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_admin-pagebtns {
+.yang_admin-pagebtns {
   display: flex;
   gap: 8px;
 }
 
-.yuan_admin-pagebtns button:disabled {
+.yang_admin-pagebtns button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-.yuan_admin-foot {
+.yang_admin-foot {
   padding-top: 14px;
-  border-top: 1px solid var(--yuan_line);
+  border-top: 1px solid var(--yang_line);
   font-size: 12px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
   text-align: center;
 }
 
 /* 弹窗 */
-.yuan_admin-modal[hidden],
-.yuan_admin-view[hidden] {
+.yang_admin-modal[hidden],
+.yang_admin-view[hidden] {
   display: none !important;
 }
 
-.yuan_admin-modal {
+.yang_admin-modal {
   position: fixed;
   inset: 0;
   z-index: 90;
@@ -2678,14 +2678,14 @@ body > footer {
   padding: 20px;
 }
 
-.yuan_admin-mask {
+.yang_admin-mask {
   position: absolute;
   inset: 0;
   background: rgba(16, 30, 22, 0.52);
   backdrop-filter: blur(2px);
 }
 
-.yuan_admin-dialog {
+.yang_admin-dialog {
   position: relative;
   width: min(720px, 100%);
   max-height: 88vh;
@@ -2697,21 +2697,21 @@ body > footer {
   overflow: hidden;
 }
 
-.yuan_admin-dialog-head {
+.yang_admin-dialog-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--yuan_line);
+  border-bottom: 1px solid var(--yang_line);
 }
 
-.yuan_admin-dialog-head h2 {
+.yang_admin-dialog-head h2 {
   margin: 0;
   font-size: 17px;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_admin-close {
+.yang_admin-close {
   width: 30px;
   height: 30px;
   border: none;
@@ -2723,11 +2723,11 @@ body > footer {
   cursor: pointer;
 }
 
-.yuan_admin-close:hover {
+.yang_admin-close:hover {
   background: #e6ebe1;
 }
 
-.yuan_admin-dialog-body {
+.yang_admin-dialog-body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
@@ -2735,7 +2735,7 @@ body > footer {
   overflow-y: auto;
 }
 
-.yuan_admin-dialog-body label {
+.yang_admin-dialog-body label {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -2743,79 +2743,79 @@ body > footer {
   color: #4a5a4f;
 }
 
-.yuan_admin-dialog-body label.is-wide {
+.yang_admin-dialog-body label.is-wide {
   grid-column: 1 / -1;
 }
 
-.yuan_admin-dialog-body label.is-check {
+.yang_admin-dialog-body label.is-check {
   flex-direction: row;
   align-items: center;
   gap: 8px;
 }
 
-.yuan_admin-dialog-body input,
-.yuan_admin-dialog-body select,
-.yuan_admin-dialog-body textarea {
+.yang_admin-dialog-body input,
+.yang_admin-dialog-body select,
+.yang_admin-dialog-body textarea {
   width: 100%;
   padding: 9px 11px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 9px;
   background: #fff;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
   font-family: inherit;
   font-size: 13.5px;
   line-height: 1.6;
   resize: vertical;
 }
 
-.yuan_admin-dialog-body input:focus,
-.yuan_admin-dialog-body select:focus,
-.yuan_admin-dialog-body textarea:focus {
+.yang_admin-dialog-body input:focus,
+.yang_admin-dialog-body select:focus,
+.yang_admin-dialog-body textarea:focus {
   outline: 2px solid rgba(47, 122, 82, 0.28);
-  border-color: var(--yuan_green);
+  border-color: var(--yang_green);
 }
 
-.yuan_admin-formmsg {
+.yang_admin-formmsg {
   margin: 0 20px;
   padding: 9px 12px;
   border-radius: 9px;
   font-size: 13px;
 }
 
-.yuan_admin-formmsg.is-error {
+.yang_admin-formmsg.is-error {
   background: #fdf1ed;
   color: #b4462f;
 }
 
-.yuan_admin-formmsg.is-ok {
+.yang_admin-formmsg.is-ok {
   background: #eef7f0;
   color: #276445;
 }
 
-.yuan_admin-dialog-foot {
+.yang_admin-dialog-foot {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   padding: 14px 20px 18px;
-  border-top: 1px solid var(--yuan_line);
+  border-top: 1px solid var(--yang_line);
 }
 
-.yuan_btn-danger {
+.yang_btn-danger {
   background: #b4462f;
   border-color: #b4462f;
   color: #fff;
 }
 
-.yuan_btn-danger:hover {
+.yang_btn-danger:hover {
   background: #9c3a26;
   border-color: #9c3a26;
 }
 
-.yuan_admin-confirm {
+.yang_admin-confirm {
   width: min(420px, 100%);
 }
 
-.yuan_admin-confirm-text {
+.yang_admin-confirm-text {
   margin: 0;
   padding: 22px 20px 6px;
   font-size: 14px;
@@ -2823,7 +2823,7 @@ body > footer {
   color: #3c4d43;
 }
 
-.yuan_admin-alert-text {
+.yang_admin-alert-text {
   grid-column: 1 / -1;
   margin: 0;
   font-size: 14px;
@@ -2832,11 +2832,11 @@ body > footer {
 }
 
 @media (max-width: 900px) {
-  .yuan_admin-shell {
+  .yang_admin-shell {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .yuan_admin-side {
+  .yang_admin-side {
     position: static;
     height: auto;
     flex-direction: row;
@@ -2846,62 +2846,62 @@ body > footer {
     padding: 16px;
   }
 
-  .yuan_admin-nav {
+  .yang_admin-nav {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }
 
-  .yuan_admin-side-foot {
+  .yang_admin-side-foot {
     display: none;
   }
 
-  .yuan_admin-body {
+  .yang_admin-body {
     padding: 18px 16px;
   }
 
-  .yuan_admin-charts {
+  .yang_admin-charts {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .yuan_admin-dialog-body {
+  .yang_admin-dialog-body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 /* 首页页面卡片分组 */
-.yuan_pagenav-block + .yuan_pagenav-block {
+.yang_pagenav-block + .yang_pagenav-block {
   margin-top: 30px;
 }
 
-.yuan_pagenav-blockhead {
+.yang_pagenav-blockhead {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px 12px;
   margin-bottom: 14px;
   padding-bottom: 10px;
-  border-bottom: 1px dashed var(--yuan_line);
+  border-bottom: 1px dashed var(--yang_line);
 }
 
-.yuan_pagenav-blockhead h3 {
+.yang_pagenav-blockhead h3 {
   margin: 0;
   font-family: "Noto Serif SC", "Songti SC", serif;
   font-size: 18px;
   letter-spacing: 0.04em;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_pagenav-blockhead p {
+.yang_pagenav-blockhead p {
   margin: 0;
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_pagenav-blockhead span {
+.yang_pagenav-blockhead span {
   margin-left: auto;
   font-size: 12px;
   letter-spacing: 0.06em;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
 /* 锚点跳转时避开吸顶导航 */
@@ -2911,28 +2911,28 @@ body > footer {
 }
 
 /* ============ 个人中心 ============ */
-.yuan_profile-layout {
+.yang_profile-layout {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
   gap: 26px;
   align-items: start;
 }
 
-.yuan_profile-side {
+.yang_profile-side {
   display: grid;
   gap: 16px;
 }
 
-.yuan_profile-card {
+.yang_profile-card {
   padding: 26px 22px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 18px;
   background: #fffdf8;
   text-align: center;
   box-shadow: 0 18px 40px -32px rgba(20, 35, 27, 0.45);
 }
 
-.yuan_profile-avatar {
+.yang_profile-avatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2946,29 +2946,29 @@ body > footer {
   font-size: 26px;
 }
 
-.yuan_profile-card h2 {
+.yang_profile-card h2 {
   margin: 0 0 4px;
   font-size: 19px;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_profile-account {
+.yang_profile-account {
   margin: 0 0 16px;
   font-size: 13px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_profile-meta {
+.yang_profile-meta {
   display: grid;
   gap: 10px;
   margin: 0 0 18px;
   padding: 14px 0;
-  border-top: 1px dashed var(--yuan_line);
-  border-bottom: 1px dashed var(--yuan_line);
+  border-top: 1px dashed var(--yang_line);
+  border-bottom: 1px dashed var(--yang_line);
   text-align: left;
 }
 
-.yuan_profile-meta div {
+.yang_profile-meta div {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2976,186 +2976,186 @@ body > footer {
   font-size: 13px;
 }
 
-.yuan_profile-meta dt {
-  color: var(--yuan_muted);
+.yang_profile-meta dt {
+  color: var(--yang_muted);
 }
 
-.yuan_profile-meta dd {
+.yang_profile-meta dd {
   margin: 0;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_profile-logout {
+.yang_profile-logout {
   width: 100%;
 }
 
-.yuan_profile-tips {
+.yang_profile-tips {
   padding: 18px 20px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 14px;
   background: rgba(47, 122, 82, 0.05);
 }
 
-.yuan_profile-tips h3 {
+.yang_profile-tips h3 {
   margin: 0 0 8px;
   font-size: 14px;
-  color: var(--yuan_green);
+  color: var(--yang_green);
 }
 
-.yuan_profile-tips p {
+.yang_profile-tips p {
   margin: 0;
   font-size: 12.8px;
   line-height: 1.8;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_profile-main {
+.yang_profile-main {
   min-width: 0;
 }
 
-.yuan_profile-tabs {
+.yang_profile-tabs {
   display: inline-flex;
   gap: 4px;
   padding: 4px;
   margin-bottom: 18px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 999px;
   background: #fffdf8;
 }
 
-.yuan_profile-tab {
+.yang_profile-tab {
   padding: 8px 20px;
   border: none;
   border-radius: 999px;
   background: transparent;
   font-family: inherit;
   font-size: 14px;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.yuan_profile-tab.is-active {
-  background: var(--yuan_green);
+.yang_profile-tab.is-active {
+  background: var(--yang_green);
   color: #fdfbf4;
 }
 
-.yuan_profile-panel {
+.yang_profile-panel {
   padding: 22px;
-  border: 1px solid var(--yuan_line);
+  border: 1px solid var(--yang_line);
   border-radius: 18px;
   background: #fffdf8;
 }
 
-.yuan_profile-panel[hidden] {
+.yang_profile-panel[hidden] {
   display: none;
 }
 
-.yuan_profile-panelhead {
+.yang_profile-panelhead {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--yuan_line);
+  border-bottom: 1px solid var(--yang_line);
 }
 
-.yuan_profile-panelhead h2 {
+.yang_profile-panelhead h2 {
   margin: 0;
   font-family: "Noto Serif SC", "Songti SC", serif;
   font-size: 19px;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_profile-settings {
+.yang_profile-settings {
   display: grid;
   gap: 4px;
 }
 
-.yuan_profile-row {
+.yang_profile-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 15px 0;
-  border-bottom: 1px dashed var(--yuan_line);
+  border-bottom: 1px dashed var(--yang_line);
 }
 
-.yuan_profile-row:last-child {
+.yang_profile-row:last-child {
   border-bottom: none;
 }
 
-.yuan_profile-row strong {
+.yang_profile-row strong {
   display: block;
   margin-bottom: 4px;
   font-size: 14px;
-  color: var(--yuan_ink);
+  color: var(--yang_ink);
 }
 
-.yuan_profile-row p {
+.yang_profile-row p {
   margin: 0;
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
-.yuan_profile-row > span {
+.yang_profile-row > span {
   font-size: 13px;
-  color: var(--yuan_ink-2);
+  color: var(--yang_ink-2);
 }
 
-.yuan_profile-favcard {
+.yang_profile-favcard {
   display: flex;
   flex-direction: column;
 }
 
-.yuan_profile-favfoot {
+.yang_profile-favfoot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px dashed var(--yuan_line);
+  border-top: 1px dashed var(--yang_line);
   font-size: 12.5px;
-  color: var(--yuan_muted);
+  color: var(--yang_muted);
 }
 
 @media (max-width: 900px) {
-  .yuan_profile-layout {
+  .yang_profile-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 /* 详情页收藏按钮 */
-.yuan_article-fav {
+.yang_article-fav {
   margin-top: 14px;
   cursor: pointer;
 }
 
-.yuan_article-fav.is-saved {
-  border-color: var(--yuan_green);
+.yang_article-fav.is-saved {
+  border-color: var(--yang_green);
   background: rgba(47, 122, 82, 0.1);
-  color: var(--yuan_green);
+  color: var(--yang_green);
 }
 
 /* ===== 移动端溢出修复 ===== */
-.yuan_kb-top > *,
-.yuan_kb-ask > * {
+.yang_kb-top > *,
+.yang_kb-ask > * {
   min-width: 0;
 }
 
-.yuan_kb-table {
+.yang_kb-table {
   display: block;
   width: 100%;
   overflow-x: auto;
 }
 
-.yuan_api-link {
+.yang_api-link {
   flex-wrap: wrap;
 }
 
-.yuan_api-link a {
+.yang_api-link a {
   word-break: break-all;
 }
 
@@ -3165,15 +3165,15 @@ video {
 }
 
 @media (max-width: 640px) {
-  .yuan_kb-actions {
+  .yang_kb-actions {
     flex-wrap: wrap;
   }
 
-  .yuan_kb-actions .yuan_btn {
+  .yang_kb-actions .yang_btn {
     flex: 1 1 100%;
   }
 
-  .yuan_api-link {
+  .yang_api-link {
     font-size: 12.5px;
   }
 }

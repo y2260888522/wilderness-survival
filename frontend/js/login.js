@@ -1,91 +1,91 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
 /* 登录：前端校验 + POST /api/auth/login，成功后保存 token 并返回首页 */
 (function () {
-  const yuan_form = document.getElementById('loginForm');
-  const yuan_username = document.getElementById('loginUsername');
-  const yuan_password = document.getElementById('loginPassword');
-  const yuan_error = document.getElementById('loginError');
-  const yuan_submit = document.getElementById('loginSubmit');
+  const yang_form = document.getElementById('loginForm');
+  const yang_username = document.getElementById('loginUsername');
+  const yang_password = document.getElementById('loginPassword');
+  const yang_error = document.getElementById('loginError');
+  const yang_submit = document.getElementById('loginSubmit');
 
-  if (!yuan_form) return;
+  if (!yang_form) return;
 
-  const yuan_baseUrl = () => (window.location.protocol === 'file:' ? 'http://localhost:8325' : window.location.origin);
-  const yuan_USERNAME_RULE = /^[a-zA-Z0-9_]{4,20}$/;
+  const yang_baseUrl = () => (window.location.protocol === 'file:' ? 'http://localhost:8325' : window.location.origin);
+  const yang_USERNAME_RULE = /^[a-zA-Z0-9_]{4,20}$/;
 
-  function yuan_showError(yuan_message) {
-    yuan_error.textContent = yuan_message;
-    yuan_error.hidden = false;
+  function yang_showError(yang_message) {
+    yang_error.textContent = yang_message;
+    yang_error.hidden = false;
   }
 
-  function yuan_validate() {
-    const yuan_user = yuan_username.value.trim();
-    const yuan_pass = yuan_password.value;
+  function yang_validate() {
+    const yang_user = yang_username.value.trim();
+    const yang_pass = yang_password.value;
 
-    if (!yuan_user) {
-      yuan_showError('请输入用户名');
-      yuan_username.focus();
+    if (!yang_user) {
+      yang_showError('请输入用户名');
+      yang_username.focus();
       return false;
     }
-    if (!yuan_USERNAME_RULE.test(yuan_user)) {
-      yuan_showError('用户名格式不正确：4-20 位字母、数字或下划线');
-      yuan_username.focus();
+    if (!yang_USERNAME_RULE.test(yang_user)) {
+      yang_showError('用户名格式不正确：4-20 位字母、数字或下划线');
+      yang_username.focus();
       return false;
     }
-    if (!yuan_pass) {
-      yuan_showError('请输入密码');
-      yuan_password.focus();
+    if (!yang_pass) {
+      yang_showError('请输入密码');
+      yang_password.focus();
       return false;
     }
-    if (yuan_pass.length < 6) {
-      yuan_showError('密码至少 6 位');
-      yuan_password.focus();
+    if (yang_pass.length < 6) {
+      yang_showError('密码至少 6 位');
+      yang_password.focus();
       return false;
     }
 
-    yuan_error.hidden = true;
+    yang_error.hidden = true;
     return true;
   }
 
-  yuan_form.addEventListener('submit', async (yuan_event) => {
-    yuan_event.preventDefault();
-    if (!yuan_validate()) return;
+  yang_form.addEventListener('submit', async (yang_event) => {
+    yang_event.preventDefault();
+    if (!yang_validate()) return;
 
-    const yuan_payload = {
-      username: yuan_username.value.trim(),
-      password: yuan_password.value
+    const yang_payload = {
+      username: yang_username.value.trim(),
+      password: yang_password.value
     };
 
-    console.log('[登录] 发送的数据：', { ...yuan_payload, password: '******' });
-    yuan_submit.disabled = true;
-    yuan_submit.textContent = '登录中…';
+    console.log('[登录] 发送的数据：', { ...yang_payload, password: '******' });
+    yang_submit.disabled = true;
+    yang_submit.textContent = '登录中…';
 
     try {
-      const yuan_response = await fetch(`${yuan_baseUrl()}/api/auth/login`, {
+      const yang_response = await fetch(`${yang_baseUrl()}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(yuan_payload)
+        body: JSON.stringify(yang_payload)
       });
-      const yuan_data = await yuan_response.json();
-      console.log('[登录] 服务端返回的数据：', yuan_data);
+      const yang_data = await yang_response.json();
+      console.log('[登录] 服务端返回的数据：', yang_data);
 
-      if (yuan_data.code === 0) {
-        localStorage.setItem('yuan_token', yuan_data.data.token);
-        localStorage.setItem('yuan_user', JSON.stringify(yuan_data.data.user));
-        yuan_submit.textContent = '登录成功，正在跳转…';
-        const yuan_redirect = new URLSearchParams(window.location.search).get('redirect') || '';
-        const yuan_allowed = /^[a-z0-9_-]+\.html$/i.test(yuan_redirect);
-        window.location.href = yuan_allowed ? yuan_redirect : 'index.html';
+      if (yang_data.code === 0) {
+        localStorage.setItem('yang_token', yang_data.data.token);
+        localStorage.setItem('yang_user', JSON.stringify(yang_data.data.user));
+        yang_submit.textContent = '登录成功，正在跳转…';
+        const yang_redirect = new URLSearchParams(window.location.search).get('redirect') || '';
+        const yang_allowed = /^[a-z0-9_-]+\.html$/i.test(yang_redirect);
+        window.location.href = yang_allowed ? yang_redirect : 'index.html';
       } else {
-        console.error('[登录] 失败：', yuan_data.msg);
-        yuan_showError(yuan_data.msg || '登录失败');
-        yuan_submit.disabled = false;
-        yuan_submit.textContent = '登录';
+        console.error('[登录] 失败：', yang_data.msg);
+        yang_showError(yang_data.msg || '登录失败');
+        yang_submit.disabled = false;
+        yang_submit.textContent = '登录';
       }
-    } catch (yuan_errorObject) {
-      console.error('[登录] 请求异常：', yuan_errorObject);
-      yuan_showError('无法连接后端服务，请确认 http://localhost:8325 已启动');
-      yuan_submit.disabled = false;
-      yuan_submit.textContent = '登录';
+    } catch (yang_errorObject) {
+      console.error('[登录] 请求异常：', yang_errorObject);
+      yang_showError('无法连接后端服务，请确认 http://localhost:8325 已启动');
+      yang_submit.disabled = false;
+      yang_submit.textContent = '登录';
     }
   });
 })();

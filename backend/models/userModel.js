@@ -1,28 +1,28 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
-const yuan_pool = require('../config/db');
+const yang_pool = require('../config/db');
 
-const yuan_findByUsername = async (yuan_username) => {
-  const [yuan_rows] = await yuan_pool.query(
-    'SELECT yuan_id, yuan_username, yuan_password, yuan_nickname, yuan_role, yuan_created_at FROM yuan_users WHERE yuan_username = ?',
-    [yuan_username]
+const yang_findByUsername = async (yang_username) => {
+  const [yang_rows] = await yang_pool.query(
+    'SELECT yang_id, yang_username, yang_password, yang_nickname, yang_role, yang_created_at FROM yang_users WHERE yang_username = ?',
+    [yang_username]
   );
-  return yuan_rows[0] || null;
+  return yang_rows[0] || null;
 };
 
-const yuan_findById = async (yuan_id) => {
-  const [yuan_rows] = await yuan_pool.query(
-    'SELECT yuan_id, yuan_username, yuan_nickname, yuan_role, yuan_created_at FROM yuan_users WHERE yuan_id = ?',
-    [yuan_id]
+const yang_findById = async (yang_id) => {
+  const [yang_rows] = await yang_pool.query(
+    'SELECT yang_id, yang_username, yang_nickname, yang_role, yang_created_at FROM yang_users WHERE yang_id = ?',
+    [yang_id]
   );
-  return yuan_rows[0] || null;
+  return yang_rows[0] || null;
 };
 
-const yuan_create = async (yuan_user) => {
-  const [yuan_result] = await yuan_pool.query(
-    'INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES (?, ?, ?, ?)',
-    [yuan_user.username, yuan_user.password, yuan_user.nickname, yuan_user.role || 'user']
+const yang_create = async (yang_user) => {
+  const [yang_result] = await yang_pool.query(
+    'INSERT INTO yang_users (yang_username, yang_password, yang_nickname, yang_role) VALUES (?, ?, ?, ?)',
+    [yang_user.username, yang_user.password, yang_user.nickname, yang_user.role || 'user']
   );
-  return yuan_result.insertId;
+  return yang_result.insertId;
 };
 
-module.exports = { yuan_findByUsername, yuan_findById, yuan_create };
+module.exports = { yang_findByUsername, yang_findById, yang_create };

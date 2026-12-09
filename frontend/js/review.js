@@ -1,261 +1,261 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
 /* 商业评论情感分析：上传 Excel → 大模型分类 → Canvas 饼状图 + 精选评论 */
 (function () {
-  const yuan_S = window.yuan_survival;
-  const yuan_form = document.getElementById('reviewForm');
-  const yuan_fileInput = document.getElementById('reviewFile');
-  const yuan_fileName = document.getElementById('reviewFileName');
-  const yuan_fileInfo = document.getElementById('reviewFileInfo');
-  const yuan_submitBtn = document.getElementById('reviewSubmit');
-  const yuan_resetBtn = document.getElementById('reviewReset');
-  const yuan_progress = document.getElementById('reviewProgress');
-  const yuan_progressBar = document.getElementById('reviewProgressBar');
-  const yuan_progressText = document.getElementById('reviewProgressText');
-  const yuan_status = document.getElementById('reviewStatus');
-  const yuan_resultSection = document.getElementById('reviewResultSection');
-  const yuan_summary = document.getElementById('reviewSummary');
-  const yuan_modelInfo = document.getElementById('reviewModelInfo');
-  const yuan_stats = document.getElementById('reviewStats');
-  const yuan_highlights = document.getElementById('reviewHighlights');
-  const yuan_table = document.getElementById('reviewTable');
-  const yuan_legend = document.getElementById('reviewLegend');
-  const yuan_canvas = document.getElementById('reviewPie');
+  const yang_S = window.yang_survival;
+  const yang_form = document.getElementById('reviewForm');
+  const yang_fileInput = document.getElementById('reviewFile');
+  const yang_fileName = document.getElementById('reviewFileName');
+  const yang_fileInfo = document.getElementById('reviewFileInfo');
+  const yang_submitBtn = document.getElementById('reviewSubmit');
+  const yang_resetBtn = document.getElementById('reviewReset');
+  const yang_progress = document.getElementById('reviewProgress');
+  const yang_progressBar = document.getElementById('reviewProgressBar');
+  const yang_progressText = document.getElementById('reviewProgressText');
+  const yang_status = document.getElementById('reviewStatus');
+  const yang_resultSection = document.getElementById('reviewResultSection');
+  const yang_summary = document.getElementById('reviewSummary');
+  const yang_modelInfo = document.getElementById('reviewModelInfo');
+  const yang_stats = document.getElementById('reviewStats');
+  const yang_highlights = document.getElementById('reviewHighlights');
+  const yang_table = document.getElementById('reviewTable');
+  const yang_legend = document.getElementById('reviewLegend');
+  const yang_canvas = document.getElementById('reviewPie');
 
-  if (!yuan_form || !yuan_canvas) return;
+  if (!yang_form || !yang_canvas) return;
 
-  const yuan_COLORS = {
+  const yang_COLORS = {
     好评: '#2c5f45',
     中评: '#d98324',
     差评: '#b03a2e'
   };
 
-  let yuan_lastCounts = null;
+  let yang_lastCounts = null;
 
-  function yuan_baseUrl() {
+  function yang_baseUrl() {
     return window.location.protocol === 'file:' ? 'http://localhost:8325' : window.location.origin;
   }
 
-  function yuan_formatSize(yuan_bytes) {
-    const yuan_size = Number(yuan_bytes) || 0;
-    if (yuan_size >= 1024 * 1024) return `${(yuan_size / 1024 / 1024).toFixed(2)} MB`;
-    if (yuan_size >= 1024) return `${(yuan_size / 1024).toFixed(1)} KB`;
-    return `${yuan_size} B`;
+  function yang_formatSize(yang_bytes) {
+    const yang_size = Number(yang_bytes) || 0;
+    if (yang_size >= 1024 * 1024) return `${(yang_size / 1024 / 1024).toFixed(2)} MB`;
+    if (yang_size >= 1024) return `${(yang_size / 1024).toFixed(1)} KB`;
+    return `${yang_size} B`;
   }
 
-  function yuan_drawPie(yuan_counts) {
-    const yuan_total = Object.values(yuan_counts).reduce((yuan_sum, yuan_value) => yuan_sum + yuan_value, 0);
-    const yuan_dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const yuan_size = Math.min(yuan_canvas.parentElement.clientWidth, 320);
-    yuan_canvas.width = yuan_size * yuan_dpr;
-    yuan_canvas.height = yuan_size * yuan_dpr;
-    yuan_canvas.style.width = `${yuan_size}px`;
-    yuan_canvas.style.height = `${yuan_size}px`;
+  function yang_drawPie(yang_counts) {
+    const yang_total = Object.values(yang_counts).reduce((yang_sum, yang_value) => yang_sum + yang_value, 0);
+    const yang_dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const yang_size = Math.min(yang_canvas.parentElement.clientWidth, 320);
+    yang_canvas.width = yang_size * yang_dpr;
+    yang_canvas.height = yang_size * yang_dpr;
+    yang_canvas.style.width = `${yang_size}px`;
+    yang_canvas.style.height = `${yang_size}px`;
 
-    const yuan_ctx = yuan_canvas.getContext('2d');
-    yuan_ctx.setTransform(yuan_dpr, 0, 0, yuan_dpr, 0, 0);
-    yuan_ctx.clearRect(0, 0, yuan_size, yuan_size);
+    const yang_ctx = yang_canvas.getContext('2d');
+    yang_ctx.setTransform(yang_dpr, 0, 0, yang_dpr, 0, 0);
+    yang_ctx.clearRect(0, 0, yang_size, yang_size);
 
-    const yuan_center = yuan_size / 2;
-    const yuan_radius = yuan_size / 2 - 10;
-    const yuan_inner = yuan_radius * 0.55;
+    const yang_center = yang_size / 2;
+    const yang_radius = yang_size / 2 - 10;
+    const yang_inner = yang_radius * 0.55;
 
-    if (!yuan_total) {
-      yuan_ctx.beginPath();
-      yuan_ctx.arc(yuan_center, yuan_center, yuan_radius, 0, Math.PI * 2);
-      yuan_ctx.fillStyle = '#e6e6df';
-      yuan_ctx.fill();
+    if (!yang_total) {
+      yang_ctx.beginPath();
+      yang_ctx.arc(yang_center, yang_center, yang_radius, 0, Math.PI * 2);
+      yang_ctx.fillStyle = '#e6e6df';
+      yang_ctx.fill();
       return;
     }
 
-    let yuan_angle = -Math.PI / 2;
-    ['好评', '中评', '差评'].forEach(function (yuan_key) {
-      const yuan_value = yuan_counts[yuan_key] || 0;
-      if (!yuan_value) return;
-      const yuan_sweep = (yuan_value / yuan_total) * Math.PI * 2;
-      yuan_ctx.beginPath();
-      yuan_ctx.moveTo(yuan_center, yuan_center);
-      yuan_ctx.arc(yuan_center, yuan_center, yuan_radius, yuan_angle, yuan_angle + yuan_sweep);
-      yuan_ctx.closePath();
-      yuan_ctx.fillStyle = yuan_COLORS[yuan_key];
-      yuan_ctx.fill();
-      yuan_ctx.strokeStyle = '#fdfbf4';
-      yuan_ctx.lineWidth = 2;
-      yuan_ctx.stroke();
+    let yang_angle = -Math.PI / 2;
+    ['好评', '中评', '差评'].forEach(function (yang_key) {
+      const yang_value = yang_counts[yang_key] || 0;
+      if (!yang_value) return;
+      const yang_sweep = (yang_value / yang_total) * Math.PI * 2;
+      yang_ctx.beginPath();
+      yang_ctx.moveTo(yang_center, yang_center);
+      yang_ctx.arc(yang_center, yang_center, yang_radius, yang_angle, yang_angle + yang_sweep);
+      yang_ctx.closePath();
+      yang_ctx.fillStyle = yang_COLORS[yang_key];
+      yang_ctx.fill();
+      yang_ctx.strokeStyle = '#fdfbf4';
+      yang_ctx.lineWidth = 2;
+      yang_ctx.stroke();
 
-      const yuan_labelAngle = yuan_angle + yuan_sweep / 2;
-      const yuan_labelRadius = yuan_radius * 0.72;
-      const yuan_labelX = yuan_center + Math.cos(yuan_labelAngle) * yuan_labelRadius;
-      const yuan_labelY = yuan_center + Math.sin(yuan_labelAngle) * yuan_labelRadius;
-      if (yuan_value / yuan_total >= 0.08) {
-        yuan_ctx.fillStyle = '#ffffff';
-        yuan_ctx.font = '600 13px system-ui, sans-serif';
-        yuan_ctx.textAlign = 'center';
-        yuan_ctx.textBaseline = 'middle';
-        yuan_ctx.fillText(`${Math.round((yuan_value / yuan_total) * 100)}%`, yuan_labelX, yuan_labelY);
+      const yang_labelAngle = yang_angle + yang_sweep / 2;
+      const yang_labelRadius = yang_radius * 0.72;
+      const yang_labelX = yang_center + Math.cos(yang_labelAngle) * yang_labelRadius;
+      const yang_labelY = yang_center + Math.sin(yang_labelAngle) * yang_labelRadius;
+      if (yang_value / yang_total >= 0.08) {
+        yang_ctx.fillStyle = '#ffffff';
+        yang_ctx.font = '600 13px system-ui, sans-serif';
+        yang_ctx.textAlign = 'center';
+        yang_ctx.textBaseline = 'middle';
+        yang_ctx.fillText(`${Math.round((yang_value / yang_total) * 100)}%`, yang_labelX, yang_labelY);
       }
-      yuan_angle += yuan_sweep;
+      yang_angle += yang_sweep;
     });
 
-    yuan_ctx.beginPath();
-    yuan_ctx.arc(yuan_center, yuan_center, yuan_inner, 0, Math.PI * 2);
-    yuan_ctx.fillStyle = '#fdfbf4';
-    yuan_ctx.fill();
+    yang_ctx.beginPath();
+    yang_ctx.arc(yang_center, yang_center, yang_inner, 0, Math.PI * 2);
+    yang_ctx.fillStyle = '#fdfbf4';
+    yang_ctx.fill();
 
-    yuan_ctx.fillStyle = '#1f2a22';
-    yuan_ctx.font = '600 24px system-ui, sans-serif';
-    yuan_ctx.textAlign = 'center';
-    yuan_ctx.textBaseline = 'middle';
-    yuan_ctx.fillText(String(yuan_total), yuan_center, yuan_center - 8);
-    yuan_ctx.fillStyle = '#7b8577';
-    yuan_ctx.font = '12px system-ui, sans-serif';
-    yuan_ctx.fillText('评论总数', yuan_center, yuan_center + 16);
+    yang_ctx.fillStyle = '#1f2a22';
+    yang_ctx.font = '600 24px system-ui, sans-serif';
+    yang_ctx.textAlign = 'center';
+    yang_ctx.textBaseline = 'middle';
+    yang_ctx.fillText(String(yang_total), yang_center, yang_center - 8);
+    yang_ctx.fillStyle = '#7b8577';
+    yang_ctx.font = '12px system-ui, sans-serif';
+    yang_ctx.fillText('评论总数', yang_center, yang_center + 16);
   }
 
-  function yuan_render(yuan_data) {
-    const yuan_counts = yuan_data.yuan_counts || { 好评: 0, 中评: 0, 差评: 0 };
-    const yuan_total = yuan_data.yuan_total || 0;
-    yuan_lastCounts = yuan_counts;
+  function yang_render(yang_data) {
+    const yang_counts = yang_data.yang_counts || { 好评: 0, 中评: 0, 差评: 0 };
+    const yang_total = yang_data.yang_total || 0;
+    yang_lastCounts = yang_counts;
 
-    yuan_resultSection.hidden = false;
-    yuan_summary.textContent = `${yuan_data.yuan_file_name} · 工作表「${yuan_data.yuan_sheet_name}」 · 共 ${yuan_total} 条评论`;
-    yuan_modelInfo.textContent = `模型：${yuan_data.yuan_model}${yuan_data.yuan_usage ? ` · ${yuan_data.yuan_usage.total_tokens} tokens` : ''}`;
+    yang_resultSection.hidden = false;
+    yang_summary.textContent = `${yang_data.yang_file_name} · 工作表「${yang_data.yang_sheet_name}」 · 共 ${yang_total} 条评论`;
+    yang_modelInfo.textContent = `模型：${yang_data.yang_model}${yang_data.yang_usage ? ` · ${yang_data.yang_usage.total_tokens} tokens` : ''}`;
 
-    yuan_stats.innerHTML = ['好评', '中评', '差评'].map(function (yuan_key) {
-      const yuan_value = yuan_counts[yuan_key] || 0;
-      const yuan_percent = yuan_total ? Math.round((yuan_value / yuan_total) * 100) : 0;
-      return `<div class="yuan_review-stat">
-        <span style="background:${yuan_COLORS[yuan_key]}"></span>
-        <strong>${yuan_value}</strong>
-        <em>${yuan_key} · ${yuan_percent}%</em>
+    yang_stats.innerHTML = ['好评', '中评', '差评'].map(function (yang_key) {
+      const yang_value = yang_counts[yang_key] || 0;
+      const yang_percent = yang_total ? Math.round((yang_value / yang_total) * 100) : 0;
+      return `<div class="yang_review-stat">
+        <span style="background:${yang_COLORS[yang_key]}"></span>
+        <strong>${yang_value}</strong>
+        <em>${yang_key} · ${yang_percent}%</em>
       </div>`;
     }).join('');
 
-    yuan_legend.innerHTML = ['好评', '中评', '差评'].map(function (yuan_key) {
-      const yuan_value = yuan_counts[yuan_key] || 0;
-      const yuan_percent = yuan_total ? Math.round((yuan_value / yuan_total) * 100) : 0;
-      return `<li><i style="background:${yuan_COLORS[yuan_key]}"></i>${yuan_key} <b>${yuan_value}</b> 条（${yuan_percent}%）</li>`;
+    yang_legend.innerHTML = ['好评', '中评', '差评'].map(function (yang_key) {
+      const yang_value = yang_counts[yang_key] || 0;
+      const yang_percent = yang_total ? Math.round((yang_value / yang_total) * 100) : 0;
+      return `<li><i style="background:${yang_COLORS[yang_key]}"></i>${yang_key} <b>${yang_value}</b> 条（${yang_percent}%）</li>`;
     }).join('');
 
-    yuan_drawPie(yuan_counts);
+    yang_drawPie(yang_counts);
 
-    const yuan_picked = yuan_data.yuan_highlights || [];
-    yuan_highlights.innerHTML = yuan_picked.length
-      ? yuan_picked.map(function (yuan_item) {
-        return `<article class="yuan_review-highlight">
-          <span class="yuan_review-badge" style="background:${yuan_COLORS[yuan_item.tag] || '#7b8577'}">${yuan_item.tag}</span>
-          <p>${yuan_S.escapeHtml(yuan_item.content)}</p>
-          <em>#${yuan_item.index} · ${yuan_S.escapeHtml(yuan_item.reason)}</em>
+    const yang_picked = yang_data.yang_highlights || [];
+    yang_highlights.innerHTML = yang_picked.length
+      ? yang_picked.map(function (yang_item) {
+        return `<article class="yang_review-highlight">
+          <span class="yang_review-badge" style="background:${yang_COLORS[yang_item.tag] || '#7b8577'}">${yang_item.tag}</span>
+          <p>${yang_S.escapeHtml(yang_item.content)}</p>
+          <em>#${yang_item.index} · ${yang_S.escapeHtml(yang_item.reason)}</em>
         </article>`;
       }).join('')
-      : '<p class="yuan_kb-empty">暂无精选评论</p>';
+      : '<p class="yang_kb-empty">暂无精选评论</p>';
 
-    yuan_table.innerHTML = (yuan_data.yuan_results || []).map(function (yuan_item) {
+    yang_table.innerHTML = (yang_data.yang_results || []).map(function (yang_item) {
       return `<tr>
-        <td>${yuan_item.index}</td>
-        <td class="yuan_review-content">${yuan_S.escapeHtml(yuan_item.content)}</td>
-        <td><span class="yuan_review-badge" style="background:${yuan_COLORS[yuan_item.sentiment] || '#7b8577'}">${yuan_item.sentiment}</span></td>
-        <td class="yuan_review-reason">${yuan_S.escapeHtml(yuan_item.reason)}</td>
+        <td>${yang_item.index}</td>
+        <td class="yang_review-content">${yang_S.escapeHtml(yang_item.content)}</td>
+        <td><span class="yang_review-badge" style="background:${yang_COLORS[yang_item.sentiment] || '#7b8577'}">${yang_item.sentiment}</span></td>
+        <td class="yang_review-reason">${yang_S.escapeHtml(yang_item.reason)}</td>
       </tr>`;
     }).join('');
   }
 
-  yuan_fileInput.addEventListener('change', function () {
-    const yuan_file = yuan_fileInput.files[0];
-    if (!yuan_file) {
-      yuan_fileName.textContent = '支持 .xlsx / .xls，单个文件不超过 10MB';
-      yuan_fileInfo.textContent = '尚未选择文件';
+  yang_fileInput.addEventListener('change', function () {
+    const yang_file = yang_fileInput.files[0];
+    if (!yang_file) {
+      yang_fileName.textContent = '支持 .xlsx / .xls，单个文件不超过 10MB';
+      yang_fileInfo.textContent = '尚未选择文件';
       return;
     }
-    yuan_fileName.textContent = `${yuan_file.name}（${yuan_formatSize(yuan_file.size)}）`;
-    yuan_fileInfo.textContent = yuan_file.name;
+    yang_fileName.textContent = `${yang_file.name}（${yang_formatSize(yang_file.size)}）`;
+    yang_fileInfo.textContent = yang_file.name;
   });
 
-  function yuan_uploadAndAnalyze(yuan_file) {
-    return new Promise(function (yuan_resolve, yuan_reject) {
-      const yuan_data = new FormData();
-      yuan_data.append('file', yuan_file);
+  function yang_uploadAndAnalyze(yang_file) {
+    return new Promise(function (yang_resolve, yang_reject) {
+      const yang_data = new FormData();
+      yang_data.append('file', yang_file);
 
-      const yuan_xhr = new XMLHttpRequest();
-      yuan_xhr.open('POST', `${yuan_baseUrl()}/api/review/analyze`);
+      const yang_xhr = new XMLHttpRequest();
+      yang_xhr.open('POST', `${yang_baseUrl()}/api/review/analyze`);
 
-      yuan_xhr.upload.addEventListener('progress', function (yuan_event) {
-        if (!yuan_event.lengthComputable) return;
-        const yuan_percent = Math.round((yuan_event.loaded / yuan_event.total) * 100);
-        yuan_progress.hidden = false;
-        yuan_progressBar.style.width = `${yuan_percent}%`;
-        yuan_progressText.textContent = `${yuan_percent}%`;
+      yang_xhr.upload.addEventListener('progress', function (yang_event) {
+        if (!yang_event.lengthComputable) return;
+        const yang_percent = Math.round((yang_event.loaded / yang_event.total) * 100);
+        yang_progress.hidden = false;
+        yang_progressBar.style.width = `${yang_percent}%`;
+        yang_progressText.textContent = `${yang_percent}%`;
       });
 
-      yuan_xhr.addEventListener('load', function () {
+      yang_xhr.addEventListener('load', function () {
         try {
-          yuan_resolve({ status: yuan_xhr.status, payload: JSON.parse(yuan_xhr.responseText) });
-        } catch (yuan_error) {
-          yuan_reject(new Error('响应解析失败'));
+          yang_resolve({ status: yang_xhr.status, payload: JSON.parse(yang_xhr.responseText) });
+        } catch (yang_error) {
+          yang_reject(new Error('响应解析失败'));
         }
       });
-      yuan_xhr.addEventListener('error', function () {
-        yuan_reject(new Error('网络错误，无法连接后端'));
+      yang_xhr.addEventListener('error', function () {
+        yang_reject(new Error('网络错误，无法连接后端'));
       });
 
-      console.log('[评论分析] 上传文件：', { name: yuan_file.name, size: yuan_file.size, type: yuan_file.type });
-      yuan_xhr.send(yuan_data);
+      console.log('[评论分析] 上传文件：', { name: yang_file.name, size: yang_file.size, type: yang_file.type });
+      yang_xhr.send(yang_data);
     });
   }
 
-  yuan_form.addEventListener('submit', async function (yuan_event) {
-    yuan_event.preventDefault();
-    const yuan_file = yuan_fileInput.files[0];
-    if (!yuan_file) {
-      yuan_status.textContent = '请先选择 Excel 评论文件';
-      yuan_status.className = 'yuan_kb-status yuan_kb-status-error';
+  yang_form.addEventListener('submit', async function (yang_event) {
+    yang_event.preventDefault();
+    const yang_file = yang_fileInput.files[0];
+    if (!yang_file) {
+      yang_status.textContent = '请先选择 Excel 评论文件';
+      yang_status.className = 'yang_kb-status yang_kb-status-error';
       return;
     }
 
-    yuan_submitBtn.disabled = true;
-    yuan_status.textContent = '正在解析 Excel 并调用大模型分类，请稍候…';
-    yuan_status.className = 'yuan_kb-status';
-    yuan_progress.hidden = false;
-    yuan_progressBar.style.width = '0%';
+    yang_submitBtn.disabled = true;
+    yang_status.textContent = '正在解析 Excel 并调用大模型分类，请稍候…';
+    yang_status.className = 'yang_kb-status';
+    yang_progress.hidden = false;
+    yang_progressBar.style.width = '0%';
 
     try {
-      const yuan_result = await yuan_uploadAndAnalyze(yuan_file);
-      console.log('[评论分析] 大模型返回的数据：', yuan_result.payload);
+      const yang_result = await yang_uploadAndAnalyze(yang_file);
+      console.log('[评论分析] 大模型返回的数据：', yang_result.payload);
 
-      if (yuan_result.payload.code === 0) {
-        const yuan_data = yuan_result.payload.data || {};
-        yuan_render(yuan_data);
-        yuan_status.textContent = `分析完成：共 ${yuan_data.yuan_total} 条，好评 ${yuan_data.yuan_counts.好评} · 中评 ${yuan_data.yuan_counts.中评} · 差评 ${yuan_data.yuan_counts.差评}`;
-        yuan_status.className = 'yuan_kb-status yuan_kb-status-ok';
-        yuan_resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (yang_result.payload.code === 0) {
+        const yang_data = yang_result.payload.data || {};
+        yang_render(yang_data);
+        yang_status.textContent = `分析完成：共 ${yang_data.yang_total} 条，好评 ${yang_data.yang_counts.好评} · 中评 ${yang_data.yang_counts.中评} · 差评 ${yang_data.yang_counts.差评}`;
+        yang_status.className = 'yang_kb-status yang_kb-status-ok';
+        yang_resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
-        console.error('[评论分析] 分析失败：', yuan_result.payload.msg);
-        yuan_status.textContent = `分析失败：${yuan_result.payload.msg}`;
-        yuan_status.className = 'yuan_kb-status yuan_kb-status-error';
+        console.error('[评论分析] 分析失败：', yang_result.payload.msg);
+        yang_status.textContent = `分析失败：${yang_result.payload.msg}`;
+        yang_status.className = 'yang_kb-status yang_kb-status-error';
       }
-    } catch (yuan_error) {
-      console.error('[评论分析] 请求异常：', yuan_error);
-      yuan_status.textContent = `分析失败：${yuan_error.message}`;
-      yuan_status.className = 'yuan_kb-status yuan_kb-status-error';
+    } catch (yang_error) {
+      console.error('[评论分析] 请求异常：', yang_error);
+      yang_status.textContent = `分析失败：${yang_error.message}`;
+      yang_status.className = 'yang_kb-status yang_kb-status-error';
     } finally {
-      yuan_submitBtn.disabled = false;
+      yang_submitBtn.disabled = false;
       setTimeout(function () {
-        yuan_progress.hidden = true;
+        yang_progress.hidden = true;
       }, 1200);
     }
   });
 
-  yuan_resetBtn.addEventListener('click', function () {
-    yuan_resultSection.hidden = true;
-    yuan_fileInput.value = '';
-    yuan_fileName.textContent = '支持 .xlsx / .xls，单个文件不超过 10MB';
-    yuan_fileInfo.textContent = '尚未选择文件';
-    yuan_status.textContent = '';
-    yuan_lastCounts = null;
+  yang_resetBtn.addEventListener('click', function () {
+    yang_resultSection.hidden = true;
+    yang_fileInput.value = '';
+    yang_fileName.textContent = '支持 .xlsx / .xls，单个文件不超过 10MB';
+    yang_fileInfo.textContent = '尚未选择文件';
+    yang_status.textContent = '';
+    yang_lastCounts = null;
   });
 
   window.addEventListener('resize', function () {
-    if (!yuan_resultSection.hidden && yuan_lastCounts) {
-      yuan_drawPie(yuan_lastCounts);
+    if (!yang_resultSection.hidden && yang_lastCounts) {
+      yang_drawPie(yang_lastCounts);
     }
   });
 })();

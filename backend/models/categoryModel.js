@@ -1,11 +1,11 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
-const yuan_pool = require('../config/db');
+const yang_pool = require('../config/db');
 
-async function yuan_findAll() {
-  const [yuan_rows] = await yuan_pool.query(
-    'SELECT yuan_id, yuan_name, yuan_slug, yuan_icon, yuan_description FROM yuan_categories ORDER BY yuan_sort_order ASC, yuan_id ASC'
+async function yang_findAll() {
+  const [yang_rows] = await yang_pool.query(
+    'SELECT yang_id, yang_name, yang_slug, yang_icon, yang_description FROM yang_categories ORDER BY yang_sort_order ASC, yang_id ASC'
   );
-  return yuan_rows;
+  return yang_rows;
 }
 
-module.exports = { yuan_findAll };
+module.exports = { yang_findAll };

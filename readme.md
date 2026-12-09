@@ -1,4 +1,4 @@
-<!-- 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+﻿<!-- 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
 
 # 荒野求生科普站（Wilderness Survival）
 
@@ -29,14 +29,14 @@ sjxm/
 ├── AGENTS.md            # 项目开发规则
 ├── readme.md            # 项目说明
 ├── start.bat            # 一键启动后端服务
-├── yuanlei_prompt.md    # 提示词记录（追加式）
+├── yang_prompt.md    # 提示词记录（追加式）
 ├── frontend/            # 前端静态页面（原生 HTML/CSS/JS）
 │   ├── css/  js/  images/ 字体与图标均为本地资源
 │   ├── index.html       # 首页（Canvas 背景动画 + 分组页面导航）
-│   ├── knowledge.html   # 科普文章列表（数据表 yuan_articles）
+│   ├── knowledge.html   # 科普文章列表（数据表 yang_articles）
 │   ├── detail.html      # 文章详情（URL 传参 id）
 │   ├── skills.html      # 求生技能
-│   ├── gear.html        # 图文装备列表（数据表 yuan_gear）
+│   ├── gear.html        # 图文装备列表（数据表 yang_gear）
 │   ├── quiz.html        # 求生自测
 │   ├── ai.html          # AI 求生问答
 │   ├── kb.html          # RAG 知识库
@@ -53,8 +53,8 @@ sjxm/
     ├── app.js  routes/  controllers/  models/  config/  utils/
     ├── sql/             # 建表与初始数据脚本
     ├── scripts/         # 数据库初始化脚本
-    ├── yuan_interface.md  # 接口记录（追加式）
-    └── yuan_database.md   # 数据库脚本记录（追加式）
+    ├── yang_interface.md  # 接口记录（追加式）
+    └── yang_database.md   # 数据库脚本记录（追加式）
 ```
 
 ## 页面入口
@@ -62,10 +62,10 @@ sjxm/
 | 页面 | 说明 |
 | --- | --- |
 | index.html | 首页，展示项目信息与分组页面导航 |
-| knowledge.html | 科普文章列表，数据来自 `yuan_articles` 表 |
+| knowledge.html | 科普文章列表，数据来自 `yang_articles` 表 |
 | detail.html | 文章详情，通过 URL 参数 `id` 调用详情接口 |
 | skills.html | 求生技能步骤 |
-| gear.html | 图文装备清单，数据来自 `yuan_gear` 表 |
+| gear.html | 图文装备清单，数据来自 `yang_gear` 表 |
 | quiz.html | 求生情景自测 |
 | ai.html | AI 求生问答，调用 `POST /api/ai/chat` 接入 SiliconFlow 大模型 |
 | kb.html | RAG 知识库管理：上传 doc/docx/pdf/txt、解析切分、向量化入库与知识库问答 |
@@ -85,7 +85,7 @@ sjxm/
 
 - 地址：`admin.html`，需先登录（测试账号 `admin` / `admin123`）。
 - 未登录访问 `admin.html` 会自动跳转登录页，登录后回到后台；所有 `/api/admin/*` 接口在未携带有效 token 时返回 401。
-- 管理实体：文章（`yuan_articles`）、技能（`yuan_skills`）、用户（`yuan_users`），每个实体均支持列表、搜索、分页、新增、编辑、删除。
+- 管理实体：文章（`yang_articles`）、技能（`yang_skills`）、用户（`yang_users`），每个实体均支持列表、搜索、分页、新增、编辑、删除。
 - 仪表盘：文章/技能/用户/分类/装备/累计阅读统计卡片，以及各分类文章数、技能难度分布、阅读量 Top5 三张 ECharts 图表，数据全部来自 `GET /api/admin/overview`。
 - ECharts 已下载到 `frontend/js/vendor/echarts.min.js`，无任何 CDN 引用。
 
@@ -102,7 +102,7 @@ sjxm/
 ## RAG 知识库说明
 
 - 示例知识库文件放在根目录 `knowledge_base/`：`荒野求生核心知识手册.docx`、`野外急救与求救手册.docx`，可直接在 kb.html 上传。
-- 上传后由后端解析文本、按约 520 字切分，并调用 `BAAI/bge-m3` 生成 1024 维向量写入 `yuan_kb_chunks`。
+- 上传后由后端解析文本、按约 520 字切分，并调用 `BAAI/bge-m3` 生成 1024 维向量写入 `yang_kb_chunks`。
 - 提问时先对问题向量化，与片段做余弦相似度取 Top-4，再拼装进提示词交给大模型，页面同步展示引用来源。
 - 向量化接口不可用时会自动降级为关键词（二字词重合度）检索。
 

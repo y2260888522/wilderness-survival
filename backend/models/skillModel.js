@@ -1,36 +1,36 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
-const yuan_pool = require('../config/db');
+const yang_pool = require('../config/db');
 
-async function yuan_findAll(yuan_query = {}) {
-  const yuan_conditions = [];
-  const yuan_params = [];
+async function yang_findAll(yang_query = {}) {
+  const yang_conditions = [];
+  const yang_params = [];
 
-  if (yuan_query.difficulty) {
-    yuan_conditions.push('s.yuan_difficulty = ?');
-    yuan_params.push(yuan_query.difficulty);
+  if (yang_query.difficulty) {
+    yang_conditions.push('s.yang_difficulty = ?');
+    yang_params.push(yang_query.difficulty);
   }
-  if (yuan_query.categoryId) {
-    yuan_conditions.push('s.yuan_category_id = ?');
-    yuan_params.push(yuan_query.categoryId);
+  if (yang_query.categoryId) {
+    yang_conditions.push('s.yang_category_id = ?');
+    yang_params.push(yang_query.categoryId);
   }
 
-  const yuan_where = yuan_conditions.length ? `WHERE ${yuan_conditions.join(' AND ')}` : '';
-  const [yuan_rows] = await yuan_pool.query(
-    `SELECT s.yuan_id, s.yuan_name, s.yuan_difficulty, s.yuan_environment, s.yuan_duration,
-            s.yuan_steps, s.yuan_caution,
-            c.yuan_name AS yuan_category_name, c.yuan_slug AS yuan_category_slug, c.yuan_icon AS yuan_category_icon
-       FROM yuan_skills s
-       JOIN yuan_categories c ON c.yuan_id = s.yuan_category_id
-       ${yuan_where}
-       ORDER BY FIELD(s.yuan_difficulty, '入门', '进阶', '高阶'), s.yuan_id ASC`,
-    yuan_params
+  const yang_where = yang_conditions.length ? `WHERE ${yang_conditions.join(' AND ')}` : '';
+  const [yang_rows] = await yang_pool.query(
+    `SELECT s.yang_id, s.yang_name, s.yang_difficulty, s.yang_environment, s.yang_duration,
+            s.yang_steps, s.yang_caution,
+            c.yang_name AS yang_category_name, c.yang_slug AS yang_category_slug, c.yang_icon AS yang_category_icon
+       FROM yang_skills s
+       JOIN yang_categories c ON c.yang_id = s.yang_category_id
+       ${yang_where}
+       ORDER BY FIELD(s.yang_difficulty, '入门', '进阶', '高阶'), s.yang_id ASC`,
+    yang_params
   );
-  return yuan_rows;
+  return yang_rows;
 }
 
-async function yuan_countAll() {
-  const [yuan_rows] = await yuan_pool.query('SELECT COUNT(*) AS yuan_total FROM yuan_skills');
-  return yuan_rows[0].yuan_total;
+async function yang_countAll() {
+  const [yang_rows] = await yang_pool.query('SELECT COUNT(*) AS yang_total FROM yang_skills');
+  return yang_rows[0].yang_total;
 }
 
-module.exports = { yuan_findAll, yuan_countAll };
+module.exports = { yang_findAll, yang_countAll };

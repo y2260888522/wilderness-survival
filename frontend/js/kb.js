@@ -1,253 +1,253 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
 /* RAG 知识库：文件上传、列表、删除与基于知识库的问答 */
 (function () {
-  const yuan_S = window.yuan_survival;
-  const yuan_form = document.getElementById('kbUploadForm');
-  const yuan_fileInput = document.getElementById('kbFile');
-  const yuan_fileName = document.getElementById('kbFileName');
-  const yuan_submitBtn = document.getElementById('kbSubmit');
-  const yuan_refreshBtn = document.getElementById('kbRefresh');
-  const yuan_status = document.getElementById('kbUploadStatus');
-  const yuan_progress = document.getElementById('kbProgress');
-  const yuan_progressBar = document.getElementById('kbProgressBar');
-  const yuan_progressText = document.getElementById('kbProgressText');
-  const yuan_fileList = document.getElementById('kbFileList');
-  const yuan_count = document.getElementById('kbCount');
-  const yuan_askForm = document.getElementById('kbAskForm');
-  const yuan_question = document.getElementById('kbQuestion');
-  const yuan_askBtn = document.getElementById('kbAskBtn');
-  const yuan_thread = document.getElementById('kbThread');
-  const yuan_mode = document.getElementById('kbRetrievalMode');
+  const yang_S = window.yang_survival;
+  const yang_form = document.getElementById('kbUploadForm');
+  const yang_fileInput = document.getElementById('kbFile');
+  const yang_fileName = document.getElementById('kbFileName');
+  const yang_submitBtn = document.getElementById('kbSubmit');
+  const yang_refreshBtn = document.getElementById('kbRefresh');
+  const yang_status = document.getElementById('kbUploadStatus');
+  const yang_progress = document.getElementById('kbProgress');
+  const yang_progressBar = document.getElementById('kbProgressBar');
+  const yang_progressText = document.getElementById('kbProgressText');
+  const yang_fileList = document.getElementById('kbFileList');
+  const yang_count = document.getElementById('kbCount');
+  const yang_askForm = document.getElementById('kbAskForm');
+  const yang_question = document.getElementById('kbQuestion');
+  const yang_askBtn = document.getElementById('kbAskBtn');
+  const yang_thread = document.getElementById('kbThread');
+  const yang_mode = document.getElementById('kbRetrievalMode');
 
-  if (!yuan_form || !yuan_fileList) return;
+  if (!yang_form || !yang_fileList) return;
 
-  function yuan_baseUrl() {
+  function yang_baseUrl() {
     return window.location.protocol === 'file:' ? 'http://localhost:8325' : window.location.origin;
   }
 
-  function yuan_formatSize(yuan_bytes) {
-    const yuan_size = Number(yuan_bytes) || 0;
-    if (yuan_size >= 1024 * 1024) return `${(yuan_size / 1024 / 1024).toFixed(2)} MB`;
-    if (yuan_size >= 1024) return `${(yuan_size / 1024).toFixed(1)} KB`;
-    return `${yuan_size} B`;
+  function yang_formatSize(yang_bytes) {
+    const yang_size = Number(yang_bytes) || 0;
+    if (yang_size >= 1024 * 1024) return `${(yang_size / 1024 / 1024).toFixed(2)} MB`;
+    if (yang_size >= 1024) return `${(yang_size / 1024).toFixed(1)} KB`;
+    return `${yang_size} B`;
   }
 
-  function yuan_statusText(yuan_value) {
-    return yuan_value === 'parsed' ? '已解析' : '解析失败';
+  function yang_statusText(yang_value) {
+    return yang_value === 'parsed' ? '已解析' : '解析失败';
   }
 
-  async function yuan_loadFiles() {
+  async function yang_loadFiles() {
     try {
-      const yuan_response = await fetch(`${yuan_baseUrl()}/api/kb/files`);
-      const yuan_payload = await yuan_response.json();
-      console.log('[知识库] 文件列表：', yuan_payload);
+      const yang_response = await fetch(`${yang_baseUrl()}/api/kb/files`);
+      const yang_payload = await yang_response.json();
+      console.log('[知识库] 文件列表：', yang_payload);
 
-      const yuan_list = (yuan_payload.data && yuan_payload.data.list) || [];
-      yuan_count.textContent = `共 ${yuan_list.length} 个文件`;
+      const yang_list = (yang_payload.data && yang_payload.data.list) || [];
+      yang_count.textContent = `共 ${yang_list.length} 个文件`;
 
-      if (!yuan_list.length) {
-        yuan_fileList.innerHTML = '<tr><td colspan="7" class="yuan_kb-empty">暂无文件，请先上传知识库文件</td></tr>';
+      if (!yang_list.length) {
+        yang_fileList.innerHTML = '<tr><td colspan="7" class="yang_kb-empty">暂无文件，请先上传知识库文件</td></tr>';
         return;
       }
 
-      yuan_fileList.innerHTML = yuan_list.map(function (yuan_file) {
+      yang_fileList.innerHTML = yang_list.map(function (yang_file) {
         return `
           <tr>
-            <td class="yuan_kb-name">${yuan_S.escapeHtml(yuan_file.yuan_name)}</td>
-            <td>${yuan_S.escapeHtml(yuan_file.yuan_file_type)}</td>
-            <td>${yuan_formatSize(yuan_file.yuan_size)}</td>
-            <td>${Number(yuan_file.yuan_char_count)}</td>
-            <td>${Number(yuan_file.yuan_chunk_count)}</td>
-            <td><span class="yuan_kb-tag yuan_kb-tag-${yuan_file.yuan_status}">${yuan_statusText(yuan_file.yuan_status)}</span></td>
-            <td><button class="yuan_kb-del" type="button" data-id="${yuan_file.yuan_id}" data-name="${yuan_S.escapeHtml(yuan_file.yuan_name)}">删除</button></td>
+            <td class="yang_kb-name">${yang_S.escapeHtml(yang_file.yang_name)}</td>
+            <td>${yang_S.escapeHtml(yang_file.yang_file_type)}</td>
+            <td>${yang_formatSize(yang_file.yang_size)}</td>
+            <td>${Number(yang_file.yang_char_count)}</td>
+            <td>${Number(yang_file.yang_chunk_count)}</td>
+            <td><span class="yang_kb-tag yang_kb-tag-${yang_file.yang_status}">${yang_statusText(yang_file.yang_status)}</span></td>
+            <td><button class="yang_kb-del" type="button" data-id="${yang_file.yang_id}" data-name="${yang_S.escapeHtml(yang_file.yang_name)}">删除</button></td>
           </tr>`;
       }).join('');
-    } catch (yuan_error) {
-      console.error('[知识库] 文件列表加载失败：', yuan_error);
-      yuan_fileList.innerHTML = '<tr><td colspan="7" class="yuan_kb-empty">文件列表加载失败，请确认后端已启动</td></tr>';
+    } catch (yang_error) {
+      console.error('[知识库] 文件列表加载失败：', yang_error);
+      yang_fileList.innerHTML = '<tr><td colspan="7" class="yang_kb-empty">文件列表加载失败，请确认后端已启动</td></tr>';
     }
   }
 
-  function yuan_uploadFile(yuan_file) {
-    return new Promise(function (yuan_resolve, yuan_reject) {
-      const yuan_data = new FormData();
-      yuan_data.append('file', yuan_file);
+  function yang_uploadFile(yang_file) {
+    return new Promise(function (yang_resolve, yang_reject) {
+      const yang_data = new FormData();
+      yang_data.append('file', yang_file);
 
-      const yuan_xhr = new XMLHttpRequest();
-      yuan_xhr.open('POST', `${yuan_baseUrl()}/api/kb/upload`);
+      const yang_xhr = new XMLHttpRequest();
+      yang_xhr.open('POST', `${yang_baseUrl()}/api/kb/upload`);
 
-      yuan_xhr.upload.addEventListener('progress', function (yuan_event) {
-        if (!yuan_event.lengthComputable) return;
-        const yuan_percent = Math.round((yuan_event.loaded / yuan_event.total) * 100);
-        yuan_progress.hidden = false;
-        yuan_progressBar.style.width = `${yuan_percent}%`;
-        yuan_progressText.textContent = `${yuan_percent}%`;
+      yang_xhr.upload.addEventListener('progress', function (yang_event) {
+        if (!yang_event.lengthComputable) return;
+        const yang_percent = Math.round((yang_event.loaded / yang_event.total) * 100);
+        yang_progress.hidden = false;
+        yang_progressBar.style.width = `${yang_percent}%`;
+        yang_progressText.textContent = `${yang_percent}%`;
       });
 
-      yuan_xhr.addEventListener('load', function () {
+      yang_xhr.addEventListener('load', function () {
         try {
-          yuan_resolve({ status: yuan_xhr.status, payload: JSON.parse(yuan_xhr.responseText) });
-        } catch (yuan_error) {
-          yuan_reject(new Error('响应解析失败'));
+          yang_resolve({ status: yang_xhr.status, payload: JSON.parse(yang_xhr.responseText) });
+        } catch (yang_error) {
+          yang_reject(new Error('响应解析失败'));
         }
       });
-      yuan_xhr.addEventListener('error', function () {
-        yuan_reject(new Error('网络错误，无法连接后端'));
+      yang_xhr.addEventListener('error', function () {
+        yang_reject(new Error('网络错误，无法连接后端'));
       });
 
-      console.log('[知识库] 上传文件：', { name: yuan_file.name, size: yuan_file.size, type: yuan_file.type });
-      yuan_xhr.send(yuan_data);
+      console.log('[知识库] 上传文件：', { name: yang_file.name, size: yang_file.size, type: yang_file.type });
+      yang_xhr.send(yang_data);
     });
   }
 
-  yuan_fileInput.addEventListener('change', function () {
-    const yuan_file = yuan_fileInput.files[0];
-    yuan_fileName.textContent = yuan_file ? `${yuan_file.name}（${yuan_formatSize(yuan_file.size)}）` : '尚未选择文件';
+  yang_fileInput.addEventListener('change', function () {
+    const yang_file = yang_fileInput.files[0];
+    yang_fileName.textContent = yang_file ? `${yang_file.name}（${yang_formatSize(yang_file.size)}）` : '尚未选择文件';
   });
 
-  yuan_form.addEventListener('submit', async function (yuan_event) {
-    yuan_event.preventDefault();
-    const yuan_file = yuan_fileInput.files[0];
-    if (!yuan_file) {
-      yuan_status.textContent = '请先选择要上传的文件';
-      yuan_status.className = 'yuan_kb-status yuan_kb-status-error';
+  yang_form.addEventListener('submit', async function (yang_event) {
+    yang_event.preventDefault();
+    const yang_file = yang_fileInput.files[0];
+    if (!yang_file) {
+      yang_status.textContent = '请先选择要上传的文件';
+      yang_status.className = 'yang_kb-status yang_kb-status-error';
       return;
     }
 
-    yuan_submitBtn.disabled = true;
-    yuan_status.textContent = '正在上传并解析，文件较大时可能需要几十秒…';
-    yuan_status.className = 'yuan_kb-status';
-    yuan_progress.hidden = false;
-    yuan_progressBar.style.width = '0%';
+    yang_submitBtn.disabled = true;
+    yang_status.textContent = '正在上传并解析，文件较大时可能需要几十秒…';
+    yang_status.className = 'yang_kb-status';
+    yang_progress.hidden = false;
+    yang_progressBar.style.width = '0%';
 
     try {
-      const yuan_result = await yuan_uploadFile(yuan_file);
-      console.log('[知识库] 上传响应：', yuan_result.payload);
+      const yang_result = await yang_uploadFile(yang_file);
+      console.log('[知识库] 上传响应：', yang_result.payload);
 
-      if (yuan_result.payload.code === 0) {
-        const yuan_data = yuan_result.payload.data || {};
-        yuan_status.textContent = `上传成功：${yuan_data.yuan_name}，切分 ${yuan_data.yuan_chunk_count} 个片段，向量化 ${yuan_data.yuan_embedded_count} 条`;
-        yuan_status.className = 'yuan_kb-status yuan_kb-status-ok';
-        yuan_fileInput.value = '';
-        yuan_fileName.textContent = '尚未选择文件';
-        await yuan_loadFiles();
+      if (yang_result.payload.code === 0) {
+        const yang_data = yang_result.payload.data || {};
+        yang_status.textContent = `上传成功：${yang_data.yang_name}，切分 ${yang_data.yang_chunk_count} 个片段，向量化 ${yang_data.yang_embedded_count} 条`;
+        yang_status.className = 'yang_kb-status yang_kb-status-ok';
+        yang_fileInput.value = '';
+        yang_fileName.textContent = '尚未选择文件';
+        await yang_loadFiles();
       } else {
-        console.error('[知识库] 上传失败：', yuan_result.payload.msg);
-        yuan_status.textContent = `上传失败：${yuan_result.payload.msg}`;
-        yuan_status.className = 'yuan_kb-status yuan_kb-status-error';
+        console.error('[知识库] 上传失败：', yang_result.payload.msg);
+        yang_status.textContent = `上传失败：${yang_result.payload.msg}`;
+        yang_status.className = 'yang_kb-status yang_kb-status-error';
       }
-    } catch (yuan_error) {
-      console.error('[知识库] 上传异常：', yuan_error);
-      yuan_status.textContent = `上传失败：${yuan_error.message}`;
-      yuan_status.className = 'yuan_kb-status yuan_kb-status-error';
+    } catch (yang_error) {
+      console.error('[知识库] 上传异常：', yang_error);
+      yang_status.textContent = `上传失败：${yang_error.message}`;
+      yang_status.className = 'yang_kb-status yang_kb-status-error';
     } finally {
-      yuan_submitBtn.disabled = false;
+      yang_submitBtn.disabled = false;
       setTimeout(function () {
-        yuan_progress.hidden = true;
+        yang_progress.hidden = true;
       }, 1200);
     }
   });
 
-  yuan_fileList.addEventListener('click', async function (yuan_event) {
-    const yuan_btn = yuan_event.target.closest('.yuan_kb-del');
-    if (!yuan_btn) return;
+  yang_fileList.addEventListener('click', async function (yang_event) {
+    const yang_btn = yang_event.target.closest('.yang_kb-del');
+    if (!yang_btn) return;
 
-    const yuan_id = yuan_btn.getAttribute('data-id');
-    const yuan_name = yuan_btn.getAttribute('data-name');
-    if (!window.confirm(`确认删除「${yuan_name}」及其全部片段？`)) return;
+    const yang_id = yang_btn.getAttribute('data-id');
+    const yang_name = yang_btn.getAttribute('data-name');
+    if (!window.confirm(`确认删除「${yang_name}」及其全部片段？`)) return;
 
     try {
-      const yuan_response = await fetch(`${yuan_baseUrl()}/api/kb/files/${yuan_id}`, { method: 'DELETE' });
-      const yuan_payload = await yuan_response.json();
-      console.log('[知识库] 删除响应：', yuan_payload);
-      if (yuan_payload.code === 0) {
-        await yuan_loadFiles();
+      const yang_response = await fetch(`${yang_baseUrl()}/api/kb/files/${yang_id}`, { method: 'DELETE' });
+      const yang_payload = await yang_response.json();
+      console.log('[知识库] 删除响应：', yang_payload);
+      if (yang_payload.code === 0) {
+        await yang_loadFiles();
       } else {
-        alert(yuan_payload.msg);
+        alert(yang_payload.msg);
       }
-    } catch (yuan_error) {
-      console.error('[知识库] 删除失败：', yuan_error);
+    } catch (yang_error) {
+      console.error('[知识库] 删除失败：', yang_error);
       alert('删除失败，请检查后端服务');
     }
   });
 
-  function yuan_appendMessage(yuan_role, yuan_text, yuan_sources) {
-    const yuan_wrap = document.createElement('div');
-    yuan_wrap.className = `yuan_ai-msg yuan_ai-${yuan_role}`;
-    yuan_wrap.innerHTML = `<span class="yuan_ai-role">${yuan_role === 'user' ? '我' : '知识库助手'}</span>
-      <div class="yuan_ai-bubble"></div>`;
-    yuan_wrap.querySelector('.yuan_ai-bubble').textContent = yuan_text;
+  function yang_appendMessage(yang_role, yang_text, yang_sources) {
+    const yang_wrap = document.createElement('div');
+    yang_wrap.className = `yang_ai-msg yang_ai-${yang_role}`;
+    yang_wrap.innerHTML = `<span class="yang_ai-role">${yang_role === 'user' ? '我' : '知识库助手'}</span>
+      <div class="yang_ai-bubble"></div>`;
+    yang_wrap.querySelector('.yang_ai-bubble').textContent = yang_text;
 
-    if (Array.isArray(yuan_sources) && yuan_sources.length) {
-      const yuan_box = document.createElement('div');
-      yuan_box.className = 'yuan_kb-sources';
-      yuan_box.innerHTML = `<h4>引用来源（Top ${yuan_sources.length}）</h4>` + yuan_sources.map(function (yuan_source) {
-        return `<div class="yuan_kb-source">
-          <span>[资料${yuan_source.index}] ${yuan_S.escapeHtml(yuan_source.file_name)} · 片段 ${Number(yuan_source.chunk_index) + 1}</span>
-          <em>相似度 ${Number(yuan_source.score).toFixed(3)}</em>
-          <p>${yuan_S.escapeHtml(yuan_source.content)}</p>
+    if (Array.isArray(yang_sources) && yang_sources.length) {
+      const yang_box = document.createElement('div');
+      yang_box.className = 'yang_kb-sources';
+      yang_box.innerHTML = `<h4>引用来源（Top ${yang_sources.length}）</h4>` + yang_sources.map(function (yang_source) {
+        return `<div class="yang_kb-source">
+          <span>[资料${yang_source.index}] ${yang_S.escapeHtml(yang_source.file_name)} · 片段 ${Number(yang_source.chunk_index) + 1}</span>
+          <em>相似度 ${Number(yang_source.score).toFixed(3)}</em>
+          <p>${yang_S.escapeHtml(yang_source.content)}</p>
         </div>`;
       }).join('');
-      yuan_wrap.appendChild(yuan_box);
+      yang_wrap.appendChild(yang_box);
     }
 
-    yuan_thread.appendChild(yuan_wrap);
-    yuan_thread.scrollTop = yuan_thread.scrollHeight;
-    return yuan_wrap;
+    yang_thread.appendChild(yang_wrap);
+    yang_thread.scrollTop = yang_thread.scrollHeight;
+    return yang_wrap;
   }
 
-  yuan_askForm.addEventListener('submit', async function (yuan_event) {
-    yuan_event.preventDefault();
-    const yuan_text = yuan_question.value.trim();
-    if (!yuan_text) {
+  yang_askForm.addEventListener('submit', async function (yang_event) {
+    yang_event.preventDefault();
+    const yang_text = yang_question.value.trim();
+    if (!yang_text) {
       console.warn('[知识库] 问题为空，已忽略');
       return;
     }
 
-    yuan_appendMessage('user', yuan_text);
-    yuan_question.value = '';
-    const yuan_pending = yuan_appendMessage('assistant', '正在检索知识库并生成回答…');
-    yuan_pending.classList.add('yuan_ai-pending');
-    yuan_askBtn.disabled = true;
+    yang_appendMessage('user', yang_text);
+    yang_question.value = '';
+    const yang_pending = yang_appendMessage('assistant', '正在检索知识库并生成回答…');
+    yang_pending.classList.add('yang_ai-pending');
+    yang_askBtn.disabled = true;
 
-    const yuan_requestBody = { question: yuan_text, topK: 4 };
-    console.log('[知识库] 发送的问答请求：', yuan_requestBody);
+    const yang_requestBody = { question: yang_text, topK: 4 };
+    console.log('[知识库] 发送的问答请求：', yang_requestBody);
 
     try {
-      const yuan_response = await fetch(`${yuan_baseUrl()}/api/kb/ask`, {
+      const yang_response = await fetch(`${yang_baseUrl()}/api/kb/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(yuan_requestBody)
+        body: JSON.stringify(yang_requestBody)
       });
-      const yuan_payload = await yuan_response.json();
-      console.log('[知识库] 问答响应：', yuan_payload);
-      yuan_pending.remove();
+      const yang_payload = await yang_response.json();
+      console.log('[知识库] 问答响应：', yang_payload);
+      yang_pending.remove();
 
-      if (yuan_payload.code === 0) {
-        const yuan_data = yuan_payload.data || {};
-        yuan_appendMessage('assistant', yuan_data.yuan_answer || '（模型未返回内容）', yuan_data.yuan_sources);
-        yuan_mode.textContent = `检索方式：${yuan_data.yuan_mode === 'embedding' ? '向量检索' : '关键词检索'}${yuan_data.yuan_usage ? ` · ${yuan_data.yuan_usage.total_tokens} tokens` : ''}`;
+      if (yang_payload.code === 0) {
+        const yang_data = yang_payload.data || {};
+        yang_appendMessage('assistant', yang_data.yang_answer || '（模型未返回内容）', yang_data.yang_sources);
+        yang_mode.textContent = `检索方式：${yang_data.yang_mode === 'embedding' ? '向量检索' : '关键词检索'}${yang_data.yang_usage ? ` · ${yang_data.yang_usage.total_tokens} tokens` : ''}`;
       } else {
-        console.error('[知识库] 问答失败：', yuan_payload.msg);
-        yuan_appendMessage('assistant', `抱歉，问答失败：${yuan_payload.msg}`);
+        console.error('[知识库] 问答失败：', yang_payload.msg);
+        yang_appendMessage('assistant', `抱歉，问答失败：${yang_payload.msg}`);
       }
-    } catch (yuan_error) {
-      yuan_pending.remove();
-      console.error('[知识库] 问答异常：', yuan_error);
-      yuan_appendMessage('assistant', '无法连接后端服务，请先启动 http://localhost:8325 后重试。');
+    } catch (yang_error) {
+      yang_pending.remove();
+      console.error('[知识库] 问答异常：', yang_error);
+      yang_appendMessage('assistant', '无法连接后端服务，请先启动 http://localhost:8325 后重试。');
     } finally {
-      yuan_askBtn.disabled = false;
+      yang_askBtn.disabled = false;
     }
   });
 
-  yuan_question.addEventListener('keydown', function (yuan_event) {
-    if (yuan_event.key === 'Enter' && !yuan_event.shiftKey) {
-      yuan_event.preventDefault();
-      yuan_askForm.requestSubmit();
+  yang_question.addEventListener('keydown', function (yang_event) {
+    if (yang_event.key === 'Enter' && !yang_event.shiftKey) {
+      yang_event.preventDefault();
+      yang_askForm.requestSubmit();
     }
   });
 
-  yuan_refreshBtn.addEventListener('click', yuan_loadFiles);
+  yang_refreshBtn.addEventListener('click', yang_loadFiles);
 
-  yuan_loadFiles();
+  yang_loadFiles();
 })();

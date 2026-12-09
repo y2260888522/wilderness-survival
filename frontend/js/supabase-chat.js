@@ -1,210 +1,210 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash */
 /* Supabase AI 聊天：浏览器 → Edge Function → SiliconFlow，收发数据打印到控制台 */
 (function () {
-  const yuan_SUPABASE_URL = 'https://rmyuxqmijhkozmgqzsbj.supabase.co';
-  const yuan_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJteXV4cW1pamhrb3ptZ3F6c2JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MjgwNzMsImV4cCI6MjExMTAwNDA3M30.5W7hyfFjEw52flCA3T8TTZhXSfUywBrRzOfl6X8FIN4';
-  const yuan_FUNCTION_URL = `${yuan_SUPABASE_URL}/functions/v1/yuan-ai-chat`;
-  const yuan_SESSION_KEY = 'yuan_ai_chat_session_id';
-  const yuan_SYSTEM_PROMPT = '你是荒野求生科普网站的助手，用简洁、可执行的中文回答野外生存问题，并提醒安全风险。';
-  const yuan_MAX_CONTEXT = 12;
+  const yang_SUPABASE_URL = 'https://rmyuxqmijhkozmgqzsbj.supabase.co';
+  const yang_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJteXV4cW1pamhrb3ptZ3F6c2JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MjgwNzMsImV4cCI6MjExMTAwNDA3M30.5W7hyfFjEw52flCA3T8TTZhXSfUywBrRzOfl6X8FIN4';
+  const yang_FUNCTION_URL = `${yang_SUPABASE_URL}/functions/v1/yuan-ai-chat`;
+  const yang_SESSION_KEY = 'yang_ai_chat_session_id';
+  const yang_SYSTEM_PROMPT = '你是荒野求生科普网站的助手，用简洁、可执行的中文回答野外生存问题，并提醒安全风险。';
+  const yang_MAX_CONTEXT = 12;
 
-  const yuan_thread = document.getElementById('chatThread');
-  const yuan_form = document.getElementById('chatForm');
-  const yuan_promptInput = document.getElementById('chatPrompt');
-  const yuan_submitBtn = document.getElementById('chatSubmit');
-  const yuan_status = document.getElementById('chatStatus');
-  const yuan_sessionLabel = document.getElementById('chatSessionId');
-  const yuan_samples = document.getElementById('chatSamples');
-  const yuan_newBtn = document.getElementById('chatNew');
-  const yuan_reloadBtn = document.getElementById('chatReload');
+  const yang_thread = document.getElementById('chatThread');
+  const yang_form = document.getElementById('chatForm');
+  const yang_promptInput = document.getElementById('chatPrompt');
+  const yang_submitBtn = document.getElementById('chatSubmit');
+  const yang_status = document.getElementById('chatStatus');
+  const yang_sessionLabel = document.getElementById('chatSessionId');
+  const yang_samples = document.getElementById('chatSamples');
+  const yang_newBtn = document.getElementById('chatNew');
+  const yang_reloadBtn = document.getElementById('chatReload');
 
-  if (!yuan_thread || !yuan_form) return;
+  if (!yang_thread || !yang_form) return;
 
-  let yuan_sessionId = '';
-  let yuan_history = [];
+  let yang_sessionId = '';
+  let yang_history = [];
 
-  function yuan_headers() {
+  function yang_headers() {
     return {
       'Content-Type': 'application/json',
-      apikey: yuan_ANON_KEY,
-      Authorization: `Bearer ${yuan_ANON_KEY}`
+      apikey: yang_ANON_KEY,
+      Authorization: `Bearer ${yang_ANON_KEY}`
     };
   }
 
-  function yuan_newSessionId() {
+  function yang_newSessionId() {
     return `yuan-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
   }
 
-  function yuan_loadSessionId() {
-    let yuan_id = localStorage.getItem(yuan_SESSION_KEY);
-    if (!yuan_id) {
-      yuan_id = yuan_newSessionId();
-      localStorage.setItem(yuan_SESSION_KEY, yuan_id);
+  function yang_loadSessionId() {
+    let yang_id = localStorage.getItem(yang_SESSION_KEY);
+    if (!yang_id) {
+      yang_id = yang_newSessionId();
+      localStorage.setItem(yang_SESSION_KEY, yang_id);
     }
-    return yuan_id;
+    return yang_id;
   }
 
-  function yuan_setStatus(yuan_text, yuan_type) {
-    yuan_status.textContent = yuan_text;
-    yuan_status.classList.remove('yuan_chat-status-ok', 'yuan_chat-status-error');
-    if (yuan_type) yuan_status.classList.add(`yuan_chat-status-${yuan_type}`);
+  function yang_setStatus(yang_text, yang_type) {
+    yang_status.textContent = yang_text;
+    yang_status.classList.remove('yang_chat-status-ok', 'yang_chat-status-error');
+    if (yang_type) yang_status.classList.add(`yang_chat-status-${yang_type}`);
   }
 
-  function yuan_appendMessage(yuan_role, yuan_text) {
-    const yuan_wrap = document.createElement('div');
-    yuan_wrap.className = `yuan_ai-msg yuan_ai-${yuan_role}`;
-    yuan_wrap.innerHTML = `<span class="yuan_ai-role">${yuan_role === 'user' ? '我' : 'AI 助手'}</span>
-      <div class="yuan_ai-bubble"></div>`;
-    yuan_wrap.querySelector('.yuan_ai-bubble').textContent = yuan_text;
-    yuan_thread.appendChild(yuan_wrap);
-    yuan_thread.scrollTop = yuan_thread.scrollHeight;
-    return yuan_wrap;
+  function yang_appendMessage(yang_role, yang_text) {
+    const yang_wrap = document.createElement('div');
+    yang_wrap.className = `yang_ai-msg yang_ai-${yang_role}`;
+    yang_wrap.innerHTML = `<span class="yang_ai-role">${yang_role === 'user' ? '我' : 'AI 助手'}</span>
+      <div class="yang_ai-bubble"></div>`;
+    yang_wrap.querySelector('.yang_ai-bubble').textContent = yang_text;
+    yang_thread.appendChild(yang_wrap);
+    yang_thread.scrollTop = yang_thread.scrollHeight;
+    return yang_wrap;
   }
 
-  function yuan_renderEmpty() {
-    yuan_thread.innerHTML = '';
-    const yuan_wrap = document.createElement('div');
-    yuan_wrap.className = 'yuan_ai-msg yuan_ai-assistant';
-    yuan_wrap.innerHTML = '<span class="yuan_ai-role">AI 助手</span><div class="yuan_ai-bubble"></div>';
-    yuan_wrap.querySelector('.yuan_ai-bubble').textContent =
+  function yang_renderEmpty() {
+    yang_thread.innerHTML = '';
+    const yang_wrap = document.createElement('div');
+    yang_wrap.className = 'yang_ai-msg yang_ai-assistant';
+    yang_wrap.innerHTML = '<span class="yang_ai-role">AI 助手</span><div class="yang_ai-bubble"></div>';
+    yang_wrap.querySelector('.yang_ai-bubble').textContent =
       '你好，我是荒野求生科普助手。对话通过 Supabase Edge Function 调用大模型，并保存到 Supabase 数据表。';
-    yuan_thread.appendChild(yuan_wrap);
+    yang_thread.appendChild(yang_wrap);
   }
 
-  function yuan_renderHistory(yuan_messages) {
-    yuan_thread.innerHTML = '';
-    if (!yuan_messages.length) {
-      yuan_renderEmpty();
+  function yang_renderHistory(yang_messages) {
+    yang_thread.innerHTML = '';
+    if (!yang_messages.length) {
+      yang_renderEmpty();
       return;
     }
-    yuan_messages.forEach((yuan_item) => {
-      const yuan_role = yuan_item.yuan_role === 'assistant' ? 'assistant' : 'user';
-      yuan_appendMessage(yuan_role, yuan_item.yuan_content);
+    yang_messages.forEach((yang_item) => {
+      const yang_role = yang_item.yang_role === 'assistant' ? 'assistant' : 'user';
+      yang_appendMessage(yang_role, yang_item.yang_content);
     });
   }
 
-  async function yuan_fetchHistory() {
-    yuan_sessionLabel.textContent = yuan_sessionId;
-    yuan_setStatus('正在加载历史…');
+  async function yang_fetchHistory() {
+    yang_sessionLabel.textContent = yang_sessionId;
+    yang_setStatus('正在加载历史…');
     try {
-      const yuan_response = await fetch(`${yuan_FUNCTION_URL}?sessionId=${encodeURIComponent(yuan_sessionId)}`, {
-        headers: yuan_headers()
+      const yang_response = await fetch(`${yang_FUNCTION_URL}?sessionId=${encodeURIComponent(yang_sessionId)}`, {
+        headers: yang_headers()
       });
-      const yuan_data = await yuan_response.json();
-      console.log('[Supabase 聊天] 读取历史：', yuan_data);
+      const yang_data = await yang_response.json();
+      console.log('[Supabase 聊天] 读取历史：', yang_data);
 
-      if (yuan_data.code !== 0) {
-        throw new Error(yuan_data.msg || '读取历史失败');
+      if (yang_data.code !== 0) {
+        throw new Error(yang_data.msg || '读取历史失败');
       }
 
-      const yuan_messages = (yuan_data.data && yuan_data.data.messages) || [];
-      yuan_history = yuan_messages.map((yuan_item) => ({
-        role: yuan_item.yuan_role,
-        content: yuan_item.yuan_content
+      const yang_messages = (yang_data.data && yang_data.data.messages) || [];
+      yang_history = yang_messages.map((yang_item) => ({
+        role: yang_item.yang_role,
+        content: yang_item.yang_content
       }));
-      yuan_renderHistory(yuan_messages);
-      yuan_setStatus(`已加载 ${yuan_messages.length} 条历史`, 'ok');
-    } catch (yuan_error) {
-      console.error('[Supabase 聊天] 读取历史失败：', yuan_error);
-      yuan_renderEmpty();
-      yuan_setStatus('历史加载失败，可直接提问', 'error');
+      yang_renderHistory(yang_messages);
+      yang_setStatus(`已加载 ${yang_messages.length} 条历史`, 'ok');
+    } catch (yang_error) {
+      console.error('[Supabase 聊天] 读取历史失败：', yang_error);
+      yang_renderEmpty();
+      yang_setStatus('历史加载失败，可直接提问', 'error');
     }
   }
 
-  async function yuan_ask(yuan_question) {
-    yuan_appendMessage('user', yuan_question);
-    yuan_history.push({ role: 'user', content: yuan_question });
+  async function yang_ask(yang_question) {
+    yang_appendMessage('user', yang_question);
+    yang_history.push({ role: 'user', content: yang_question });
 
-    const yuan_pending = yuan_appendMessage('assistant', '正在思考…');
-    yuan_pending.classList.add('yuan_ai-pending');
+    const yang_pending = yang_appendMessage('assistant', '正在思考…');
+    yang_pending.classList.add('yang_ai-pending');
 
-    const yuan_payload = {
-      sessionId: yuan_sessionId,
+    const yang_payload = {
+      sessionId: yang_sessionId,
       messages: [
-        { role: 'system', content: yuan_SYSTEM_PROMPT },
-        ...yuan_history.slice(-yuan_MAX_CONTEXT)
+        { role: 'system', content: yang_SYSTEM_PROMPT },
+        ...yang_history.slice(-yang_MAX_CONTEXT)
       ]
     };
 
-    console.log('[Supabase 聊天] 发送的数据：', yuan_payload);
-    yuan_submitBtn.disabled = true;
-    yuan_setStatus('正在等待模型回复…');
-    const yuan_started = Date.now();
+    console.log('[Supabase 聊天] 发送的数据：', yang_payload);
+    yang_submitBtn.disabled = true;
+    yang_setStatus('正在等待模型回复…');
+    const yang_started = Date.now();
 
     try {
-      const yuan_response = await fetch(yuan_FUNCTION_URL, {
+      const yang_response = await fetch(yang_FUNCTION_URL, {
         method: 'POST',
-        headers: yuan_headers(),
-        body: JSON.stringify(yuan_payload)
+        headers: yang_headers(),
+        body: JSON.stringify(yang_payload)
       });
-      const yuan_data = await yuan_response.json();
-      console.log('[Supabase 聊天] 接收的数据：', yuan_data);
+      const yang_data = await yang_response.json();
+      console.log('[Supabase 聊天] 接收的数据：', yang_data);
 
-      yuan_pending.remove();
+      yang_pending.remove();
 
-      if (yuan_data.code !== 0) {
-        throw new Error(yuan_data.msg || '调用失败');
+      if (yang_data.code !== 0) {
+        throw new Error(yang_data.msg || '调用失败');
       }
 
-      const yuan_info = yuan_data.data || {};
-      const yuan_reply = yuan_info.reply || '（模型未返回内容）';
-      yuan_history.push({ role: 'assistant', content: yuan_reply });
-      yuan_appendMessage('assistant', yuan_reply);
+      const yang_info = yang_data.data || {};
+      const yang_reply = yang_info.reply || '（模型未返回内容）';
+      yang_history.push({ role: 'assistant', content: yang_reply });
+      yang_appendMessage('assistant', yang_reply);
 
-      const yuan_tokens = (yuan_info.usage && yuan_info.usage.total_tokens) || '未知';
-      const yuan_seconds = ((Date.now() - yuan_started) / 1000).toFixed(1);
-      yuan_setStatus(`模型 ${yuan_info.model || ''} · ${yuan_tokens} tokens · ${yuan_seconds}s`, 'ok');
-      console.log(`[Supabase 聊天] 模型：${yuan_info.model}，tokens：${yuan_tokens}，耗时：${yuan_seconds}s`);
-    } catch (yuan_error) {
-      yuan_pending.remove();
-      console.error('[Supabase 聊天] 请求失败：', yuan_error);
-      yuan_appendMessage('assistant', `抱歉，调用失败了：${yuan_error.message || '未知错误'}`);
-      yuan_setStatus('调用失败，请稍后重试', 'error');
+      const yang_tokens = (yang_info.usage && yang_info.usage.total_tokens) || '未知';
+      const yang_seconds = ((Date.now() - yang_started) / 1000).toFixed(1);
+      yang_setStatus(`模型 ${yang_info.model || ''} · ${yang_tokens} tokens · ${yang_seconds}s`, 'ok');
+      console.log(`[Supabase 聊天] 模型：${yang_info.model}，tokens：${yang_tokens}，耗时：${yang_seconds}s`);
+    } catch (yang_error) {
+      yang_pending.remove();
+      console.error('[Supabase 聊天] 请求失败：', yang_error);
+      yang_appendMessage('assistant', `抱歉，调用失败了：${yang_error.message || '未知错误'}`);
+      yang_setStatus('调用失败，请稍后重试', 'error');
     } finally {
-      yuan_submitBtn.disabled = false;
+      yang_submitBtn.disabled = false;
     }
   }
 
-  yuan_form.addEventListener('submit', function (yuan_event) {
-    yuan_event.preventDefault();
-    const yuan_question = yuan_promptInput.value.trim();
-    if (!yuan_question) return;
-    yuan_promptInput.value = '';
-    yuan_ask(yuan_question);
+  yang_form.addEventListener('submit', function (yang_event) {
+    yang_event.preventDefault();
+    const yang_question = yang_promptInput.value.trim();
+    if (!yang_question) return;
+    yang_promptInput.value = '';
+    yang_ask(yang_question);
   });
 
-  yuan_promptInput.addEventListener('keydown', function (yuan_event) {
-    if (yuan_event.key === 'Enter' && !yuan_event.shiftKey) {
-      yuan_event.preventDefault();
-      yuan_form.requestSubmit();
+  yang_promptInput.addEventListener('keydown', function (yang_event) {
+    if (yang_event.key === 'Enter' && !yang_event.shiftKey) {
+      yang_event.preventDefault();
+      yang_form.requestSubmit();
     }
   });
 
-  if (yuan_samples) {
-    yuan_samples.addEventListener('click', function (yuan_event) {
-      const yuan_btn = yuan_event.target.closest('[data-prompt]');
-      if (!yuan_btn) return;
-      yuan_promptInput.value = yuan_btn.getAttribute('data-prompt');
-      yuan_promptInput.focus();
+  if (yang_samples) {
+    yang_samples.addEventListener('click', function (yang_event) {
+      const yang_btn = yang_event.target.closest('[data-prompt]');
+      if (!yang_btn) return;
+      yang_promptInput.value = yang_btn.getAttribute('data-prompt');
+      yang_promptInput.focus();
     });
   }
 
-  if (yuan_newBtn) {
-    yuan_newBtn.addEventListener('click', function () {
-      yuan_sessionId = yuan_newSessionId();
-      localStorage.setItem(yuan_SESSION_KEY, yuan_sessionId);
-      yuan_history = [];
-      yuan_sessionLabel.textContent = yuan_sessionId;
-      yuan_renderEmpty();
-      yuan_setStatus('已创建新会话', 'ok');
-      console.log('[Supabase 聊天] 新会话：', yuan_sessionId);
+  if (yang_newBtn) {
+    yang_newBtn.addEventListener('click', function () {
+      yang_sessionId = yang_newSessionId();
+      localStorage.setItem(yang_SESSION_KEY, yang_sessionId);
+      yang_history = [];
+      yang_sessionLabel.textContent = yang_sessionId;
+      yang_renderEmpty();
+      yang_setStatus('已创建新会话', 'ok');
+      console.log('[Supabase 聊天] 新会话：', yang_sessionId);
     });
   }
 
-  if (yuan_reloadBtn) {
-    yuan_reloadBtn.addEventListener('click', yuan_fetchHistory);
+  if (yang_reloadBtn) {
+    yang_reloadBtn.addEventListener('click', yang_fetchHistory);
   }
 
-  yuan_sessionId = yuan_loadSessionId();
-  yuan_fetchHistory();
+  yang_sessionId = yang_loadSessionId();
+  yang_fetchHistory();
 })();

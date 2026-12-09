@@ -1,12 +1,12 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
-const yuan_quizModel = require('../models/quizModel');
-const { yuan_success } = require('../utils/response');
+const yang_quizModel = require('../models/quizModel');
+const { yang_success } = require('../utils/response');
 
-async function yuan_getQuestions(yuan_req, yuan_res) {
-  const yuan_category = (yuan_req.query.category || '').trim();
-  const yuan_list = await yuan_quizModel.yuan_findAll({ category: yuan_category });
-  const yuan_categories = await yuan_quizModel.yuan_findCategories();
-  yuan_success(yuan_res, { list: yuan_list, categories: yuan_categories });
+async function yang_getQuestions(yang_req, yang_res) {
+  const yang_category = (yang_req.query.category || '').trim();
+  const yang_list = await yang_quizModel.yang_findAll({ category: yang_category });
+  const yang_categories = await yang_quizModel.yang_findCategories();
+  yang_success(yang_res, { list: yang_list, categories: yang_categories });
 }
 
-module.exports = { yuan_getQuestions };
+module.exports = { yang_getQuestions };

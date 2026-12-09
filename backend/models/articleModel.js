@@ -1,87 +1,87 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
-const yuan_pool = require('../config/db');
+const yang_pool = require('../config/db');
 
-async function yuan_findList(yuan_query) {
-  const yuan_conditions = [];
-  const yuan_params = [];
+async function yang_findList(yang_query) {
+  const yang_conditions = [];
+  const yang_params = [];
 
-  if (yuan_query.categoryId) {
-    yuan_conditions.push('a.yuan_category_id = ?');
-    yuan_params.push(yuan_query.categoryId);
+  if (yang_query.categoryId) {
+    yang_conditions.push('a.yang_category_id = ?');
+    yang_params.push(yang_query.categoryId);
   }
-  if (yuan_query.keyword) {
-    yuan_conditions.push('(a.yuan_title LIKE ? OR a.yuan_summary LIKE ?)');
-    yuan_params.push(`%${yuan_query.keyword}%`, `%${yuan_query.keyword}%`);
+  if (yang_query.keyword) {
+    yang_conditions.push('(a.yang_title LIKE ? OR a.yang_summary LIKE ?)');
+    yang_params.push(`%${yang_query.keyword}%`, `%${yang_query.keyword}%`);
   }
-  if (yuan_query.featured) {
-    yuan_conditions.push('a.yuan_is_featured = 1');
+  if (yang_query.featured) {
+    yang_conditions.push('a.yang_is_featured = 1');
   }
 
-  const yuan_where = yuan_conditions.length ? `WHERE ${yuan_conditions.join(' AND ')}` : '';
-  const yuan_offset = (yuan_query.page - 1) * yuan_query.pageSize;
+  const yang_where = yang_conditions.length ? `WHERE ${yang_conditions.join(' AND ')}` : '';
+  const yang_offset = (yang_query.page - 1) * yang_query.pageSize;
 
-  const [yuan_rows] = await yuan_pool.query(
-    `SELECT a.yuan_id, a.yuan_title, a.yuan_summary, a.yuan_cover_image, a.yuan_author,
-            a.yuan_read_count, a.yuan_is_featured, a.yuan_published_at,
-            c.yuan_name AS yuan_category_name, c.yuan_slug AS yuan_category_slug
-       FROM yuan_articles a
-       JOIN yuan_categories c ON c.yuan_id = a.yuan_category_id
-       ${yuan_where}
-       ORDER BY a.yuan_published_at DESC
+  const [yang_rows] = await yang_pool.query(
+    `SELECT a.yang_id, a.yang_title, a.yang_summary, a.yang_cover_image, a.yang_author,
+            a.yang_read_count, a.yang_is_featured, a.yang_published_at,
+            c.yang_name AS yang_category_name, c.yang_slug AS yang_category_slug
+       FROM yang_articles a
+       JOIN yang_categories c ON c.yang_id = a.yang_category_id
+       ${yang_where}
+       ORDER BY a.yang_published_at DESC
        LIMIT ? OFFSET ?`,
-    [...yuan_params, yuan_query.pageSize, yuan_offset]
+    [...yang_params, yang_query.pageSize, yang_offset]
   );
 
-  const [yuan_countRows] = await yuan_pool.query(
-    `SELECT COUNT(*) AS yuan_total FROM yuan_articles a ${yuan_where}`,
-    yuan_params
+  const [yang_countRows] = await yang_pool.query(
+    `SELECT COUNT(*) AS yang_total FROM yang_articles a ${yang_where}`,
+    yang_params
   );
 
-  return { list: yuan_rows, total: yuan_countRows[0].yuan_total };
+  return { list: yang_rows, total: yang_countRows[0].yang_total };
 }
 
-async function yuan_findById(yuan_id) {
-  const [yuan_rows] = await yuan_pool.query(
-    `SELECT a.*, c.yuan_name AS yuan_category_name, c.yuan_slug AS yuan_category_slug
-       FROM yuan_articles a
-       JOIN yuan_categories c ON c.yuan_id = a.yuan_category_id
-      WHERE a.yuan_id = ?`,
-    [yuan_id]
+async function yang_findById(yang_id) {
+  const [yang_rows] = await yang_pool.query(
+    `SELECT a.*, c.yang_name AS yang_category_name, c.yang_slug AS yang_category_slug
+       FROM yang_articles a
+       JOIN yang_categories c ON c.yang_id = a.yang_category_id
+      WHERE a.yang_id = ?`,
+    [yang_id]
   );
-  return yuan_rows[0] || null;
+  return yang_rows[0] || null;
 }
 
-async function yuan_findRelated(yuan_categoryId, yuan_excludeId, yuan_limit) {
-  const [yuan_rows] = await yuan_pool.query(
-    `SELECT yuan_id, yuan_title, yuan_summary, yuan_cover_image, yuan_read_count, yuan_published_at
-       FROM yuan_articles
-      WHERE yuan_category_id = ? AND yuan_id <> ?
-      ORDER BY yuan_read_count DESC
+async function yang_findRelated(yang_categoryId, yang_excludeId, yang_limit) {
+  const [yang_rows] = await yang_pool.query(
+    `SELECT yang_id, yang_title, yang_summary, yang_cover_image, yang_read_count, yang_published_at
+       FROM yang_articles
+      WHERE yang_category_id = ? AND yang_id <> ?
+      ORDER BY yang_read_count DESC
       LIMIT ?`,
-    [yuan_categoryId, yuan_excludeId, yuan_limit]
+    [yang_categoryId, yang_excludeId, yang_limit]
   );
-  return yuan_rows;
+  return yang_rows;
 }
 
-async function yuan_incrementReadCount(yuan_id) {
-  await yuan_pool.query('UPDATE yuan_articles SET yuan_read_count = yuan_read_count + 1 WHERE yuan_id = ?', [yuan_id]);
+async function yang_incrementReadCount(yang_id) {
+  await yang_pool.query('UPDATE yang_articles SET yang_read_count = yang_read_count + 1 WHERE yang_id = ?', [yang_id]);
 }
 
-async function yuan_countAll() {
-  const [yuan_rows] = await yuan_pool.query('SELECT COUNT(*) AS yuan_total FROM yuan_articles');
-  return yuan_rows[0].yuan_total;
+async function yang_countAll() {
+  const [yang_rows] = await yang_pool.query('SELECT COUNT(*) AS yang_total FROM yang_articles');
+  return yang_rows[0].yang_total;
 }
 
-async function yuan_sumReadCount() {
-  const [yuan_rows] = await yuan_pool.query('SELECT COALESCE(SUM(yuan_read_count), 0) AS yuan_total FROM yuan_articles');
-  return Number(yuan_rows[0].yuan_total);
+async function yang_sumReadCount() {
+  const [yang_rows] = await yang_pool.query('SELECT COALESCE(SUM(yang_read_count), 0) AS yang_total FROM yang_articles');
+  return Number(yang_rows[0].yang_total);
 }
 
 module.exports = {
-  yuan_findList,
-  yuan_findById,
-  yuan_findRelated,
-  yuan_incrementReadCount,
-  yuan_countAll,
-  yuan_sumReadCount
+  yang_findList,
+  yang_findById,
+  yang_findRelated,
+  yang_incrementReadCount,
+  yang_countAll,
+  yang_sumReadCount
 };

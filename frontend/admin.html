@@ -9,77 +9,77 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
-<body class="yuan_admin-page">
-  <div class="yuan_admin-shell">
-    <aside class="yuan_admin-side">
-      <a class="yuan_admin-brand" href="index.html">
-        <span class="yuan_brand-mark" data-icon="mountain"></span>
+<body class="yang_admin-page">
+  <div class="yang_admin-shell">
+    <aside class="yang_admin-side">
+      <a class="yang_admin-brand" href="index.html">
+        <span class="yang_brand-mark" data-icon="mountain"></span>
         <span>荒野求生<em>后台</em></span>
       </a>
 
-      <nav class="yuan_admin-nav" id="adminNav">
-        <button class="yuan_admin-navitem is-active" type="button" data-view="dashboard"><i>01</i>仪表盘</button>
-        <button class="yuan_admin-navitem" type="button" data-view="articles"><i>02</i>文章管理</button>
-        <button class="yuan_admin-navitem" type="button" data-view="skills"><i>03</i>技能管理</button>
-        <button class="yuan_admin-navitem" type="button" data-view="users"><i>04</i>用户管理</button>
+      <nav class="yang_admin-nav" id="adminNav">
+        <button class="yang_admin-navitem is-active" type="button" data-view="dashboard"><i>01</i>仪表盘</button>
+        <button class="yang_admin-navitem" type="button" data-view="articles"><i>02</i>文章管理</button>
+        <button class="yang_admin-navitem" type="button" data-view="skills"><i>03</i>技能管理</button>
+        <button class="yang_admin-navitem" type="button" data-view="users"><i>04</i>用户管理</button>
       </nav>
 
-      <div class="yuan_admin-side-foot">
+      <div class="yang_admin-side-foot">
         <a href="index.html">返回前台首页</a>
         <a href="news.html">AI 新闻</a>
       </div>
     </aside>
 
-    <div class="yuan_admin-body">
-      <header class="yuan_admin-top">
+    <div class="yang_admin-body">
+      <header class="yang_admin-top">
         <div>
           <h1 id="adminTitle">仪表盘</h1>
           <p id="adminSubtitle">数据来自 /api/admin/overview，全部由真实数据库统计生成。</p>
         </div>
-        <div class="yuan_admin-user">
-          <span class="yuan_admin-avatar" id="adminAvatar">管</span>
+        <div class="yang_admin-user">
+          <span class="yang_admin-avatar" id="adminAvatar">管</span>
           <span id="adminUser">—</span>
-          <button class="yuan_chip" type="button" id="adminLogout">退出登录</button>
+          <button class="yang_chip" type="button" id="adminLogout">退出登录</button>
         </div>
       </header>
 
-      <section class="yuan_admin-view" id="viewDashboard">
-        <div class="yuan_admin-stats" id="statCards"></div>
-        <div class="yuan_admin-charts">
-          <div class="yuan_admin-chart-card">
-            <div class="yuan_admin-chart-head"><h3>各分类文章数量</h3><span>单位：篇</span></div>
-            <div class="yuan_admin-chart" id="chartCategory"></div>
+      <section class="yang_admin-view" id="viewDashboard">
+        <div class="yang_admin-stats" id="statCards"></div>
+        <div class="yang_admin-charts">
+          <div class="yang_admin-chart-card">
+            <div class="yang_admin-chart-head"><h3>各分类文章数量</h3><span>单位：篇</span></div>
+            <div class="yang_admin-chart" id="chartCategory"></div>
           </div>
-          <div class="yuan_admin-chart-card">
-            <div class="yuan_admin-chart-head"><h3>技能难度分布</h3><span>单位：项</span></div>
-            <div class="yuan_admin-chart" id="chartDifficulty"></div>
+          <div class="yang_admin-chart-card">
+            <div class="yang_admin-chart-head"><h3>技能难度分布</h3><span>单位：项</span></div>
+            <div class="yang_admin-chart" id="chartDifficulty"></div>
           </div>
-          <div class="yuan_admin-chart-card yuan_admin-chart-wide">
-            <div class="yuan_admin-chart-head"><h3>热门文章阅读量 Top 5</h3><span>单位：次</span></div>
-            <div class="yuan_admin-chart" id="chartTop"></div>
+          <div class="yang_admin-chart-card yang_admin-chart-wide">
+            <div class="yang_admin-chart-head"><h3>热门文章阅读量 Top 5</h3><span>单位：次</span></div>
+            <div class="yang_admin-chart" id="chartTop"></div>
           </div>
         </div>
       </section>
 
-      <section class="yuan_admin-view" id="viewArticles" hidden>
-        <div class="yuan_admin-toolbar">
+      <section class="yang_admin-view" id="viewArticles" hidden>
+        <div class="yang_admin-toolbar">
           <input type="search" id="articleKeyword" placeholder="搜索标题或摘要" aria-label="搜索文章">
           <select id="articleCategory" aria-label="按分类筛选"><option value="">全部分类</option></select>
-          <button class="yuan_btn yuan_btn-primary" type="button" id="articleAdd">新增文章</button>
+          <button class="yang_btn yang_btn-primary" type="button" id="articleAdd">新增文章</button>
         </div>
-        <div class="yuan_admin-tablewrap">
-          <table class="yuan_admin-table">
+        <div class="yang_admin-tablewrap">
+          <table class="yang_admin-table">
             <thead>
               <tr><th>ID</th><th>标题</th><th>分类</th><th>作者</th><th>阅读</th><th>精选</th><th>发布时间</th><th>操作</th></tr>
             </thead>
             <tbody id="articleBody"></tbody>
           </table>
         </div>
-        <div class="yuan_admin-pager" id="articlePager"></div>
+        <div class="yang_admin-pager" id="articlePager"></div>
       </section>
 
-      <section class="yuan_admin-view" id="viewSkills" hidden>
-        <div class="yuan_admin-toolbar">
+      <section class="yang_admin-view" id="viewSkills" hidden>
+        <div class="yang_admin-toolbar">
           <input type="search" id="skillKeyword" placeholder="搜索技能名称或适用环境" aria-label="搜索技能">
           <select id="skillDifficulty" aria-label="按难度筛选">
             <option value="">全部难度</option>
@@ -87,72 +87,72 @@
             <option value="进阶">进阶</option>
             <option value="高阶">高阶</option>
           </select>
-          <button class="yuan_btn yuan_btn-primary" type="button" id="skillAdd">新增技能</button>
+          <button class="yang_btn yang_btn-primary" type="button" id="skillAdd">新增技能</button>
         </div>
-        <div class="yuan_admin-tablewrap">
-          <table class="yuan_admin-table">
+        <div class="yang_admin-tablewrap">
+          <table class="yang_admin-table">
             <thead>
               <tr><th>ID</th><th>技能名称</th><th>分类</th><th>难度</th><th>适用环境</th><th>耗时</th><th>操作</th></tr>
             </thead>
             <tbody id="skillBody"></tbody>
           </table>
         </div>
-        <div class="yuan_admin-pager" id="skillPager"></div>
+        <div class="yang_admin-pager" id="skillPager"></div>
       </section>
 
-      <section class="yuan_admin-view" id="viewUsers" hidden>
-        <div class="yuan_admin-toolbar">
+      <section class="yang_admin-view" id="viewUsers" hidden>
+        <div class="yang_admin-toolbar">
           <input type="search" id="userKeyword" placeholder="搜索账号或昵称" aria-label="搜索用户">
           <select id="userRole" aria-label="按角色筛选">
             <option value="">全部角色</option>
             <option value="admin">admin</option>
             <option value="user">user</option>
           </select>
-          <button class="yuan_btn yuan_btn-primary" type="button" id="userAdd">新增用户</button>
+          <button class="yang_btn yang_btn-primary" type="button" id="userAdd">新增用户</button>
         </div>
-        <div class="yuan_admin-tablewrap">
-          <table class="yuan_admin-table">
+        <div class="yang_admin-tablewrap">
+          <table class="yang_admin-table">
             <thead>
               <tr><th>ID</th><th>账号</th><th>昵称</th><th>角色</th><th>注册时间</th><th>操作</th></tr>
             </thead>
             <tbody id="userBody"></tbody>
           </table>
         </div>
-        <div class="yuan_admin-pager" id="userPager"></div>
+        <div class="yang_admin-pager" id="userPager"></div>
       </section>
 
-      <footer class="yuan_admin-foot">
+      <footer class="yang_admin-foot">
         姓名：杨长鉷　学号：24001010228　·　后台管理接口均需登录，未登录返回 401
       </footer>
     </div>
   </div>
 
-  <div class="yuan_admin-modal" id="formModal" hidden>
-    <div class="yuan_admin-mask" data-close="true"></div>
-    <form class="yuan_admin-dialog" id="formDialog">
-      <div class="yuan_admin-dialog-head">
+  <div class="yang_admin-modal" id="formModal" hidden>
+    <div class="yang_admin-mask" data-close="true"></div>
+    <form class="yang_admin-dialog" id="formDialog">
+      <div class="yang_admin-dialog-head">
         <h2 id="formTitle">新增</h2>
-        <button class="yuan_admin-close" type="button" data-close="true" aria-label="关闭">×</button>
+        <button class="yang_admin-close" type="button" data-close="true" aria-label="关闭">×</button>
       </div>
-      <div class="yuan_admin-dialog-body" id="formBody"></div>
-      <p class="yuan_admin-formmsg" id="formMsg" hidden></p>
-      <div class="yuan_admin-dialog-foot">
-        <button class="yuan_chip" type="button" data-close="true">取消</button>
-        <button class="yuan_btn yuan_btn-primary" type="submit" id="formSubmit">保存</button>
+      <div class="yang_admin-dialog-body" id="formBody"></div>
+      <p class="yang_admin-formmsg" id="formMsg" hidden></p>
+      <div class="yang_admin-dialog-foot">
+        <button class="yang_chip" type="button" data-close="true">取消</button>
+        <button class="yang_btn yang_btn-primary" type="submit" id="formSubmit">保存</button>
       </div>
     </form>
   </div>
 
-  <div class="yuan_admin-modal" id="confirmModal" hidden>
-    <div class="yuan_admin-mask" data-cclose="true"></div>
-    <div class="yuan_admin-dialog yuan_admin-confirm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-      <div class="yuan_admin-dialog-head">
+  <div class="yang_admin-modal" id="confirmModal" hidden>
+    <div class="yang_admin-mask" data-cclose="true"></div>
+    <div class="yang_admin-dialog yang_admin-confirm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="yang_admin-dialog-head">
         <h2 id="confirmTitle">确认删除</h2>
       </div>
-      <p class="yuan_admin-confirm-text" id="confirmText">确定删除这条记录吗？</p>
-      <div class="yuan_admin-dialog-foot">
-        <button class="yuan_chip" type="button" data-cclose="true">取消</button>
-        <button class="yuan_btn yuan_btn-danger" type="button" id="confirmOk">确定删除</button>
+      <p class="yang_admin-confirm-text" id="confirmText">确定删除这条记录吗？</p>
+      <div class="yang_admin-dialog-foot">
+        <button class="yang_chip" type="button" data-cclose="true">取消</button>
+        <button class="yang_btn yang_btn-danger" type="button" id="confirmOk">确定删除</button>
       </div>
     </div>
   </div>

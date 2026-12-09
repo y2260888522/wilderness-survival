@@ -1,4 +1,4 @@
-# 数据库构建记录（yuan_database.md）
+# 数据库构建记录（yang_database.md）
 
 > 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
 
@@ -20,89 +20,89 @@ USE `wilderness_survival`;
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
 SET NAMES utf8mb4;
 
-DROP TABLE IF EXISTS yuan_quiz_questions;
-DROP TABLE IF EXISTS yuan_tips;
-DROP TABLE IF EXISTS yuan_gear;
-DROP TABLE IF EXISTS yuan_skills;
-DROP TABLE IF EXISTS yuan_articles;
-DROP TABLE IF EXISTS yuan_categories;
+DROP TABLE IF EXISTS yang_quiz_questions;
+DROP TABLE IF EXISTS yang_tips;
+DROP TABLE IF EXISTS yang_gear;
+DROP TABLE IF EXISTS yang_skills;
+DROP TABLE IF EXISTS yang_articles;
+DROP TABLE IF EXISTS yang_categories;
 
-CREATE TABLE yuan_categories (
-  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '分类主键',
-  yuan_name VARCHAR(40) NOT NULL COMMENT '分类名称',
-  yuan_slug VARCHAR(40) NOT NULL COMMENT '英文标识',
-  yuan_icon VARCHAR(30) NOT NULL COMMENT '图标标识',
-  yuan_description VARCHAR(160) NOT NULL COMMENT '分类简介',
-  yuan_sort_order INT NOT NULL DEFAULT 0 COMMENT '排序值',
-  PRIMARY KEY (yuan_id),
-  UNIQUE KEY yuan_uk_slug (yuan_slug)
+CREATE TABLE yang_categories (
+  yang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '分类主键',
+  yang_name VARCHAR(40) NOT NULL COMMENT '分类名称',
+  yang_slug VARCHAR(40) NOT NULL COMMENT '英文标识',
+  yang_icon VARCHAR(30) NOT NULL COMMENT '图标标识',
+  yang_description VARCHAR(160) NOT NULL COMMENT '分类简介',
+  yang_sort_order INT NOT NULL DEFAULT 0 COMMENT '排序值',
+  PRIMARY KEY (yang_id),
+  UNIQUE KEY yang_uk_slug (yang_slug)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='科普知识分类';
 
-CREATE TABLE yuan_articles (
-  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '文章主键',
-  yuan_category_id INT UNSIGNED NOT NULL COMMENT '所属分类',
-  yuan_title VARCHAR(120) NOT NULL COMMENT '标题',
-  yuan_summary VARCHAR(300) NOT NULL COMMENT '摘要',
-  yuan_content MEDIUMTEXT NOT NULL COMMENT '正文（HTML）',
-  yuan_cover_image VARCHAR(500) NOT NULL COMMENT '封面图',
-  yuan_author VARCHAR(40) NOT NULL COMMENT '作者',
-  yuan_read_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '阅读量',
-  yuan_is_featured TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否精选',
-  yuan_published_at DATETIME NOT NULL COMMENT '发布时间',
-  yuan_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  yuan_updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (yuan_id),
-  KEY yuan_idx_category (yuan_category_id),
-  KEY yuan_idx_featured (yuan_is_featured),
-  CONSTRAINT yuan_fk_article_category FOREIGN KEY (yuan_category_id) REFERENCES yuan_categories (yuan_id)
+CREATE TABLE yang_articles (
+  yang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '文章主键',
+  yang_category_id INT UNSIGNED NOT NULL COMMENT '所属分类',
+  yang_title VARCHAR(120) NOT NULL COMMENT '标题',
+  yang_summary VARCHAR(300) NOT NULL COMMENT '摘要',
+  yang_content MEDIUMTEXT NOT NULL COMMENT '正文（HTML）',
+  yang_cover_image VARCHAR(500) NOT NULL COMMENT '封面图',
+  yang_author VARCHAR(40) NOT NULL COMMENT '作者',
+  yang_read_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '阅读量',
+  yang_is_featured TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否精选',
+  yang_published_at DATETIME NOT NULL COMMENT '发布时间',
+  yang_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  yang_updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (yang_id),
+  KEY yang_idx_category (yang_category_id),
+  KEY yang_idx_featured (yang_is_featured),
+  CONSTRAINT yang_fk_article_category FOREIGN KEY (yang_category_id) REFERENCES yang_categories (yang_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='科普文章';
 
-CREATE TABLE yuan_skills (
-  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '技能主键',
-  yuan_category_id INT UNSIGNED NOT NULL COMMENT '所属分类',
-  yuan_name VARCHAR(80) NOT NULL COMMENT '技能名称',
-  yuan_difficulty VARCHAR(20) NOT NULL COMMENT '难度：入门/进阶/高阶',
-  yuan_environment VARCHAR(80) NOT NULL COMMENT '适用环境',
-  yuan_duration VARCHAR(40) NOT NULL COMMENT '预计耗时',
-  yuan_steps TEXT NOT NULL COMMENT '操作步骤，每行一步',
-  yuan_caution VARCHAR(300) NOT NULL COMMENT '安全提示',
-  PRIMARY KEY (yuan_id),
-  KEY yuan_idx_skill_category (yuan_category_id),
-  CONSTRAINT yuan_fk_skill_category FOREIGN KEY (yuan_category_id) REFERENCES yuan_categories (yuan_id)
+CREATE TABLE yang_skills (
+  yang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '技能主键',
+  yang_category_id INT UNSIGNED NOT NULL COMMENT '所属分类',
+  yang_name VARCHAR(80) NOT NULL COMMENT '技能名称',
+  yang_difficulty VARCHAR(20) NOT NULL COMMENT '难度：入门/进阶/高阶',
+  yang_environment VARCHAR(80) NOT NULL COMMENT '适用环境',
+  yang_duration VARCHAR(40) NOT NULL COMMENT '预计耗时',
+  yang_steps TEXT NOT NULL COMMENT '操作步骤，每行一步',
+  yang_caution VARCHAR(300) NOT NULL COMMENT '安全提示',
+  PRIMARY KEY (yang_id),
+  KEY yang_idx_skill_category (yang_category_id),
+  CONSTRAINT yang_fk_skill_category FOREIGN KEY (yang_category_id) REFERENCES yang_categories (yang_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='实用求生技能';
 
-CREATE TABLE yuan_gear (
-  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '装备主键',
-  yuan_name VARCHAR(80) NOT NULL COMMENT '装备名称',
-  yuan_category VARCHAR(40) NOT NULL COMMENT '装备类别',
-  yuan_purpose VARCHAR(200) NOT NULL COMMENT '核心用途',
-  yuan_weight VARCHAR(30) NOT NULL COMMENT '重量',
-  yuan_price DECIMAL(10,2) NOT NULL COMMENT '参考价格',
-  yuan_rating DECIMAL(2,1) NOT NULL DEFAULT 0 COMMENT '评分（满分5分）',
-  yuan_image VARCHAR(500) NOT NULL COMMENT '图片',
-  PRIMARY KEY (yuan_id)
+CREATE TABLE yang_gear (
+  yang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '装备主键',
+  yang_name VARCHAR(80) NOT NULL COMMENT '装备名称',
+  yang_category VARCHAR(40) NOT NULL COMMENT '装备类别',
+  yang_purpose VARCHAR(200) NOT NULL COMMENT '核心用途',
+  yang_weight VARCHAR(30) NOT NULL COMMENT '重量',
+  yang_price DECIMAL(10,2) NOT NULL COMMENT '参考价格',
+  yang_rating DECIMAL(2,1) NOT NULL DEFAULT 0 COMMENT '评分（满分5分）',
+  yang_image VARCHAR(500) NOT NULL COMMENT '图片',
+  PRIMARY KEY (yang_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='求生装备清单';
 
-CREATE TABLE yuan_quiz_questions (
-  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '题目主键',
-  yuan_category VARCHAR(40) NOT NULL COMMENT '题目分类',
-  yuan_question VARCHAR(300) NOT NULL COMMENT '题干',
-  yuan_option_a VARCHAR(160) NOT NULL,
-  yuan_option_b VARCHAR(160) NOT NULL,
-  yuan_option_c VARCHAR(160) NOT NULL,
-  yuan_option_d VARCHAR(160) NOT NULL,
-  yuan_answer CHAR(1) NOT NULL COMMENT '正确选项 A/B/C/D',
-  yuan_explanation VARCHAR(300) NOT NULL COMMENT '答案解析',
-  PRIMARY KEY (yuan_id)
+CREATE TABLE yang_quiz_questions (
+  yang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '题目主键',
+  yang_category VARCHAR(40) NOT NULL COMMENT '题目分类',
+  yang_question VARCHAR(300) NOT NULL COMMENT '题干',
+  yang_option_a VARCHAR(160) NOT NULL,
+  yang_option_b VARCHAR(160) NOT NULL,
+  yang_option_c VARCHAR(160) NOT NULL,
+  yang_option_d VARCHAR(160) NOT NULL,
+  yang_answer CHAR(1) NOT NULL COMMENT '正确选项 A/B/C/D',
+  yang_explanation VARCHAR(300) NOT NULL COMMENT '答案解析',
+  PRIMARY KEY (yang_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='求生知识自测题';
 
-CREATE TABLE yuan_tips (
-  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '贴士主键',
-  yuan_title VARCHAR(80) NOT NULL COMMENT '标题',
-  yuan_content VARCHAR(300) NOT NULL COMMENT '内容',
-  yuan_scene VARCHAR(40) NOT NULL COMMENT '适用场景',
-  yuan_level VARCHAR(20) NOT NULL COMMENT '重要程度：必知/建议/进阶',
-  PRIMARY KEY (yuan_id)
+CREATE TABLE yang_tips (
+  yang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '贴士主键',
+  yang_title VARCHAR(80) NOT NULL COMMENT '标题',
+  yang_content VARCHAR(300) NOT NULL COMMENT '内容',
+  yang_scene VARCHAR(40) NOT NULL COMMENT '适用场景',
+  yang_level VARCHAR(20) NOT NULL COMMENT '重要程度：必知/建议/进阶',
+  PRIMARY KEY (yang_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='野外生存小贴士';
 ```
 
@@ -112,7 +112,7 @@ CREATE TABLE yuan_tips (
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash */
 SET NAMES utf8mb4;
 
-INSERT INTO yuan_categories (yuan_id, yuan_name, yuan_slug, yuan_icon, yuan_description, yuan_sort_order) VALUES
+INSERT INTO yang_categories (yang_id, yang_name, yang_slug, yang_icon, yang_description, yang_sort_order) VALUES
 (1, '水源获取', 'water', 'water', '寻找、收集与净化野外饮用水，避免脱水与水源性疾病。', 1),
 (2, '野外取火', 'fire', 'fire', '掌握多种生火方式，用火取暖、净水、烹饪与求救。', 2),
 (3, '庇护所搭建', 'shelter', 'shelter', '在风雨与低温中搭建可靠庇护所，保存核心体温。', 3),
@@ -122,7 +122,7 @@ INSERT INTO yuan_categories (yuan_id, yuan_name, yuan_slug, yuan_icon, yuan_desc
 (7, '天气判断', 'weather', 'weather', '读懂云、风与水位变化，提前规避暴雨与山洪。', 7),
 (8, '求救信号', 'signal', 'signal', '使用声、光、烟与地面标记发出标准化求救信号。', 8);
 
-INSERT INTO yuan_articles (yuan_id, yuan_category_id, yuan_title, yuan_summary, yuan_content, yuan_cover_image, yuan_author, yuan_read_count, yuan_is_featured, yuan_published_at) VALUES
+INSERT INTO yang_articles (yang_id, yang_category_id, yang_title, yang_summary, yang_content, yang_cover_image, yang_author, yang_read_count, yang_is_featured, yang_published_at) VALUES
 (1, 1, '野外如何找到安全饮用水：从寻源到消毒',
 '缺水比饥饿更快致命。本文梳理寻源顺序、取水禁忌与三种可靠的水质处理方法，帮你在荒野喝到安全的水。',
 '<p>在荒野中，缺水比饥饿更快致命。高温环境下，成年人每天至少需要 2 至 3 升水；一旦出现口渴、尿色加深、头晕或注意力涣散，说明脱水已经开始。</p><h3>寻找水源的优先级</h3><ul><li>流动的地表水：山涧、溪流，尽量取上游位置。</li><li>泉水与渗水：岩壁苔藓处常有渗水，可挖小坑汇集。</li><li>雨水：用防雨布、大树叶或容器收集。</li><li>植物取水：清晨收集露水，谨慎取用含水量高的藤本植物汁液。</li></ul><h3>这些水不要直接饮用</h3><p>看似清澈的溪水也可能携带动物粪便带来的细菌与寄生虫。所有野外水源都应处理后再饮用：煮沸 1 分钟以上、使用滤水器过滤、或按说明投加净水片。其中煮沸是最可靠的消毒方式。</p><h3>简易三级过滤</h3><p>用塑料瓶、细沙、木炭碎、碎石与布片可制作三级过滤器，它能去除泥沙与部分杂质，但不能杀灭微生物，过滤后的水仍需煮沸或消毒。</p><p>最后提醒：死水、发绿的水、有异味的水、营地下游的水，一律不取。</p>',
@@ -174,7 +174,7 @@ INSERT INTO yuan_articles (yuan_id, yuan_category_id, yuan_title, yuan_summary, 
 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tent%20campsite%20by%20a%20lake%20at%20sunset%2C%20mountains%2C%20realistic&image_size=landscape_16_9',
 '陈岩', 640, 0, '2026-10-26 08:40:00');
 
-INSERT INTO yuan_skills (yuan_id, yuan_category_id, yuan_name, yuan_difficulty, yuan_environment, yuan_duration, yuan_steps, yuan_caution) VALUES
+INSERT INTO yang_skills (yang_id, yang_category_id, yang_name, yang_difficulty, yang_environment, yang_duration, yang_steps, yang_caution) VALUES
 (1, 2, '弓钻取火', '高阶', '干燥林地，避风处', '40 至 60 分钟',
 '1. 准备干燥的引火绒与接火物，铺在避风处。
 2. 用有弹性的硬木做弓，藤条或鞋带做弓弦。
@@ -240,7 +240,7 @@ INSERT INTO yuan_skills (yuan_id, yuan_category_id, yuan_name, yuan_difficulty, 
 6. 配合哨声与鲜艳衣物提高被发现概率。',
 '不要直视反射光以免灼伤眼睛；光斑扫动频率控制在每分钟 3 至 4 次，避免误导救援人员。');
 
-INSERT INTO yuan_gear (yuan_id, yuan_name, yuan_category, yuan_purpose, yuan_weight, yuan_price, yuan_rating, yuan_image) VALUES
+INSERT INTO yang_gear (yang_id, yang_name, yang_category, yang_purpose, yang_weight, yang_price, yang_rating, yang_image) VALUES
 (1, '求生直刀', '刀具', '切割绳索、劈柴、削制引火物，是全场景基础工具', '280g', 398.00, 4.8,
 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=survival%20knife%20with%20black%20handle%20on%20wooden%20table%2C%20product%20photo&image_size=landscape_4_3'),
 (2, '镁棒打火石', '火源', '潮湿环境下可靠点火，可反复使用上千次', '30g', 45.00, 4.7,
@@ -258,7 +258,7 @@ INSERT INTO yuan_gear (yuan_id, yuan_name, yuan_category, yuan_purpose, yuan_wei
 (8, '压缩能量棒', '食物', '高热量应急补给，轻便耐储存', '240g', 59.00, 4.2,
 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=energy%20bars%20and%20nuts%20on%20hiking%20map%2C%20product%20photo&image_size=landscape_4_3');
 
-INSERT INTO yuan_quiz_questions (yuan_id, yuan_category, yuan_question, yuan_option_a, yuan_option_b, yuan_option_c, yuan_option_d, yuan_answer, yuan_explanation) VALUES
+INSERT INTO yang_quiz_questions (yang_id, yang_category, yang_question, yang_option_a, yang_option_b, yang_option_c, yang_option_d, yang_answer, yang_explanation) VALUES
 (1, '水源获取', '野外取到清澈的溪水后，最可靠的消毒方式是？', '直接饮用', '静置沉淀两小时', '煮沸一分钟以上', '用布过滤', 'C', '煮沸能杀灭绝大多数细菌、病毒与寄生虫，是最可靠的消毒方式；布过滤只能去除泥沙。'),
 (2, '野外取火', '下列哪种材料最适合做引火绒？', '新鲜松针', '干燥的桦树皮', '湿苔藓', '粗大的湿树枝', 'B', '干燥桦树皮含油脂、易点燃，是优质的天然引火物。'),
 (3, '庇护所搭建', '营地选址时，离水源的正确距离是？', '紧贴水边', '50 米以上', '越远越好，至少 2 公里', '不限距离', 'B', '离水源 50 米以上既能方便取水，又能减少蚊虫与污染水源的风险。'),
@@ -270,7 +270,7 @@ INSERT INTO yuan_quiz_questions (yuan_id, yuan_category, yuan_question, yuan_opt
 (9, '野外急救', '疑似重度失温者出现意识模糊时，正确做法是？', '让其饮酒取暖', '用力搓揉四肢', '缓慢复温并尽快送医，不要喂食', '让其站立活动', 'C', '重度失温需缓慢复温并尽快就医，饮酒和搓揉四肢会加重风险，意识不清者禁止喂食。'),
 (10, '野外急救', '热射病（重度中暑）的典型表现是？', '皮肤湿冷、剧烈发抖', '皮肤干热、意识障碍', '持续打喷嚏', '手脚麻木', 'B', '热射病表现为皮肤干热、核心体温升高并伴意识障碍，属于致命急症，需立即降温送医。');
 
-INSERT INTO yuan_tips (yuan_id, yuan_title, yuan_content, yuan_scene, yuan_level) VALUES
+INSERT INTO yang_tips (yang_id, yang_title, yang_content, yang_scene, yang_level) VALUES
 (1, '三三制原则', '迷路后先停下，保证三小时内的保暖、饮水与庇护，再决定下一步行动。', '迷路', '必知'),
 (2, '尿液颜色自检', '尿液呈深黄色说明补水不足，应尽快寻找水源并减少剧烈运动。', '高温徒步', '必知'),
 (3, '备份火种', '把打火石、火柴与引火物分开放进不同口袋，避免一次落水全部失效。', '涉水行程', '建议'),
@@ -284,61 +284,61 @@ INSERT INTO yuan_tips (yuan_id, yuan_title, yuan_content, yuan_scene, yuan_level
 ## 四、各表数据量核对（执行顺序 4）
 
 ```sql
-SELECT COUNT(*) AS yuan_total FROM yuan_categories;       -- 8 条
-SELECT COUNT(*) AS yuan_total FROM yuan_articles;         -- 10 条
-SELECT COUNT(*) AS yuan_total FROM yuan_skills;           -- 8 条
-SELECT COUNT(*) AS yuan_total FROM yuan_gear;             -- 8 条
-SELECT COUNT(*) AS yuan_total FROM yuan_quiz_questions;   -- 10 条
-SELECT COUNT(*) AS yuan_total FROM yuan_tips;             -- 8 条
+SELECT COUNT(*) AS yang_total FROM yang_categories;       -- 8 条
+SELECT COUNT(*) AS yang_total FROM yang_articles;         -- 10 条
+SELECT COUNT(*) AS yang_total FROM yang_skills;           -- 8 条
+SELECT COUNT(*) AS yang_total FROM yang_gear;             -- 8 条
+SELECT COUNT(*) AS yang_total FROM yang_quiz_questions;   -- 10 条
+SELECT COUNT(*) AS yang_total FROM yang_tips;             -- 8 条
 ```
 
 ## 五、执行记录
 
 | 时间 | 操作 | 说明 |
 | --- | --- | --- |
-| 2026-11-09 | 建库建表 + 插入测试数据 | 6 张业务表统一改为 yuan_ 前缀，字段同步改为 yuan_ 前缀；各表插入 8~10 条业务数据 |
+| 2026-11-09 | 建库建表 + 插入测试数据 | 6 张业务表统一改为 yang_ 前缀，字段同步改为 yang_ 前缀；各表插入 8~10 条业务数据 |
 
 ---
 
-## 2026-11-12 新增：RAG 知识库表（yuan_kb_files / yuan_kb_chunks）
+## 2026-11-12 新增：RAG 知识库表（yang_kb_files / yang_kb_chunks）
 
 ```sql
-CREATE TABLE yuan_kb_files (
-  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '知识库文件主键',
-  yuan_name VARCHAR(255) NOT NULL COMMENT '原始文件名',
-  yuan_file_type VARCHAR(16) NOT NULL COMMENT '文件类型：doc/docx/pdf/txt',
-  yuan_size INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '文件大小（字节）',
-  yuan_stored_name VARCHAR(255) NOT NULL COMMENT '服务器存储文件名',
-  yuan_char_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '解析字符数（不含空白）',
-  yuan_chunk_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '切分片段数',
-  yuan_status VARCHAR(20) NOT NULL DEFAULT 'parsed' COMMENT '解析状态：parsed/failed',
-  yuan_parser VARCHAR(40) NOT NULL DEFAULT '' COMMENT '解析器：txt/word-extractor/pdf-parse',
-  yuan_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '上传时间',
-  PRIMARY KEY (yuan_id)
+CREATE TABLE yang_kb_files (
+  yang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '知识库文件主键',
+  yang_name VARCHAR(255) NOT NULL COMMENT '原始文件名',
+  yang_file_type VARCHAR(16) NOT NULL COMMENT '文件类型：doc/docx/pdf/txt',
+  yang_size INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '文件大小（字节）',
+  yang_stored_name VARCHAR(255) NOT NULL COMMENT '服务器存储文件名',
+  yang_char_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '解析字符数（不含空白）',
+  yang_chunk_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '切分片段数',
+  yang_status VARCHAR(20) NOT NULL DEFAULT 'parsed' COMMENT '解析状态：parsed/failed',
+  yang_parser VARCHAR(40) NOT NULL DEFAULT '' COMMENT '解析器：txt/word-extractor/pdf-parse',
+  yang_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '上传时间',
+  PRIMARY KEY (yang_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='RAG 知识库文件';
 
-CREATE TABLE yuan_kb_chunks (
-  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '片段主键',
-  yuan_file_id INT UNSIGNED NOT NULL COMMENT '所属文件 ID',
-  yuan_chunk_index INT UNSIGNED NOT NULL COMMENT '片段序号（从 0 开始）',
-  yuan_content TEXT NOT NULL COMMENT '片段文本',
-  yuan_embedding LONGTEXT NULL COMMENT '文本向量（JSON 数组，BAAI/bge-m3 1024 维）',
-  yuan_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  PRIMARY KEY (yuan_id),
-  KEY yuan_idx_file (yuan_file_id)
+CREATE TABLE yang_kb_chunks (
+  yang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '片段主键',
+  yang_file_id INT UNSIGNED NOT NULL COMMENT '所属文件 ID',
+  yang_chunk_index INT UNSIGNED NOT NULL COMMENT '片段序号（从 0 开始）',
+  yang_content TEXT NOT NULL COMMENT '片段文本',
+  yang_embedding LONGTEXT NULL COMMENT '文本向量（JSON 数组，BAAI/bge-m3 1024 维）',
+  yang_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (yang_id),
+  KEY yang_idx_file (yang_file_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='RAG 知识库文本片段与向量';
 ```
 
 测试数据说明：知识库数据由上传接口真实生成，推荐重建方式为「建表 → 启动服务 → 在 kb.html 上传 `knowledge_base/` 下的两个 docx」，上传过程会自动写入文件记录、片段与向量。若仅需文本回放，可执行以下 INSERT（向量留空，检索会降级为关键词模式）：
 
 ```sql
-INSERT INTO yuan_kb_files
-  (yuan_name, yuan_file_type, yuan_size, yuan_stored_name, yuan_char_count, yuan_chunk_count, yuan_status, yuan_parser)
+INSERT INTO yang_kb_files
+  (yang_name, yang_file_type, yang_size, yang_stored_name, yang_char_count, yang_chunk_count, yang_status, yang_parser)
 VALUES
   ('荒野求生核心知识手册.docx', 'docx', 3587, 'manual-core.docx', 1308, 3, 'parsed', 'word-extractor'),
   ('野外急救与求救手册.docx', 'docx', 3180, 'manual-firstaid.docx', 1130, 3, 'parsed', 'word-extractor');
 
-INSERT INTO yuan_kb_chunks (yuan_file_id, yuan_chunk_index, yuan_content, yuan_embedding) VALUES
+INSERT INTO yang_kb_chunks (yang_file_id, yang_chunk_index, yang_content, yang_embedding) VALUES
   (1, 0, '荒野求生核心知识手册\n适用对象：户外新手与课程实践者……', NULL),
   (1, 1, '二、取火与用火\n1. 出发前准备两套独立火源……', NULL),
   (1, 2, '四、方向辨识\n1. 太阳法……', NULL),
@@ -348,32 +348,32 @@ INSERT INTO yuan_kb_chunks (yuan_file_id, yuan_chunk_index, yuan_content, yuan_e
 ```
 ---
 
-## 2026-11-19 新增：后台用户表（yuan_users）
+## 2026-11-19 新增：后台用户表（yang_users）
 
 ```sql
-CREATE TABLE yuan_users (
-  yuan_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '用户主键',
-  yuan_username VARCHAR(20) NOT NULL COMMENT '登录账号',
-  yuan_password VARCHAR(100) NOT NULL COMMENT 'bcrypt 密码哈希',
-  yuan_nickname VARCHAR(30) NOT NULL DEFAULT '' COMMENT '昵称',
-  yuan_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：admin/user',
-  yuan_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
-  PRIMARY KEY (yuan_id),
-  UNIQUE KEY yuan_uk_username (yuan_username)
+CREATE TABLE yang_users (
+  yang_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '用户主键',
+  yang_username VARCHAR(20) NOT NULL COMMENT '登录账号',
+  yang_password VARCHAR(100) NOT NULL COMMENT 'bcrypt 密码哈希',
+  yang_nickname VARCHAR(30) NOT NULL DEFAULT '' COMMENT '昵称',
+  yang_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：admin/user',
+  yang_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
+  PRIMARY KEY (yang_id),
+  UNIQUE KEY yang_uk_username (yang_username)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='后台用户表';
 ```
 
 测试数据（密码均为 bcrypt cost=10 哈希，admin 明文密码 admin123，其余为 123456）：
 
 ```sql
-INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('admin', '$2b$10$VN1O8lqENcXQnDM3SU7b8eXjMe1pgZhAYiWb1qSPbqz//hwzgFw.i', '管理员', 'admin');
-INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yangchanghong', '$2b$10$I5hSge/pGXO9lyMlpW4YYeKXE5Of7Q45J7.WRzVK7fNlJifqPEYHi', '杨长鉷', 'admin');
-INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan001', '$2b$10$HsOvzXVIG3Q1OYOe3RpW5OJRChhcQxE6djY7o1Wmn/u0XONncygmS', '徒步小林', 'user');
-INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan002', '$2b$10$Wt.xiMNq4KlcV0HJmFbg0OAGiK66cuV.VWUBUMi6nY2/HnoqQNTrO', '露营老陈', 'user');
-INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan003', '$2b$10$rRZRbC46vMgZLkn9IRFTsO3RlvlH4zAmlyniFHmLyw.yAsIeRdFDC', '山友阿杰', 'user');
-INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan004', '$2b$10$cz9.ZQAD8dLtaKAzFJOO6OsAgnBs8ynh9TFXiIB2VInCyHoku0FKW', '急救小苏', 'user');
-INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan005', '$2b$10$xSxTfkls5M44Z//tIN/bqeKRcIPQfmz5r./QlQOKzAbWt2oyIPiOG', '装备小周', 'user');
-INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) VALUES ('yuan006', '$2b$10$FOtW/co0QzRlXT4c27bHuOdT9Ej2NojmFKo6TZoYXwWhN4GghwrTu', '求生小何', 'user');
+INSERT INTO yang_users (yang_username, yang_password, yang_nickname, yang_role) VALUES ('admin', '$2b$10$VN1O8lqENcXQnDM3SU7b8eXjMe1pgZhAYiWb1qSPbqz//hwzgFw.i', '管理员', 'admin');
+INSERT INTO yang_users (yang_username, yang_password, yang_nickname, yang_role) VALUES ('yangchanghong', '$2b$10$I5hSge/pGXO9lyMlpW4YYeKXE5Of7Q45J7.WRzVK7fNlJifqPEYHi', '杨长鉷', 'admin');
+INSERT INTO yang_users (yang_username, yang_password, yang_nickname, yang_role) VALUES ('yuan001', '$2b$10$HsOvzXVIG3Q1OYOe3RpW5OJRChhcQxE6djY7o1Wmn/u0XONncygmS', '徒步小林', 'user');
+INSERT INTO yang_users (yang_username, yang_password, yang_nickname, yang_role) VALUES ('yuan002', '$2b$10$Wt.xiMNq4KlcV0HJmFbg0OAGiK66cuV.VWUBUMi6nY2/HnoqQNTrO', '露营老陈', 'user');
+INSERT INTO yang_users (yang_username, yang_password, yang_nickname, yang_role) VALUES ('yuan003', '$2b$10$rRZRbC46vMgZLkn9IRFTsO3RlvlH4zAmlyniFHmLyw.yAsIeRdFDC', '山友阿杰', 'user');
+INSERT INTO yang_users (yang_username, yang_password, yang_nickname, yang_role) VALUES ('yuan004', '$2b$10$cz9.ZQAD8dLtaKAzFJOO6OsAgnBs8ynh9TFXiIB2VInCyHoku0FKW', '急救小苏', 'user');
+INSERT INTO yang_users (yang_username, yang_password, yang_nickname, yang_role) VALUES ('yuan005', '$2b$10$xSxTfkls5M44Z//tIN/bqeKRcIPQfmz5r./QlQOKzAbWt2oyIPiOG', '装备小周', 'user');
+INSERT INTO yang_users (yang_username, yang_password, yang_nickname, yang_role) VALUES ('yuan006', '$2b$10$FOtW/co0QzRlXT4c27bHuOdT9Ej2NojmFKo6TZoYXwWhN4GghwrTu', '求生小何', 'user');
 ```
 
 说明：
@@ -386,16 +386,16 @@ INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role) 
 课程要求静态资源全部本地，禁止 CDN 在线引用。原有封面图与装备图字段保存的是 `https://trae-api-cn.mchost.guru/...` 在线地址，已全部下载到 `frontend/images/covers/`，并按下列语句改为本地相对路径：
 
 ```sql
-UPDATE yuan_articles SET yuan_cover_image = CONCAT('images/covers/article-', yuan_id, '.jpg');
-UPDATE yuan_gear SET yuan_image = CONCAT('images/covers/gear-', yuan_id, '.jpg');
+UPDATE yang_articles SET yang_cover_image = CONCAT('images/covers/article-', yang_id, '.jpg');
+UPDATE yang_gear SET yang_image = CONCAT('images/covers/gear-', yang_id, '.jpg');
 ```
 
 本地文件与记录对应关系：
 
 | 表 | 字段 | 本地路径 | 数量 |
 | --- | --- | --- | --- |
-| `yuan_articles` | `yuan_cover_image` | `images/covers/article-{id}.jpg` | 10 |
-| `yuan_gear` | `yuan_image` | `images/covers/gear-{id}.jpg` | 8 |
+| `yang_articles` | `yang_cover_image` | `images/covers/article-{id}.jpg` | 10 |
+| `yang_gear` | `yang_image` | `images/covers/gear-{id}.jpg` | 8 |
 | 首页 hero | 内联样式 | `images/hero-forest.jpg` | 1 |
 
 按本文件重建数据库时，执行完 `seed.sql` 后再执行上述两条 UPDATE，即可得到与当前一致的本地图片路径。

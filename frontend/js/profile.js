@@ -1,187 +1,187 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash */
 /* 个人中心：登录校验、账号信息、收藏管理与设置 */
 (function () {
-  const yuan_TOKEN_KEY = 'yuan_token';
-  const yuan_USER_KEY = 'yuan_user';
-  const yuan_FAV_KEY = 'yuan_favorites';
-  const yuan_BASE = window.location.protocol === 'file:' ? 'http://localhost:8325' : window.location.origin;
+  const yang_TOKEN_KEY = 'yang_token';
+  const yang_USER_KEY = 'yang_user';
+  const yang_FAV_KEY = 'yang_favorites';
+  const yang_BASE = window.location.protocol === 'file:' ? 'http://localhost:8325' : window.location.origin;
 
-  const yuan_token = localStorage.getItem(yuan_TOKEN_KEY);
-  if (!yuan_token) {
+  const yang_token = localStorage.getItem(yang_TOKEN_KEY);
+  if (!yang_token) {
     window.location.replace('login.html?redirect=profile.html');
     return;
   }
 
-  const yuan_el = (yuan_id) => document.getElementById(yuan_id);
-  const yuan_S = window.yuan_survival;
+  const yang_el = (yang_id) => document.getElementById(yang_id);
+  const yang_S = window.yang_survival;
 
-  function yuan_escape(yuan_value) {
-    if (yuan_S && typeof yuan_S.escapeHtml === 'function') return yuan_S.escapeHtml(yuan_value);
-    return String(yuan_value == null ? '' : yuan_value)
+  function yang_escape(yang_value) {
+    if (yang_S && typeof yang_S.escapeHtml === 'function') return yang_S.escapeHtml(yang_value);
+    return String(yang_value == null ? '' : yang_value)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
 
-  function yuan_date(yuan_value) {
-    if (!yuan_value) return '—';
-    const yuan_dateObj = new Date(yuan_value);
-    if (Number.isNaN(yuan_dateObj.getTime())) return String(yuan_value).slice(0, 10);
-    const yuan_pad = (yuan_num) => String(yuan_num).padStart(2, '0');
-    return `${yuan_dateObj.getFullYear()}-${yuan_pad(yuan_dateObj.getMonth() + 1)}-${yuan_pad(yuan_dateObj.getDate())}`;
+  function yang_date(yang_value) {
+    if (!yang_value) return '—';
+    const yang_dateObj = new Date(yang_value);
+    if (Number.isNaN(yang_dateObj.getTime())) return String(yang_value).slice(0, 10);
+    const yang_pad = (yang_num) => String(yang_num).padStart(2, '0');
+    return `${yang_dateObj.getFullYear()}-${yang_pad(yang_dateObj.getMonth() + 1)}-${yang_pad(yang_dateObj.getDate())}`;
   }
 
-  function yuan_readFavorites() {
+  function yang_readFavorites() {
     try {
-      const yuan_list = JSON.parse(localStorage.getItem(yuan_FAV_KEY) || '[]');
-      return Array.isArray(yuan_list) ? yuan_list.filter((yuan_id) => Number(yuan_id) > 0) : [];
-    } catch (yuan_error) {
+      const yang_list = JSON.parse(localStorage.getItem(yang_FAV_KEY) || '[]');
+      return Array.isArray(yang_list) ? yang_list.filter((yang_id) => Number(yang_id) > 0) : [];
+    } catch (yang_error) {
       return [];
     }
   }
 
-  function yuan_writeFavorites(yuan_list) {
-    localStorage.setItem(yuan_FAV_KEY, JSON.stringify(yuan_list));
-    yuan_el('profileFavCount').textContent = `${yuan_list.length} 篇`;
+  function yang_writeFavorites(yang_list) {
+    localStorage.setItem(yang_FAV_KEY, JSON.stringify(yang_list));
+    yang_el('profileFavCount').textContent = `${yang_list.length} 篇`;
   }
 
-  function yuan_toLogin() {
-    localStorage.removeItem(yuan_TOKEN_KEY);
-    localStorage.removeItem(yuan_USER_KEY);
+  function yang_toLogin() {
+    localStorage.removeItem(yang_TOKEN_KEY);
+    localStorage.removeItem(yang_USER_KEY);
     window.location.replace('login.html?redirect=profile.html');
   }
 
-  function yuan_renderUser(yuan_user) {
-    const yuan_name = yuan_user.yuan_nickname || yuan_user.yuan_username || '用户';
-    yuan_el('profileAvatar').textContent = yuan_name.slice(0, 1);
-    yuan_el('profileNickname').textContent = yuan_name;
-    yuan_el('profileAccount').textContent = `@${yuan_user.yuan_username}`;
-    yuan_el('profileRole').textContent = yuan_user.yuan_role === 'admin' ? '管理员' : '普通用户';
-    yuan_el('profileJoined').textContent = yuan_date(yuan_user.yuan_created_at);
-    yuan_el('settingsUsername').textContent = yuan_user.yuan_username;
-    yuan_el('settingsNickname').textContent = yuan_name;
+  function yang_renderUser(yang_user) {
+    const yang_name = yang_user.yang_nickname || yang_user.yang_username || '用户';
+    yang_el('profileAvatar').textContent = yang_name.slice(0, 1);
+    yang_el('profileNickname').textContent = yang_name;
+    yang_el('profileAccount').textContent = `@${yang_user.yang_username}`;
+    yang_el('profileRole').textContent = yang_user.yang_role === 'admin' ? '管理员' : '普通用户';
+    yang_el('profileJoined').textContent = yang_date(yang_user.yang_created_at);
+    yang_el('settingsUsername').textContent = yang_user.yang_username;
+    yang_el('settingsNickname').textContent = yang_name;
   }
 
-  async function yuan_loadUser() {
-    const yuan_response = await fetch(`${yuan_BASE}/api/auth/me`, {
-      headers: { Authorization: `Bearer ${yuan_token}` }
+  async function yang_loadUser() {
+    const yang_response = await fetch(`${yang_BASE}/api/auth/me`, {
+      headers: { Authorization: `Bearer ${yang_token}` }
     });
 
-    if (yuan_response.status === 401) {
-      yuan_toLogin();
+    if (yang_response.status === 401) {
+      yang_toLogin();
       return;
     }
 
-    const yuan_data = await yuan_response.json();
-    console.log('[个人中心] /api/auth/me 返回：', yuan_data);
+    const yang_data = await yang_response.json();
+    console.log('[个人中心] /api/auth/me 返回：', yang_data);
 
-    if (yuan_data.code === 0 && yuan_data.data && yuan_data.data.user) {
-      yuan_renderUser(yuan_data.data.user);
-      localStorage.setItem(yuan_USER_KEY, JSON.stringify(yuan_data.data.user));
+    if (yang_data.code === 0 && yang_data.data && yang_data.data.user) {
+      yang_renderUser(yang_data.data.user);
+      localStorage.setItem(yang_USER_KEY, JSON.stringify(yang_data.data.user));
       return;
     }
 
-    const yuan_cached = localStorage.getItem(yuan_USER_KEY);
-    if (yuan_cached) {
+    const yang_cached = localStorage.getItem(yang_USER_KEY);
+    if (yang_cached) {
       try {
-        yuan_renderUser(JSON.parse(yuan_cached));
-      } catch (yuan_error) {
-        console.error('[个人中心] 本地用户信息解析失败：', yuan_error);
+        yang_renderUser(JSON.parse(yang_cached));
+      } catch (yang_error) {
+        console.error('[个人中心] 本地用户信息解析失败：', yang_error);
       }
     }
   }
 
-  async function yuan_loadFavorites() {
-    const yuan_ids = yuan_readFavorites();
-    yuan_el('profileFavCount').textContent = `${yuan_ids.length} 篇`;
+  async function yang_loadFavorites() {
+    const yang_ids = yang_readFavorites();
+    yang_el('profileFavCount').textContent = `${yang_ids.length} 篇`;
 
-    if (!yuan_ids.length) {
-      yuan_el('favoriteGrid').innerHTML = `
-        <div class="yuan_empty-state">
+    if (!yang_ids.length) {
+      yang_el('favoriteGrid').innerHTML = `
+        <div class="yang_empty-state">
           <strong>还没有收藏文章</strong>
           在<a href="knowledge.html">科普知识库</a>打开任意文章，点击「收藏这篇文章」即可加入。
         </div>`;
       return;
     }
 
-    const yuan_results = await Promise.all(yuan_ids.map(async (yuan_id) => {
+    const yang_results = await Promise.all(yang_ids.map(async (yang_id) => {
       try {
-        const yuan_response = await fetch(`${yuan_BASE}/api/articles/${yuan_id}`);
-        const yuan_data = await yuan_response.json();
-        return yuan_data.code === 0 ? yuan_data.data : null;
-      } catch (yuan_error) {
-        console.error(`[个人中心] 文章 ${yuan_id} 加载失败：`, yuan_error);
+        const yang_response = await fetch(`${yang_BASE}/api/articles/${yang_id}`);
+        const yang_data = await yang_response.json();
+        return yang_data.code === 0 ? yang_data.data : null;
+      } catch (yang_error) {
+        console.error(`[个人中心] 文章 ${yang_id} 加载失败：`, yang_error);
         return null;
       }
     }));
 
-    const yuan_valid = yuan_results.filter(Boolean);
-    console.log('[个人中心] 收藏文章加载结果：', yuan_valid);
+    const yang_valid = yang_results.filter(Boolean);
+    console.log('[个人中心] 收藏文章加载结果：', yang_valid);
 
-    if (!yuan_valid.length) {
-      yuan_el('favoriteGrid').innerHTML = `
-        <div class="yuan_empty-state"><strong>收藏的文章已不存在</strong>可能已被删除，可以清空收藏后重新添加。</div>`;
+    if (!yang_valid.length) {
+      yang_el('favoriteGrid').innerHTML = `
+        <div class="yang_empty-state"><strong>收藏的文章已不存在</strong>可能已被删除，可以清空收藏后重新添加。</div>`;
       return;
     }
 
-    yuan_el('favoriteGrid').innerHTML = yuan_valid.map((yuan_item) => `
-      <article class="yuan_article-card yuan_profile-favcard">
-        <a class="yuan_article-cover" href="detail.html?id=${yuan_item.yuan_id}">
-          <img src="${yuan_escape(yuan_item.yuan_cover_image)}" alt="${yuan_escape(yuan_item.yuan_title)}" loading="lazy">
-          <span class="yuan_article-tag">${yuan_escape(yuan_item.yuan_category_name)}</span>
+    yang_el('favoriteGrid').innerHTML = yang_valid.map((yang_item) => `
+      <article class="yang_article-card yang_profile-favcard">
+        <a class="yang_article-cover" href="detail.html?id=${yang_item.yang_id}">
+          <img src="${yang_escape(yang_item.yang_cover_image)}" alt="${yang_escape(yang_item.yang_title)}" loading="lazy">
+          <span class="yang_article-tag">${yang_escape(yang_item.yang_category_name)}</span>
         </a>
-        <div class="yuan_article-body">
-          <h3><a href="detail.html?id=${yuan_item.yuan_id}">${yuan_escape(yuan_item.yuan_title)}</a></h3>
-          <p>${yuan_escape(yuan_item.yuan_summary)}</p>
-          <div class="yuan_profile-favfoot">
-            <span>${yuan_date(yuan_item.yuan_published_at)}</span>
-            <button type="button" class="yuan_chip" data-unfav="${yuan_item.yuan_id}">取消收藏</button>
+        <div class="yang_article-body">
+          <h3><a href="detail.html?id=${yang_item.yang_id}">${yang_escape(yang_item.yang_title)}</a></h3>
+          <p>${yang_escape(yang_item.yang_summary)}</p>
+          <div class="yang_profile-favfoot">
+            <span>${yang_date(yang_item.yang_published_at)}</span>
+            <button type="button" class="yang_chip" data-unfav="${yang_item.yang_id}">取消收藏</button>
           </div>
         </div>
       </article>`).join('');
 
-    yuan_el('favoriteGrid').querySelectorAll('[data-unfav]').forEach((yuan_btn) => {
-      yuan_btn.addEventListener('click', function () {
-        const yuan_removeId = Number(yuan_btn.dataset.unfav);
-        yuan_writeFavorites(yuan_readFavorites().filter((yuan_id) => yuan_id !== yuan_removeId));
-        yuan_loadFavorites();
+    yang_el('favoriteGrid').querySelectorAll('[data-unfav]').forEach((yang_btn) => {
+      yang_btn.addEventListener('click', function () {
+        const yang_removeId = Number(yang_btn.dataset.unfav);
+        yang_writeFavorites(yang_readFavorites().filter((yang_id) => yang_id !== yang_removeId));
+        yang_loadFavorites();
       });
     });
   }
 
-  yuan_el('profileClearFav').addEventListener('click', function () {
-    if (!yuan_readFavorites().length) return;
-    yuan_writeFavorites([]);
-    yuan_loadFavorites();
+  yang_el('profileClearFav').addEventListener('click', function () {
+    if (!yang_readFavorites().length) return;
+    yang_writeFavorites([]);
+    yang_loadFavorites();
   });
 
-  function yuan_logout() {
-    localStorage.removeItem(yuan_TOKEN_KEY);
-    localStorage.removeItem(yuan_USER_KEY);
+  function yang_logout() {
+    localStorage.removeItem(yang_TOKEN_KEY);
+    localStorage.removeItem(yang_USER_KEY);
     window.location.href = 'index.html';
   }
 
-  yuan_el('profileLogout').addEventListener('click', yuan_logout);
-  yuan_el('settingsLogout').addEventListener('click', yuan_logout);
+  yang_el('profileLogout').addEventListener('click', yang_logout);
+  yang_el('settingsLogout').addEventListener('click', yang_logout);
 
-  document.querySelectorAll('.yuan_profile-tab').forEach((yuan_tab) => {
-    yuan_tab.addEventListener('click', function () {
-      document.querySelectorAll('.yuan_profile-tab').forEach((yuan_item) => {
-        yuan_item.classList.toggle('is-active', yuan_item === yuan_tab);
+  document.querySelectorAll('.yang_profile-tab').forEach((yang_tab) => {
+    yang_tab.addEventListener('click', function () {
+      document.querySelectorAll('.yang_profile-tab').forEach((yang_item) => {
+        yang_item.classList.toggle('is-active', yang_item === yang_tab);
       });
-      const yuan_panel = yuan_tab.dataset.panel;
-      yuan_el('panelFavorites').hidden = yuan_panel !== 'favorites';
-      yuan_el('panelSettings').hidden = yuan_panel !== 'settings';
+      const yang_panel = yang_tab.dataset.panel;
+      yang_el('panelFavorites').hidden = yang_panel !== 'favorites';
+      yang_el('panelSettings').hidden = yang_panel !== 'settings';
     });
   });
 
-  (async function yuan_init() {
+  (async function yang_init() {
     try {
-      await yuan_loadUser();
-      await yuan_loadFavorites();
-    } catch (yuan_error) {
-      console.error('[个人中心] 初始化失败：', yuan_error);
+      await yang_loadUser();
+      await yang_loadFavorites();
+    } catch (yang_error) {
+      console.error('[个人中心] 初始化失败：', yang_error);
     }
   })();
 })();

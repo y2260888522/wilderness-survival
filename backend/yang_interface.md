@@ -1,4 +1,4 @@
-# 接口文档（yuan_interface.md）
+# 接口文档（yang_interface.md）
 
 > 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
 
@@ -42,13 +42,13 @@
   "code": 0,
   "msg": "success",
   "data": {
-    "yuan_categories": 8,
-    "yuan_articles": 10,
-    "yuan_skills": 8,
-    "yuan_gear": 8,
-    "yuan_quiz": 10,
-    "yuan_tips": 8,
-    "yuan_readers": 12110
+    "yang_categories": 8,
+    "yang_articles": 10,
+    "yang_skills": 8,
+    "yang_gear": 8,
+    "yang_quiz": 10,
+    "yang_tips": 8,
+    "yang_readers": 12110
   }
 }
 ```
@@ -69,7 +69,7 @@
   "code": 0,
   "msg": "success",
   "data": [
-    { "yuan_id": 1, "yuan_name": "水源获取", "yuan_slug": "water", "yuan_icon": "water", "yuan_description": "寻找、收集与净化野外饮用水……" }
+    { "yang_id": 1, "yang_name": "水源获取", "yang_slug": "water", "yang_icon": "water", "yang_description": "寻找、收集与净化野外饮用水……" }
   ]
 }
 ```
@@ -98,16 +98,16 @@ GET /api/articles?page=1&pageSize=6&categoryId=1&keyword=水&featured=1
   "data": {
     "list": [
       {
-        "yuan_id": 1,
-        "yuan_title": "野外如何找到安全饮用水：从寻源到消毒",
-        "yuan_summary": "缺水比饥饿更快致命……",
-        "yuan_cover_image": "https://example.com/cover.jpg",
-        "yuan_author": "林野",
-        "yuan_read_count": 2180,
-        "yuan_is_featured": 1,
-        "yuan_published_at": "2026-10-08T01:30:00.000Z",
-        "yuan_category_name": "水源获取",
-        "yuan_category_slug": "water"
+        "yang_id": 1,
+        "yang_title": "野外如何找到安全饮用水：从寻源到消毒",
+        "yang_summary": "缺水比饥饿更快致命……",
+        "yang_cover_image": "https://example.com/cover.jpg",
+        "yang_author": "林野",
+        "yang_read_count": 2180,
+        "yang_is_featured": 1,
+        "yang_published_at": "2026-10-08T01:30:00.000Z",
+        "yang_category_name": "水源获取",
+        "yang_category_slug": "water"
       }
     ],
     "total": 10,
@@ -133,16 +133,16 @@ GET /api/articles?page=1&pageSize=6&categoryId=1&keyword=水&featured=1
   "code": 0,
   "msg": "success",
   "data": {
-    "yuan_id": 1,
-    "yuan_title": "野外如何找到安全饮用水：从寻源到消毒",
-    "yuan_content": "<p>在荒野中……</p>",
-    "yuan_author": "林野",
-    "yuan_read_count": 2181,
-    "yuan_published_at": "2026-10-08T01:30:00.000Z",
-    "yuan_category_name": "水源获取",
-    "yuan_category_slug": "water",
-    "yuan_related": [
-      { "yuan_id": 9, "yuan_title": "失温与中暑的现场急救：先降温还是先复温", "yuan_summary": "……", "yuan_cover_image": "https://example.com/cover.jpg", "yuan_read_count": 690, "yuan_published_at": "2026-10-24T07:20:00.000Z" }
+    "yang_id": 1,
+    "yang_title": "野外如何找到安全饮用水：从寻源到消毒",
+    "yang_content": "<p>在荒野中……</p>",
+    "yang_author": "林野",
+    "yang_read_count": 2181,
+    "yang_published_at": "2026-10-08T01:30:00.000Z",
+    "yang_category_name": "水源获取",
+    "yang_category_slug": "water",
+    "yang_related": [
+      { "yang_id": 9, "yang_title": "失温与中暑的现场急救：先降温还是先复温", "yang_summary": "……", "yang_cover_image": "https://example.com/cover.jpg", "yang_read_count": 690, "yang_published_at": "2026-10-24T07:20:00.000Z" }
     ]
   }
 }
@@ -177,16 +177,16 @@ GET /api/skills?difficulty=高阶
   "msg": "success",
   "data": [
     {
-      "yuan_id": 1,
-      "yuan_name": "弓钻取火",
-      "yuan_difficulty": "高阶",
-      "yuan_environment": "干燥林地，避风处",
-      "yuan_duration": "40 至 60 分钟",
-      "yuan_steps": "1. 准备干燥的引火绒……\n2. 用有弹性的硬木做弓……",
-      "yuan_caution": "摩擦会大量耗水耗力……",
-      "yuan_category_name": "野外取火",
-      "yuan_category_slug": "fire",
-      "yuan_category_icon": "fire"
+      "yang_id": 1,
+      "yang_name": "弓钻取火",
+      "yang_difficulty": "高阶",
+      "yang_environment": "干燥林地，避风处",
+      "yang_duration": "40 至 60 分钟",
+      "yang_steps": "1. 准备干燥的引火绒……\n2. 用有弹性的硬木做弓……",
+      "yang_caution": "摩擦会大量耗水耗力……",
+      "yang_category_name": "野外取火",
+      "yang_category_slug": "fire",
+      "yang_category_icon": "fire"
     }
   ]
 }
@@ -210,14 +210,14 @@ GET /api/skills?difficulty=高阶
   "data": {
     "list": [
       {
-        "yuan_id": 1,
-        "yuan_name": "求生直刀",
-        "yuan_category": "刀具",
-        "yuan_purpose": "切割绳索、劈柴、削制引火物，是全场景基础工具",
-        "yuan_weight": "280g",
-        "yuan_price": "398.00",
-        "yuan_rating": "4.8",
-        "yuan_image": "https://example.com/knife.jpg"
+        "yang_id": 1,
+        "yang_name": "求生直刀",
+        "yang_category": "刀具",
+        "yang_purpose": "切割绳索、劈柴、削制引火物，是全场景基础工具",
+        "yang_weight": "280g",
+        "yang_price": "398.00",
+        "yang_rating": "4.8",
+        "yang_image": "https://example.com/knife.jpg"
       }
     ],
     "categories": ["刀具", "火源", "饮水", "医疗", "保暖", "照明", "求救", "食物"]
@@ -243,15 +243,15 @@ GET /api/skills?difficulty=高阶
   "data": {
     "list": [
       {
-        "yuan_id": 1,
-        "yuan_category": "水源获取",
-        "yuan_question": "野外取到清澈的溪水后，最可靠的消毒方式是？",
-        "yuan_option_a": "直接饮用",
-        "yuan_option_b": "静置沉淀两小时",
-        "yuan_option_c": "煮沸一分钟以上",
-        "yuan_option_d": "用布过滤",
-        "yuan_answer": "C",
-        "yuan_explanation": "煮沸能杀灭绝大多数细菌、病毒与寄生虫……"
+        "yang_id": 1,
+        "yang_category": "水源获取",
+        "yang_question": "野外取到清澈的溪水后，最可靠的消毒方式是？",
+        "yang_option_a": "直接饮用",
+        "yang_option_b": "静置沉淀两小时",
+        "yang_option_c": "煮沸一分钟以上",
+        "yang_option_d": "用布过滤",
+        "yang_answer": "C",
+        "yang_explanation": "煮沸能杀灭绝大多数细菌、病毒与寄生虫……"
       }
     ],
     "categories": ["水源获取", "野外取火", "庇护所搭建", "方向辨识", "野外急救", "食物获取", "天气判断", "求救信号"]
@@ -276,11 +276,11 @@ GET /api/skills?difficulty=高阶
   "msg": "success",
   "data": [
     {
-      "yuan_id": 1,
-      "yuan_title": "三三制原则",
-      "yuan_content": "迷路后先停下，保证三小时内的保暖、饮水与庇护，再决定下一步行动。",
-      "yuan_scene": "迷路",
-      "yuan_level": "必知"
+      "yang_id": 1,
+      "yang_title": "三三制原则",
+      "yang_content": "迷路后先停下，保证三小时内的保暖、饮水与庇护，再决定下一步行动。",
+      "yang_scene": "迷路",
+      "yang_level": "必知"
     }
   ]
 }
@@ -322,12 +322,12 @@ Content-Type: application/json
   "code": 0,
   "msg": "数据库连接成功",
   "data": {
-    "yuan_user": "root",
-    "yuan_host": "127.0.0.1",
-    "yuan_database": "wilderness_survival",
-    "yuan_version": "8.0.46",
-    "yuan_table_count": 6,
-    "yuan_tables": ["yuan_articles", "yuan_categories", "yuan_gear", "yuan_quiz_questions", "yuan_skills", "yuan_tips"]
+    "yang_user": "root",
+    "yang_host": "127.0.0.1",
+    "yang_database": "wilderness_survival",
+    "yang_version": "8.0.46",
+    "yang_table_count": 6,
+    "yang_tables": ["yang_articles", "yang_categories", "yang_gear", "yang_quiz_questions", "yang_skills", "yang_tips"]
   }
 }
 ```
@@ -384,9 +384,9 @@ Content-Type: application/json
   "code": 0,
   "msg": "success",
   "data": {
-    "yuan_model": "deepseek-ai/DeepSeek-V4-Flash",
-    "yuan_reply": "你好呀！很高兴认识你！我是你的智能助手……",
-    "yuan_usage": {
+    "yang_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "yang_reply": "你好呀！很高兴认识你！我是你的智能助手……",
+    "yang_usage": {
       "prompt_tokens": 13,
       "completion_tokens": 91,
       "total_tokens": 104
@@ -426,15 +426,15 @@ Content-Type: application/json
   "data": {
     "list": [
       {
-        "yuan_id": 1,
-        "yuan_name": "荒野求生核心知识手册.docx",
-        "yuan_file_type": "docx",
-        "yuan_size": 3587,
-        "yuan_char_count": 1308,
-        "yuan_chunk_count": 3,
-        "yuan_status": "parsed",
-        "yuan_parser": "word-extractor",
-        "yuan_created_at": "2026-11-12T09:30:00.000Z"
+        "yang_id": 1,
+        "yang_name": "荒野求生核心知识手册.docx",
+        "yang_file_type": "docx",
+        "yang_size": 3587,
+        "yang_char_count": 1308,
+        "yang_chunk_count": 3,
+        "yang_status": "parsed",
+        "yang_parser": "word-extractor",
+        "yang_created_at": "2026-11-12T09:30:00.000Z"
       }
     ],
     "total": 1
@@ -464,14 +464,14 @@ curl -X POST -F "file=@knowledge_base/荒野求生核心知识手册.docx" http:
   "code": 0,
   "msg": "上传并解析成功",
   "data": {
-    "yuan_id": 1,
-    "yuan_name": "荒野求生核心知识手册.docx",
-    "yuan_file_type": "docx",
-    "yuan_size": 3587,
-    "yuan_char_count": 1308,
-    "yuan_chunk_count": 3,
-    "yuan_embedded_count": 3,
-    "yuan_parser": "word-extractor"
+    "yang_id": 1,
+    "yang_name": "荒野求生核心知识手册.docx",
+    "yang_file_type": "docx",
+    "yang_size": 3587,
+    "yang_char_count": 1308,
+    "yang_chunk_count": 3,
+    "yang_embedded_count": 3,
+    "yang_parser": "word-extractor"
   }
 }
 ```
@@ -499,7 +499,7 @@ curl -X POST -F "file=@knowledge_base/荒野求生核心知识手册.docx" http:
 响应示例：
 
 ```json
-{ "code": 0, "msg": "文件已删除", "data": { "yuan_id": 2, "yuan_name": "野外急救与求救手册.docx" } }
+{ "code": 0, "msg": "文件已删除", "data": { "yang_id": 2, "yang_name": "野外急救与求救手册.docx" } }
 ```
 
 失败响应示例：
@@ -534,8 +534,8 @@ Content-Type: application/json
   "code": 0,
   "msg": "success",
   "data": {
-    "yuan_answer": "根据知识库资料…… [资料1]",
-    "yuan_sources": [
+    "yang_answer": "根据知识库资料…… [资料1]",
+    "yang_sources": [
       {
         "index": 1,
         "file_id": 1,
@@ -545,9 +545,9 @@ Content-Type: application/json
         "content": "……"
       }
     ],
-    "yuan_mode": "embedding",
-    "yuan_model": "deepseek-ai/DeepSeek-V4-Flash",
-    "yuan_usage": { "prompt_tokens": 1793, "completion_tokens": 260, "total_tokens": 2053 }
+    "yang_mode": "embedding",
+    "yang_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "yang_usage": { "prompt_tokens": 1793, "completion_tokens": 260, "total_tokens": 2053 }
   }
 }
 ```
@@ -560,7 +560,7 @@ Content-Type: application/json
 { "code": 502, "msg": "知识库问答失败：……", "data": null }
 ```
 
-说明：`yuan_mode` 为 `embedding` 表示向量检索，`keyword` 表示降级的关键词检索；服务端会打印检索命中片段、发送给大模型的完整提示词与模型返回内容。
+说明：`yang_mode` 为 `embedding` 表示向量检索，`keyword` 表示降级的关键词检索；服务端会打印检索命中片段、发送给大模型的完整提示词与模型返回内容。
 ---
 
 ## 2026-11-16 新增：商业评论情感分类接口
@@ -587,11 +587,11 @@ curl -X POST -F "file=@review_data/商业评论数据1-智能手表.xlsx" http:/
   "code": 0,
   "msg": "评论分析完成",
   "data": {
-    "yuan_file_name": "商业评论数据1-智能手表.xlsx",
-    "yuan_sheet_name": "评论数据",
-    "yuan_total": 20,
-    "yuan_counts": { "好评": 8, "中评": 6, "差评": 6 },
-    "yuan_results": [
+    "yang_file_name": "商业评论数据1-智能手表.xlsx",
+    "yang_sheet_name": "评论数据",
+    "yang_total": 20,
+    "yang_counts": { "好评": 8, "中评": 6, "差评": 6 },
+    "yang_results": [
       {
         "index": 1,
         "content": "手表外观很有质感，续航能撑五天，运动记录也准，非常满意。",
@@ -599,11 +599,11 @@ curl -X POST -F "file=@review_data/商业评论数据1-智能手表.xlsx" http:/
         "reason": "认可外观、续航和运动记录"
       }
     ],
-    "yuan_highlights": [
+    "yang_highlights": [
       { "index": 1, "tag": "好评", "content": "……", "reason": "……" }
     ],
-    "yuan_model": "deepseek-ai/DeepSeek-V4-Flash",
-    "yuan_usage": { "prompt_tokens": 1234, "completion_tokens": 560, "total_tokens": 1794 }
+    "yang_model": "deepseek-ai/DeepSeek-V4-Flash",
+    "yang_usage": { "prompt_tokens": 1234, "completion_tokens": 560, "total_tokens": 1794 }
   }
 }
 ```
@@ -648,14 +648,14 @@ curl -X POST -F "image=@photo.png" http://localhost:8325/api/vision/analyze
   "code": 0,
   "msg": "图像识别完成",
   "data": {
-    "yuan_file_name": "photo.png",
-    "yuan_scene": "山地户外露营场景",
-    "yuan_tags": ["帐篷", "山", "太阳"],
-    "yuan_risks": ["高温中暑", "紫外线伤害"],
-    "yuan_advice": "注意防晒，携带充足饮水，避免正午长时间暴露在阳光下。",
-    "yuan_reply": "{\"scene\":\"……\"}",
-    "yuan_model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
-    "yuan_usage": { "total_tokens": 320 }
+    "yang_file_name": "photo.png",
+    "yang_scene": "山地户外露营场景",
+    "yang_tags": ["帐篷", "山", "太阳"],
+    "yang_risks": ["高温中暑", "紫外线伤害"],
+    "yang_advice": "注意防晒，携带充足饮水，避免正午长时间暴露在阳光下。",
+    "yang_reply": "{\"scene\":\"……\"}",
+    "yang_model": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+    "yang_usage": { "total_tokens": 320 }
   }
 }
 ```
@@ -692,11 +692,11 @@ curl -X POST -F "audio=@speech.wav" http://localhost:8325/api/audio/transcribe
   "code": 0,
   "msg": "语音识别完成",
   "data": {
-    "yuan_file_name": "speech.wav",
-    "yuan_text": "今天天气很好，我们准备去山里徒步，请记得带上饮用水和急救包。",
-    "yuan_language": "Chinese",
-    "yuan_seconds": 8,
-    "yuan_model": "FunAudioLLM/SenseVoiceSmall"
+    "yang_file_name": "speech.wav",
+    "yang_text": "今天天气很好，我们准备去山里徒步，请记得带上饮用水和急救包。",
+    "yang_language": "Chinese",
+    "yang_seconds": 8,
+    "yang_model": "FunAudioLLM/SenseVoiceSmall"
   }
 }
 ```
@@ -740,7 +740,7 @@ Content-Type: application/json
   "msg": "注册成功",
   "data": {
     "token": "eyJpZCI6MTA...（HMAC-SHA256 签名，7 天有效）",
-    "user": { "yuan_id": 10, "yuan_username": "testuser_02", "yuan_nickname": "浏览器测试", "yuan_role": "user", "yuan_created_at": "2026-11-19T08:00:00.000Z" }
+    "user": { "yang_id": 10, "yang_username": "testuser_02", "yang_nickname": "浏览器测试", "yang_role": "user", "yang_created_at": "2026-11-19T08:00:00.000Z" }
   }
 }
 ```
@@ -754,7 +754,7 @@ Content-Type: application/json
 { "code": 409, "msg": "该用户名已被注册", "data": null }
 ```
 
-说明：密码使用 `bcryptjs` 以 cost=10 生成哈希后写入 `yuan_users.yuan_password`，数据库中不保存明文。
+说明：密码使用 `bcryptjs` 以 cost=10 生成哈希后写入 `yang_users.yang_password`，数据库中不保存明文。
 
 ### 20. 用户登录
 
@@ -779,7 +779,7 @@ Content-Type: application/json
   "msg": "登录成功",
   "data": {
     "token": "eyJpZCI6MS...",
-    "user": { "yuan_id": 1, "yuan_username": "admin", "yuan_nickname": "管理员", "yuan_role": "admin", "yuan_created_at": "2026-11-19T07:44:54.000Z" }
+    "user": { "yang_id": 1, "yang_username": "admin", "yang_nickname": "管理员", "yang_role": "admin", "yang_created_at": "2026-11-19T07:44:54.000Z" }
   }
 }
 ```
@@ -803,7 +803,7 @@ Content-Type: application/json
 成功响应示例：
 
 ```json
-{ "code": 0, "msg": "success", "data": { "user": { "yuan_id": 1, "yuan_username": "admin", "yuan_nickname": "管理员", "yuan_role": "admin" } } }
+{ "code": 0, "msg": "success", "data": { "user": { "yang_id": 1, "yang_username": "admin", "yang_nickname": "管理员", "yang_role": "admin" } } }
 ```
 
 未登录响应示例：
@@ -812,12 +812,12 @@ Content-Type: application/json
 { "code": 401, "msg": "未登录或登录已过期，请先登录", "data": null }
 ```
 
-说明：token 由 `backend/utils/token.js` 使用 Node 内置 crypto 的 HMAC-SHA256 生成（`JWT_SECRET` 存于 `backend/.env`），有效期 7 天；`backend/middlewares/auth.js` 的 `yuan_requireAuth` 负责校验，后续后台管理接口全部挂载该中间件。
+说明：token 由 `backend/utils/token.js` 使用 Node 内置 crypto 的 HMAC-SHA256 生成（`JWT_SECRET` 存于 `backend/.env`），有效期 7 天；`backend/middlewares/auth.js` 的 `yang_requireAuth` 负责校验，后续后台管理接口全部挂载该中间件。
 ---
 
 ## 后台管理接口（2026-12-08 新增）
 
-> 全部接口均挂载 `yuan_requireAuth` 中间件，未登录或 token 失效统一返回 `{ "code": 401, "msg": "未登录或登录已过期，请先登录", "data": null }`。管理实体为文章、技能、用户三个。
+> 全部接口均挂载 `yang_requireAuth` 中间件，未登录或 token 失效统一返回 `{ "code": 401, "msg": "未登录或登录已过期，请先登录", "data": null }`。管理实体为文章、技能、用户三个。
 
 ### 1. 仪表盘统计
 
@@ -835,10 +835,10 @@ Content-Type: application/json
   "code": 0,
   "msg": "success",
   "data": {
-    "totals": { "yuan_articles": 10, "yuan_skills": 8, "yuan_users": 12, "yuan_categories": 8, "yuan_gear": 8, "yuan_reads": 12110 },
-    "categories": [{ "yuan_name": "庇护所搭建", "yuan_count": 2 }],
-    "difficulties": [{ "yuan_name": "进阶", "yuan_count": 4 }],
-    "topArticles": [{ "yuan_title": "野外如何找到安全饮用水：从寻源到消毒", "yuan_read_count": 2180 }]
+    "totals": { "yang_articles": 10, "yang_skills": 8, "yang_users": 12, "yang_categories": 8, "yang_gear": 8, "yang_reads": 12110 },
+    "categories": [{ "yang_name": "庇护所搭建", "yang_count": 2 }],
+    "difficulties": [{ "yang_name": "进阶", "yang_count": 4 }],
+    "topArticles": [{ "yang_title": "野外如何找到安全饮用水：从寻源到消毒", "yang_read_count": 2180 }]
   }
 }
 ```
@@ -853,7 +853,7 @@ Content-Type: application/json
 | 修改时间 | 2026-12-08 |
 
 ```json
-{ "code": 0, "msg": "success", "data": { "list": [{ "yuan_id": 1, "yuan_name": "水源获取" }] } }
+{ "code": 0, "msg": "success", "data": { "list": [{ "yang_id": 1, "yang_name": "水源获取" }] } }
 ```
 
 ### 3. 文章管理
@@ -890,7 +890,7 @@ Content-Type: application/json
   "code": 0,
   "msg": "success",
   "data": {
-    "list": [{ "yuan_id": 10, "yuan_category_id": 3, "yuan_title": "营地选址的六个原则", "yuan_category_name": "庇护所搭建", "yuan_author": "陈岩", "yuan_read_count": 640, "yuan_is_featured": 0, "yuan_published_at": "2026-10-26T00:40:00.000Z" }],
+    "list": [{ "yang_id": 10, "yang_category_id": 3, "yang_title": "营地选址的六个原则", "yang_category_name": "庇护所搭建", "yang_author": "陈岩", "yang_read_count": 640, "yang_is_featured": 0, "yang_published_at": "2026-10-26T00:40:00.000Z" }],
     "total": 10,
     "page": 1,
     "pageSize": 8
@@ -952,7 +952,7 @@ Content-Type: application/json
 { "nickname": "杨长鉷", "role": "admin", "password": "" }
 ```
 
-说明：密码使用 bcrypt 加密后入库；`yuan_role` 仅允许 `admin`、`user`；删除当前登录账号返回 `{ "code": 400, "msg": "不能删除当前登录的账号", "data": null }`。
+说明：密码使用 bcrypt 加密后入库；`yang_role` 仅允许 `admin`、`user`；删除当前登录账号返回 `{ "code": 400, "msg": "不能删除当前登录的账号", "data": null }`。
 
 ### 6. 实测记录（2026-12-08）
 

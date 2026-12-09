@@ -1,326 +1,326 @@
 /* 姓名：杨长鉷 | 学号：24001010228 | 时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash */
 /* 后台管理数据访问：文章、技能、用户三个实体的增删改查与仪表盘统计 */
-const yuan_pool = require('../config/db');
+const yang_pool = require('../config/db');
 
 /* ---------------- 分类 ---------------- */
-async function yuan_listCategories() {
-  const [yuan_rows] = await yuan_pool.query(
-    'SELECT yuan_id, yuan_name FROM yuan_categories ORDER BY yuan_sort_order ASC, yuan_id ASC'
+async function yang_listCategories() {
+  const [yang_rows] = await yang_pool.query(
+    'SELECT yang_id, yang_name FROM yang_categories ORDER BY yang_sort_order ASC, yang_id ASC'
   );
-  return yuan_rows;
+  return yang_rows;
 }
 
 /* ---------------- 文章 ---------------- */
-async function yuan_listArticles(yuan_query) {
-  const yuan_conditions = [];
-  const yuan_params = [];
+async function yang_listArticles(yang_query) {
+  const yang_conditions = [];
+  const yang_params = [];
 
-  if (yuan_query.keyword) {
-    yuan_conditions.push('(a.yuan_title LIKE ? OR a.yuan_summary LIKE ?)');
-    yuan_params.push(`%${yuan_query.keyword}%`, `%${yuan_query.keyword}%`);
+  if (yang_query.keyword) {
+    yang_conditions.push('(a.yang_title LIKE ? OR a.yang_summary LIKE ?)');
+    yang_params.push(`%${yang_query.keyword}%`, `%${yang_query.keyword}%`);
   }
-  if (yuan_query.categoryId) {
-    yuan_conditions.push('a.yuan_category_id = ?');
-    yuan_params.push(yuan_query.categoryId);
+  if (yang_query.categoryId) {
+    yang_conditions.push('a.yang_category_id = ?');
+    yang_params.push(yang_query.categoryId);
   }
 
-  const yuan_where = yuan_conditions.length ? `WHERE ${yuan_conditions.join(' AND ')}` : '';
-  const yuan_offset = (yuan_query.page - 1) * yuan_query.pageSize;
+  const yang_where = yang_conditions.length ? `WHERE ${yang_conditions.join(' AND ')}` : '';
+  const yang_offset = (yang_query.page - 1) * yang_query.pageSize;
 
-  const [yuan_rows] = await yuan_pool.query(
-    `SELECT a.yuan_id, a.yuan_category_id, a.yuan_title, a.yuan_summary, a.yuan_author,
-            a.yuan_read_count, a.yuan_is_featured, a.yuan_published_at,
-            c.yuan_name AS yuan_category_name
-       FROM yuan_articles a
-       JOIN yuan_categories c ON c.yuan_id = a.yuan_category_id
-       ${yuan_where}
-       ORDER BY a.yuan_id DESC
+  const [yang_rows] = await yang_pool.query(
+    `SELECT a.yang_id, a.yang_category_id, a.yang_title, a.yang_summary, a.yang_author,
+            a.yang_read_count, a.yang_is_featured, a.yang_published_at,
+            c.yang_name AS yang_category_name
+       FROM yang_articles a
+       JOIN yang_categories c ON c.yang_id = a.yang_category_id
+       ${yang_where}
+       ORDER BY a.yang_id DESC
        LIMIT ? OFFSET ?`,
-    [...yuan_params, yuan_query.pageSize, yuan_offset]
+    [...yang_params, yang_query.pageSize, yang_offset]
   );
 
-  const [yuan_countRows] = await yuan_pool.query(
-    `SELECT COUNT(*) AS yuan_total FROM yuan_articles a ${yuan_where}`,
-    yuan_params
+  const [yang_countRows] = await yang_pool.query(
+    `SELECT COUNT(*) AS yang_total FROM yang_articles a ${yang_where}`,
+    yang_params
   );
 
-  return { list: yuan_rows, total: yuan_countRows[0].yuan_total };
+  return { list: yang_rows, total: yang_countRows[0].yang_total };
 }
 
-async function yuan_findArticle(yuan_id) {
-  const [yuan_rows] = await yuan_pool.query('SELECT * FROM yuan_articles WHERE yuan_id = ?', [yuan_id]);
-  return yuan_rows[0] || null;
+async function yang_findArticle(yang_id) {
+  const [yang_rows] = await yang_pool.query('SELECT * FROM yang_articles WHERE yang_id = ?', [yang_id]);
+  return yang_rows[0] || null;
 }
 
-async function yuan_createArticle(yuan_data) {
-  const [yuan_result] = await yuan_pool.query(
-    `INSERT INTO yuan_articles
-       (yuan_category_id, yuan_title, yuan_summary, yuan_content, yuan_cover_image,
-        yuan_author, yuan_read_count, yuan_is_featured, yuan_published_at)
+async function yang_createArticle(yang_data) {
+  const [yang_result] = await yang_pool.query(
+    `INSERT INTO yang_articles
+       (yang_category_id, yang_title, yang_summary, yang_content, yang_cover_image,
+        yang_author, yang_read_count, yang_is_featured, yang_published_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
-      yuan_data.categoryId,
-      yuan_data.title,
-      yuan_data.summary,
-      yuan_data.content,
-      yuan_data.coverImage,
-      yuan_data.author,
-      yuan_data.readCount,
-      yuan_data.isFeatured ? 1 : 0,
-      yuan_data.publishedAt
+      yang_data.categoryId,
+      yang_data.title,
+      yang_data.summary,
+      yang_data.content,
+      yang_data.coverImage,
+      yang_data.author,
+      yang_data.readCount,
+      yang_data.isFeatured ? 1 : 0,
+      yang_data.publishedAt
     ]
   );
-  return yuan_result.insertId;
+  return yang_result.insertId;
 }
 
-async function yuan_updateArticle(yuan_id, yuan_data) {
-  const [yuan_result] = await yuan_pool.query(
-    `UPDATE yuan_articles SET
-       yuan_category_id = ?, yuan_title = ?, yuan_summary = ?, yuan_content = ?,
-       yuan_cover_image = ?, yuan_author = ?, yuan_read_count = ?,
-       yuan_is_featured = ?, yuan_published_at = ?
-     WHERE yuan_id = ?`,
+async function yang_updateArticle(yang_id, yang_data) {
+  const [yang_result] = await yang_pool.query(
+    `UPDATE yang_articles SET
+       yang_category_id = ?, yang_title = ?, yang_summary = ?, yang_content = ?,
+       yang_cover_image = ?, yang_author = ?, yang_read_count = ?,
+       yang_is_featured = ?, yang_published_at = ?
+     WHERE yang_id = ?`,
     [
-      yuan_data.categoryId,
-      yuan_data.title,
-      yuan_data.summary,
-      yuan_data.content,
-      yuan_data.coverImage,
-      yuan_data.author,
-      yuan_data.readCount,
-      yuan_data.isFeatured ? 1 : 0,
-      yuan_data.publishedAt,
-      yuan_id
+      yang_data.categoryId,
+      yang_data.title,
+      yang_data.summary,
+      yang_data.content,
+      yang_data.coverImage,
+      yang_data.author,
+      yang_data.readCount,
+      yang_data.isFeatured ? 1 : 0,
+      yang_data.publishedAt,
+      yang_id
     ]
   );
-  return yuan_result.affectedRows;
+  return yang_result.affectedRows;
 }
 
-async function yuan_deleteArticle(yuan_id) {
-  const [yuan_result] = await yuan_pool.query('DELETE FROM yuan_articles WHERE yuan_id = ?', [yuan_id]);
-  return yuan_result.affectedRows;
+async function yang_deleteArticle(yang_id) {
+  const [yang_result] = await yang_pool.query('DELETE FROM yang_articles WHERE yang_id = ?', [yang_id]);
+  return yang_result.affectedRows;
 }
 
 /* ---------------- 技能 ---------------- */
-async function yuan_listSkills(yuan_query) {
-  const yuan_conditions = [];
-  const yuan_params = [];
+async function yang_listSkills(yang_query) {
+  const yang_conditions = [];
+  const yang_params = [];
 
-  if (yuan_query.keyword) {
-    yuan_conditions.push('(s.yuan_name LIKE ? OR s.yuan_environment LIKE ?)');
-    yuan_params.push(`%${yuan_query.keyword}%`, `%${yuan_query.keyword}%`);
+  if (yang_query.keyword) {
+    yang_conditions.push('(s.yang_name LIKE ? OR s.yang_environment LIKE ?)');
+    yang_params.push(`%${yang_query.keyword}%`, `%${yang_query.keyword}%`);
   }
-  if (yuan_query.difficulty) {
-    yuan_conditions.push('s.yuan_difficulty = ?');
-    yuan_params.push(yuan_query.difficulty);
+  if (yang_query.difficulty) {
+    yang_conditions.push('s.yang_difficulty = ?');
+    yang_params.push(yang_query.difficulty);
   }
 
-  const yuan_where = yuan_conditions.length ? `WHERE ${yuan_conditions.join(' AND ')}` : '';
-  const yuan_offset = (yuan_query.page - 1) * yuan_query.pageSize;
+  const yang_where = yang_conditions.length ? `WHERE ${yang_conditions.join(' AND ')}` : '';
+  const yang_offset = (yang_query.page - 1) * yang_query.pageSize;
 
-  const [yuan_rows] = await yuan_pool.query(
-    `SELECT s.*, c.yuan_name AS yuan_category_name
-       FROM yuan_skills s
-       JOIN yuan_categories c ON c.yuan_id = s.yuan_category_id
-       ${yuan_where}
-       ORDER BY s.yuan_id DESC
+  const [yang_rows] = await yang_pool.query(
+    `SELECT s.*, c.yang_name AS yang_category_name
+       FROM yang_skills s
+       JOIN yang_categories c ON c.yang_id = s.yang_category_id
+       ${yang_where}
+       ORDER BY s.yang_id DESC
        LIMIT ? OFFSET ?`,
-    [...yuan_params, yuan_query.pageSize, yuan_offset]
+    [...yang_params, yang_query.pageSize, yang_offset]
   );
 
-  const [yuan_countRows] = await yuan_pool.query(
-    `SELECT COUNT(*) AS yuan_total FROM yuan_skills s ${yuan_where}`,
-    yuan_params
+  const [yang_countRows] = await yang_pool.query(
+    `SELECT COUNT(*) AS yang_total FROM yang_skills s ${yang_where}`,
+    yang_params
   );
 
-  return { list: yuan_rows, total: yuan_countRows[0].yuan_total };
+  return { list: yang_rows, total: yang_countRows[0].yang_total };
 }
 
-async function yuan_findSkill(yuan_id) {
-  const [yuan_rows] = await yuan_pool.query('SELECT * FROM yuan_skills WHERE yuan_id = ?', [yuan_id]);
-  return yuan_rows[0] || null;
+async function yang_findSkill(yang_id) {
+  const [yang_rows] = await yang_pool.query('SELECT * FROM yang_skills WHERE yang_id = ?', [yang_id]);
+  return yang_rows[0] || null;
 }
 
-async function yuan_createSkill(yuan_data) {
-  const [yuan_result] = await yuan_pool.query(
-    `INSERT INTO yuan_skills
-       (yuan_category_id, yuan_name, yuan_difficulty, yuan_environment, yuan_duration, yuan_steps, yuan_caution)
+async function yang_createSkill(yang_data) {
+  const [yang_result] = await yang_pool.query(
+    `INSERT INTO yang_skills
+       (yang_category_id, yang_name, yang_difficulty, yang_environment, yang_duration, yang_steps, yang_caution)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
     [
-      yuan_data.categoryId,
-      yuan_data.name,
-      yuan_data.difficulty,
-      yuan_data.environment,
-      yuan_data.duration,
-      yuan_data.steps,
-      yuan_data.caution
+      yang_data.categoryId,
+      yang_data.name,
+      yang_data.difficulty,
+      yang_data.environment,
+      yang_data.duration,
+      yang_data.steps,
+      yang_data.caution
     ]
   );
-  return yuan_result.insertId;
+  return yang_result.insertId;
 }
 
-async function yuan_updateSkill(yuan_id, yuan_data) {
-  const [yuan_result] = await yuan_pool.query(
-    `UPDATE yuan_skills SET
-       yuan_category_id = ?, yuan_name = ?, yuan_difficulty = ?,
-       yuan_environment = ?, yuan_duration = ?, yuan_steps = ?, yuan_caution = ?
-     WHERE yuan_id = ?`,
+async function yang_updateSkill(yang_id, yang_data) {
+  const [yang_result] = await yang_pool.query(
+    `UPDATE yang_skills SET
+       yang_category_id = ?, yang_name = ?, yang_difficulty = ?,
+       yang_environment = ?, yang_duration = ?, yang_steps = ?, yang_caution = ?
+     WHERE yang_id = ?`,
     [
-      yuan_data.categoryId,
-      yuan_data.name,
-      yuan_data.difficulty,
-      yuan_data.environment,
-      yuan_data.duration,
-      yuan_data.steps,
-      yuan_data.caution,
-      yuan_id
+      yang_data.categoryId,
+      yang_data.name,
+      yang_data.difficulty,
+      yang_data.environment,
+      yang_data.duration,
+      yang_data.steps,
+      yang_data.caution,
+      yang_id
     ]
   );
-  return yuan_result.affectedRows;
+  return yang_result.affectedRows;
 }
 
-async function yuan_deleteSkill(yuan_id) {
-  const [yuan_result] = await yuan_pool.query('DELETE FROM yuan_skills WHERE yuan_id = ?', [yuan_id]);
-  return yuan_result.affectedRows;
+async function yang_deleteSkill(yang_id) {
+  const [yang_result] = await yang_pool.query('DELETE FROM yang_skills WHERE yang_id = ?', [yang_id]);
+  return yang_result.affectedRows;
 }
 
 /* ---------------- 用户 ---------------- */
-async function yuan_listUsers(yuan_query) {
-  const yuan_conditions = [];
-  const yuan_params = [];
+async function yang_listUsers(yang_query) {
+  const yang_conditions = [];
+  const yang_params = [];
 
-  if (yuan_query.keyword) {
-    yuan_conditions.push('(yuan_username LIKE ? OR yuan_nickname LIKE ?)');
-    yuan_params.push(`%${yuan_query.keyword}%`, `%${yuan_query.keyword}%`);
+  if (yang_query.keyword) {
+    yang_conditions.push('(yang_username LIKE ? OR yang_nickname LIKE ?)');
+    yang_params.push(`%${yang_query.keyword}%`, `%${yang_query.keyword}%`);
   }
-  if (yuan_query.role) {
-    yuan_conditions.push('yuan_role = ?');
-    yuan_params.push(yuan_query.role);
+  if (yang_query.role) {
+    yang_conditions.push('yang_role = ?');
+    yang_params.push(yang_query.role);
   }
 
-  const yuan_where = yuan_conditions.length ? `WHERE ${yuan_conditions.join(' AND ')}` : '';
-  const yuan_offset = (yuan_query.page - 1) * yuan_query.pageSize;
+  const yang_where = yang_conditions.length ? `WHERE ${yang_conditions.join(' AND ')}` : '';
+  const yang_offset = (yang_query.page - 1) * yang_query.pageSize;
 
-  const [yuan_rows] = await yuan_pool.query(
-    `SELECT yuan_id, yuan_username, yuan_nickname, yuan_role, yuan_created_at
-       FROM yuan_users
-       ${yuan_where}
-       ORDER BY yuan_id DESC
+  const [yang_rows] = await yang_pool.query(
+    `SELECT yang_id, yang_username, yang_nickname, yang_role, yang_created_at
+       FROM yang_users
+       ${yang_where}
+       ORDER BY yang_id DESC
        LIMIT ? OFFSET ?`,
-    [...yuan_params, yuan_query.pageSize, yuan_offset]
+    [...yang_params, yang_query.pageSize, yang_offset]
   );
 
-  const [yuan_countRows] = await yuan_pool.query(
-    `SELECT COUNT(*) AS yuan_total FROM yuan_users ${yuan_where}`,
-    yuan_params
+  const [yang_countRows] = await yang_pool.query(
+    `SELECT COUNT(*) AS yang_total FROM yang_users ${yang_where}`,
+    yang_params
   );
 
-  return { list: yuan_rows, total: yuan_countRows[0].yuan_total };
+  return { list: yang_rows, total: yang_countRows[0].yang_total };
 }
 
-async function yuan_findUser(yuan_id) {
-  const [yuan_rows] = await yuan_pool.query(
-    'SELECT yuan_id, yuan_username, yuan_nickname, yuan_role, yuan_created_at FROM yuan_users WHERE yuan_id = ?',
-    [yuan_id]
+async function yang_findUser(yang_id) {
+  const [yang_rows] = await yang_pool.query(
+    'SELECT yang_id, yang_username, yang_nickname, yang_role, yang_created_at FROM yang_users WHERE yang_id = ?',
+    [yang_id]
   );
-  return yuan_rows[0] || null;
+  return yang_rows[0] || null;
 }
 
-async function yuan_findUserByName(yuan_username) {
-  const [yuan_rows] = await yuan_pool.query('SELECT * FROM yuan_users WHERE yuan_username = ?', [yuan_username]);
-  return yuan_rows[0] || null;
+async function yang_findUserByName(yang_username) {
+  const [yang_rows] = await yang_pool.query('SELECT * FROM yang_users WHERE yang_username = ?', [yang_username]);
+  return yang_rows[0] || null;
 }
 
-async function yuan_createUser(yuan_data) {
-  const [yuan_result] = await yuan_pool.query(
-    `INSERT INTO yuan_users (yuan_username, yuan_password, yuan_nickname, yuan_role)
+async function yang_createUser(yang_data) {
+  const [yang_result] = await yang_pool.query(
+    `INSERT INTO yang_users (yang_username, yang_password, yang_nickname, yang_role)
      VALUES (?, ?, ?, ?)`,
-    [yuan_data.username, yuan_data.password, yuan_data.nickname, yuan_data.role]
+    [yang_data.username, yang_data.password, yang_data.nickname, yang_data.role]
   );
-  return yuan_result.insertId;
+  return yang_result.insertId;
 }
 
-async function yuan_updateUser(yuan_id, yuan_data) {
-  const yuan_fields = ['yuan_nickname = ?', 'yuan_role = ?'];
-  const yuan_params = [yuan_data.nickname, yuan_data.role];
+async function yang_updateUser(yang_id, yang_data) {
+  const yang_fields = ['yang_nickname = ?', 'yang_role = ?'];
+  const yang_params = [yang_data.nickname, yang_data.role];
 
-  if (yuan_data.password) {
-    yuan_fields.push('yuan_password = ?');
-    yuan_params.push(yuan_data.password);
+  if (yang_data.password) {
+    yang_fields.push('yang_password = ?');
+    yang_params.push(yang_data.password);
   }
 
-  yuan_params.push(yuan_id);
-  const [yuan_result] = await yuan_pool.query(
-    `UPDATE yuan_users SET ${yuan_fields.join(', ')} WHERE yuan_id = ?`,
-    yuan_params
+  yang_params.push(yang_id);
+  const [yang_result] = await yang_pool.query(
+    `UPDATE yang_users SET ${yang_fields.join(', ')} WHERE yang_id = ?`,
+    yang_params
   );
-  return yuan_result.affectedRows;
+  return yang_result.affectedRows;
 }
 
-async function yuan_deleteUser(yuan_id) {
-  const [yuan_result] = await yuan_pool.query('DELETE FROM yuan_users WHERE yuan_id = ?', [yuan_id]);
-  return yuan_result.affectedRows;
+async function yang_deleteUser(yang_id) {
+  const [yang_result] = await yang_pool.query('DELETE FROM yang_users WHERE yang_id = ?', [yang_id]);
+  return yang_result.affectedRows;
 }
 
 /* ---------------- 仪表盘统计 ---------------- */
-async function yuan_overview() {
-  const [yuan_totals] = await yuan_pool.query(
+async function yang_overview() {
+  const [yang_totals] = await yang_pool.query(
     `SELECT
-       (SELECT COUNT(*) FROM yuan_articles) AS yuan_articles,
-       (SELECT COUNT(*) FROM yuan_skills) AS yuan_skills,
-       (SELECT COUNT(*) FROM yuan_users) AS yuan_users,
-       (SELECT COUNT(*) FROM yuan_categories) AS yuan_categories,
-       (SELECT COUNT(*) FROM yuan_gear) AS yuan_gear,
-       (SELECT COALESCE(SUM(yuan_read_count), 0) FROM yuan_articles) AS yuan_reads`
+       (SELECT COUNT(*) FROM yang_articles) AS yang_articles,
+       (SELECT COUNT(*) FROM yang_skills) AS yang_skills,
+       (SELECT COUNT(*) FROM yang_users) AS yang_users,
+       (SELECT COUNT(*) FROM yang_categories) AS yang_categories,
+       (SELECT COUNT(*) FROM yang_gear) AS yang_gear,
+       (SELECT COALESCE(SUM(yang_read_count), 0) FROM yang_articles) AS yang_reads`
   );
 
-  const [yuan_categoryRows] = await yuan_pool.query(
-    `SELECT c.yuan_name AS yuan_name, COUNT(a.yuan_id) AS yuan_count
-       FROM yuan_categories c
-       LEFT JOIN yuan_articles a ON a.yuan_category_id = c.yuan_id
-      GROUP BY c.yuan_id, c.yuan_name
-      ORDER BY yuan_count DESC, c.yuan_sort_order ASC`
+  const [yang_categoryRows] = await yang_pool.query(
+    `SELECT c.yang_name AS yang_name, COUNT(a.yang_id) AS yang_count
+       FROM yang_categories c
+       LEFT JOIN yang_articles a ON a.yang_category_id = c.yang_id
+      GROUP BY c.yang_id, c.yang_name
+      ORDER BY yang_count DESC, c.yang_sort_order ASC`
   );
 
-  const [yuan_difficultyRows] = await yuan_pool.query(
-    `SELECT yuan_difficulty AS yuan_name, COUNT(*) AS yuan_count
-       FROM yuan_skills
-      GROUP BY yuan_difficulty
-      ORDER BY yuan_count DESC`
+  const [yang_difficultyRows] = await yang_pool.query(
+    `SELECT yang_difficulty AS yang_name, COUNT(*) AS yang_count
+       FROM yang_skills
+      GROUP BY yang_difficulty
+      ORDER BY yang_count DESC`
   );
 
-  const [yuan_topRows] = await yuan_pool.query(
-    `SELECT yuan_title, yuan_read_count
-       FROM yuan_articles
-      ORDER BY yuan_read_count DESC, yuan_id ASC
+  const [yang_topRows] = await yang_pool.query(
+    `SELECT yang_title, yang_read_count
+       FROM yang_articles
+      ORDER BY yang_read_count DESC, yang_id ASC
       LIMIT 5`
   );
 
   return {
-    totals: yuan_totals[0],
-    categories: yuan_categoryRows,
-    difficulties: yuan_difficultyRows,
-    topArticles: yuan_topRows
+    totals: yang_totals[0],
+    categories: yang_categoryRows,
+    difficulties: yang_difficultyRows,
+    topArticles: yang_topRows
   };
 }
 
 module.exports = {
-  yuan_listCategories,
-  yuan_listArticles,
-  yuan_findArticle,
-  yuan_createArticle,
-  yuan_updateArticle,
-  yuan_deleteArticle,
-  yuan_listSkills,
-  yuan_findSkill,
-  yuan_createSkill,
-  yuan_updateSkill,
-  yuan_deleteSkill,
-  yuan_listUsers,
-  yuan_findUser,
-  yuan_findUserByName,
-  yuan_createUser,
-  yuan_updateUser,
-  yuan_deleteUser,
-  yuan_overview
+  yang_listCategories,
+  yang_listArticles,
+  yang_findArticle,
+  yang_createArticle,
+  yang_updateArticle,
+  yang_deleteArticle,
+  yang_listSkills,
+  yang_findSkill,
+  yang_createSkill,
+  yang_updateSkill,
+  yang_deleteSkill,
+  yang_listUsers,
+  yang_findUser,
+  yang_findUserByName,
+  yang_createUser,
+  yang_updateUser,
+  yang_deleteUser,
+  yang_overview
 };

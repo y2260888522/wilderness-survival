@@ -10,69 +10,69 @@
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-  <header class="yuan_site-header">
-    <div class="yuan_container yuan_header-inner">
-      <a class="yuan_brand" href="index.html">
-        <span class="yuan_brand-mark" data-icon="mountain"></span>
-        <span class="yuan_brand-text">荒野求生<em>科普站</em></span>
+  <header class="yang_site-header">
+    <div class="yang_container yang_header-inner">
+      <a class="yang_brand" href="index.html">
+        <span class="yang_brand-mark" data-icon="mountain"></span>
+        <span class="yang_brand-text">荒野求生<em>科普站</em></span>
       </a>
-      <nav class="yuan_nav" id="siteNav" aria-label="主导航"></nav>
-      <button class="yuan_nav-toggle" id="navToggle" type="button" aria-label="打开导航">
+      <nav class="yang_nav" id="siteNav" aria-label="主导航"></nav>
+      <button class="yang_nav-toggle" id="navToggle" type="button" aria-label="打开导航">
         <span data-icon="menu"></span>
       </button>
     </div>
   </header>
 
   <main>
-    <section class="yuan_page-hero">
-      <div class="yuan_container yuan_page-hero-inner">
-        <div class="yuan_breadcrumb">
+    <section class="yang_page-hero">
+      <div class="yang_container yang_page-hero-inner">
+        <div class="yang_breadcrumb">
           <a href="index.html">首页</a>
           <span data-icon="chevronRight"></span>
           <span>语音识别</span>
         </div>
         <h1>语音转文字</h1>
         <p>用麦克风录一段话，或上传本地音频文件，后端调用 SenseVoice 语音识别模型转写为文字。发送给大模型的数据与返回内容都会打印到浏览器和服务端控制台。</p>
-        <p class="yuan_api-link">本页接口：<a href="/api/audio/transcribe" target="_blank" rel="noopener">POST /api/audio/transcribe</a></p>
+        <p class="yang_api-link">本页接口：<a href="/api/audio/transcribe" target="_blank" rel="noopener">POST /api/audio/transcribe</a></p>
       </div>
     </section>
 
-    <section class="yuan_section">
-      <div class="yuan_container yuan_mm-layout">
-        <div class="yuan_kb-card">
+    <section class="yang_section">
+      <div class="yang_container yang_mm-layout">
+        <div class="yang_kb-card">
           <h3>录音或上传音频</h3>
-          <div class="yuan_sp-recorder">
-            <button class="yuan_btn yuan_btn-primary" type="button" id="speechRecord">开始录音</button>
-            <span class="yuan_sp-timer" id="speechTimer">00:00</span>
-            <button class="yuan_btn yuan_btn-outline" type="button" id="speechStop" disabled>停止录音</button>
+          <div class="yang_sp-recorder">
+            <button class="yang_btn yang_btn-primary" type="button" id="speechRecord">开始录音</button>
+            <span class="yang_sp-timer" id="speechTimer">00:00</span>
+            <button class="yang_btn yang_btn-outline" type="button" id="speechStop" disabled>停止录音</button>
           </div>
           <audio id="speechAudio" controls hidden></audio>
 
-          <div class="yuan_sp-divider"><span>或者上传音频文件</span></div>
+          <div class="yang_sp-divider"><span>或者上传音频文件</span></div>
 
-          <label class="yuan_kb-drop" for="speechFile">
+          <label class="yang_kb-drop" for="speechFile">
             <span data-icon="signal"></span>
             <strong>选择音频文件</strong>
             <em id="speechFileName">支持 wav / mp3 / m4a / webm / ogg，不超过 10MB</em>
           </label>
           <input type="file" id="speechFile" name="audio" accept=".wav,.mp3,.m4a,.webm,.ogg,.flac" hidden>
 
-          <div class="yuan_kb-actions">
-            <button class="yuan_btn yuan_btn-primary" type="button" id="speechSubmit">开始识别 <span data-icon="arrow"></span></button>
-            <button class="yuan_btn yuan_btn-outline" type="button" id="speechReset">清空</button>
+          <div class="yang_kb-actions">
+            <button class="yang_btn yang_btn-primary" type="button" id="speechSubmit">开始识别 <span data-icon="arrow"></span></button>
+            <button class="yang_btn yang_btn-outline" type="button" id="speechReset">清空</button>
           </div>
-          <p class="yuan_kb-status" id="speechStatus" role="status" aria-live="polite"></p>
-          <p class="yuan_mm-note">提示：浏览器录音通常生成 webm 格式，若识别失败请改用 wav 或 mp3 文件上传。</p>
+          <p class="yang_kb-status" id="speechStatus" role="status" aria-live="polite"></p>
+          <p class="yang_mm-note">提示：浏览器录音通常生成 webm 格式，若识别失败请改用 wav 或 mp3 文件上传。</p>
         </div>
 
-        <div class="yuan_kb-card">
+        <div class="yang_kb-card">
           <h3>识别结果</h3>
-          <div class="yuan_mm-empty" id="speechEmpty">录制或上传音频后点击「开始识别」，转写文字显示在这里。</div>
+          <div class="yang_mm-empty" id="speechEmpty">录制或上传音频后点击「开始识别」，转写文字显示在这里。</div>
           <div id="speechResult" hidden>
-            <p class="yuan_sp-text" id="speechText">—</p>
-            <p class="yuan_mm-meta" id="speechMeta">—</p>
-            <div class="yuan_kb-actions">
-              <button class="yuan_btn yuan_btn-outline" type="button" id="speechCopy">复制文字</button>
+            <p class="yang_sp-text" id="speechText">—</p>
+            <p class="yang_mm-meta" id="speechMeta">—</p>
+            <div class="yang_kb-actions">
+              <button class="yang_btn yang_btn-outline" type="button" id="speechCopy">复制文字</button>
             </div>
           </div>
         </div>
@@ -80,30 +80,30 @@
     </section>
   </main>
 
-  <footer class="yuan_site-footer">
-    <div class="yuan_container yuan_footer-inner">
+  <footer class="yang_site-footer">
+    <div class="yang_container yang_footer-inner">
       <div>
-        <div class="yuan_footer-brand">
-          <span class="yuan_brand-mark" data-icon="mountain"></span>
+        <div class="yang_footer-brand">
+          <span class="yang_brand-mark" data-icon="mountain"></span>
           荒野求生科普站
         </div>
-        <p class="yuan_footer-desc">以公开的野外生存与急救知识为基础，为户外新手提供可执行、可复习的科普内容。</p>
-        <p class="yuan_footer-author">姓名：杨长鉷<span>　学号：24001010228</span></p>
+        <p class="yang_footer-desc">以公开的野外生存与急救知识为基础，为户外新手提供可执行、可复习的科普内容。</p>
+        <p class="yang_footer-author">姓名：杨长鉷<span>　学号：24001010228</span></p>
       </div>
-      <div class="yuan_footer-links">
-        <div class="yuan_footer-col">
+      <div class="yang_footer-links">
+        <div class="yang_footer-col">
           <h5>学习</h5>
           <a href="knowledge.html">知识库</a>
           <a href="skills.html">求生技能</a>
           <a href="quiz.html">求生自测</a>
         </div>
-        <div class="yuan_footer-col">
+        <div class="yang_footer-col">
           <h5>多模态</h5>
           <a href="vision.html">图像识别</a>
           <a href="speech.html">语音识别</a>
           <a href="kb.html">RAG 知识库</a>
         </div>
-        <div class="yuan_footer-col yuan_footer-api">
+        <div class="yang_footer-col yang_footer-api">
           <h5>后端接口</h5>
           <a href="/api/health" target="_blank" rel="noopener">/api/health</a>
           <a href="/api/stats" target="_blank" rel="noopener">/api/stats</a>
@@ -118,16 +118,16 @@
           <a href="/api/audio/transcribe" target="_blank" rel="noopener">/api/audio/transcribe</a>
         </div>
       </div>
-      <p class="yuan_disclaimer">本站内容仅用于科普与课程实践，不替代专业培训。真实荒野环境请跟随专业领队行动；遇险请第一时间联系当地救援（中国境内可拨打 110 或 119）。</p>
+      <p class="yang_disclaimer">本站内容仅用于科普与课程实践，不替代专业培训。真实荒野环境请跟随专业领队行动；遇险请第一时间联系当地救援（中国境内可拨打 110 或 119）。</p>
     </div>
-    <div class="yuan_container yuan_copyright">© <span id="currentYear">2026</span> 荒野求生科普站 · 杨长鉷 24001010228 · 课程实践项目</div>
+    <div class="yang_container yang_copyright">© <span id="currentYear">2026</span> 荒野求生科普站 · 杨长鉷 24001010228 · 课程实践项目</div>
   </footer>
 
   <script src="js/common.js"></script>
   <script src="js/speech.js"></script>
   <script>
-    document.querySelectorAll('[data-icon]').forEach(function (yuan_node) {
-      yuan_node.innerHTML = window.yuan_survival.icon(yuan_node.getAttribute('data-icon'));
+    document.querySelectorAll('[data-icon]').forEach(function (yang_node) {
+      yang_node.innerHTML = window.yang_survival.icon(yang_node.getAttribute('data-icon'));
     });
   </script>
 </body>

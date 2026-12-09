@@ -10,98 +10,98 @@
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-  <header class="yuan_site-header">
-    <div class="yuan_container yuan_header-inner">
-      <a class="yuan_brand" href="index.html">
-        <span class="yuan_brand-mark" data-icon="mountain"></span>
-        <span class="yuan_brand-text">荒野求生<em>科普站</em></span>
+  <header class="yang_site-header">
+    <div class="yang_container yang_header-inner">
+      <a class="yang_brand" href="index.html">
+        <span class="yang_brand-mark" data-icon="mountain"></span>
+        <span class="yang_brand-text">荒野求生<em>科普站</em></span>
       </a>
-      <nav class="yuan_nav" id="siteNav" aria-label="主导航"></nav>
-      <button class="yuan_nav-toggle" id="navToggle" type="button" aria-label="打开导航">
+      <nav class="yang_nav" id="siteNav" aria-label="主导航"></nav>
+      <button class="yang_nav-toggle" id="navToggle" type="button" aria-label="打开导航">
         <span data-icon="menu"></span>
       </button>
     </div>
   </header>
 
   <main>
-    <section class="yuan_page-hero">
-      <div class="yuan_container yuan_page-hero-inner">
-        <div class="yuan_breadcrumb">
+    <section class="yang_page-hero">
+      <div class="yang_container yang_page-hero-inner">
+        <div class="yang_breadcrumb">
           <a href="index.html">首页</a>
           <span data-icon="chevronRight"></span>
           <span>评论分析</span>
         </div>
         <h1>户外装备评论情感分析</h1>
         <p>上传户外与求生装备店铺的 Excel 评论文件，后端读取表格内容并交给大模型逐条分类为「好评 / 中评 / 差评」，前端用饼状图展示分布，并给出精选评论与完整明细。</p>
-        <p class="yuan_api-link">本页接口：<a href="/api/review/analyze" target="_blank" rel="noopener">POST /api/review/analyze</a></p>
+        <p class="yang_api-link">本页接口：<a href="/api/review/analyze" target="_blank" rel="noopener">POST /api/review/analyze</a></p>
       </div>
     </section>
 
-    <section class="yuan_section">
-      <div class="yuan_container">
-        <div class="yuan_section-head">
+    <section class="yang_section">
+      <div class="yang_container">
+        <div class="yang_section-head">
           <div>
             <h2>上传评论文件</h2>
-            <p class="yuan_section-sub">支持 xlsx、xls，需包含「评论内容」列；项目根目录 review_data/ 下提供 3 个户外装备示例文件（登山徒步、露营装备、求生工具），每个 20 条评论。</p>
+            <p class="yang_section-sub">支持 xlsx、xls，需包含「评论内容」列；项目根目录 review_data/ 下提供 3 个户外装备示例文件（登山徒步、露营装备、求生工具），每个 20 条评论。</p>
           </div>
-          <span class="yuan_pagenav-count" id="reviewFileInfo">尚未选择文件</span>
+          <span class="yang_pagenav-count" id="reviewFileInfo">尚未选择文件</span>
         </div>
 
-        <div class="yuan_kb-card">
+        <div class="yang_kb-card">
           <form id="reviewForm">
-            <label class="yuan_kb-drop" for="reviewFile">
+            <label class="yang_kb-drop" for="reviewFile">
               <span data-icon="arrow"></span>
               <strong>选择 Excel 评论文件</strong>
               <em id="reviewFileName">支持 .xlsx / .xls，单个文件不超过 10MB</em>
             </label>
             <input type="file" id="reviewFile" name="file" accept=".xlsx,.xls" hidden>
 
-            <div class="yuan_kb-progress" id="reviewProgress" hidden>
-              <div class="yuan_kb-progress-track"><span id="reviewProgressBar"></span></div>
+            <div class="yang_kb-progress" id="reviewProgress" hidden>
+              <div class="yang_kb-progress-track"><span id="reviewProgressBar"></span></div>
               <small id="reviewProgressText">0%</small>
             </div>
 
-            <div class="yuan_kb-actions">
-              <button class="yuan_btn yuan_btn-primary" type="submit" id="reviewSubmit">开始分析 <span data-icon="arrow"></span></button>
-              <button class="yuan_btn yuan_btn-outline" type="button" id="reviewReset">重置结果</button>
+            <div class="yang_kb-actions">
+              <button class="yang_btn yang_btn-primary" type="submit" id="reviewSubmit">开始分析 <span data-icon="arrow"></span></button>
+              <button class="yang_btn yang_btn-outline" type="button" id="reviewReset">重置结果</button>
             </div>
-            <p class="yuan_kb-status" id="reviewStatus" role="status" aria-live="polite"></p>
+            <p class="yang_kb-status" id="reviewStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </section>
 
-    <section class="yuan_section yuan_tight" id="reviewResultSection" hidden>
-      <div class="yuan_container">
-        <div class="yuan_section-head">
+    <section class="yang_section yang_tight" id="reviewResultSection" hidden>
+      <div class="yang_container">
+        <div class="yang_section-head">
           <div>
             <h2>分析结果</h2>
-            <p class="yuan_section-sub" id="reviewSummary">—</p>
+            <p class="yang_section-sub" id="reviewSummary">—</p>
           </div>
-          <span class="yuan_pagenav-count" id="reviewModelInfo">—</span>
+          <span class="yang_pagenav-count" id="reviewModelInfo">—</span>
         </div>
 
-        <div class="yuan_review-dashboard">
-          <div class="yuan_kb-card yuan_review-chart-card">
+        <div class="yang_review-dashboard">
+          <div class="yang_kb-card yang_review-chart-card">
             <h3>情感分布</h3>
-            <div class="yuan_review-chart-wrap">
+            <div class="yang_review-chart-wrap">
               <canvas id="reviewPie" width="320" height="320" aria-label="评论情感分布饼状图"></canvas>
-              <ul class="yuan_review-legend" id="reviewLegend"></ul>
+              <ul class="yang_review-legend" id="reviewLegend"></ul>
             </div>
           </div>
 
-          <div class="yuan_kb-card">
+          <div class="yang_kb-card">
             <h3>分类统计</h3>
-            <div class="yuan_review-stats" id="reviewStats"></div>
-            <h3 class="yuan_review-subtitle">精选评论</h3>
-            <div class="yuan_review-highlights" id="reviewHighlights"></div>
+            <div class="yang_review-stats" id="reviewStats"></div>
+            <h3 class="yang_review-subtitle">精选评论</h3>
+            <div class="yang_review-highlights" id="reviewHighlights"></div>
           </div>
         </div>
 
-        <div class="yuan_kb-card yuan_review-table-card">
+        <div class="yang_kb-card yang_review-table-card">
           <h3>全部评论明细</h3>
-          <div class="yuan_kb-table-wrap">
-            <table class="yuan_kb-table">
+          <div class="yang_kb-table-wrap">
+            <table class="yang_kb-table">
               <thead>
                 <tr>
                   <th>#</th>
@@ -118,30 +118,30 @@
     </section>
   </main>
 
-  <footer class="yuan_site-footer">
-    <div class="yuan_container yuan_footer-inner">
+  <footer class="yang_site-footer">
+    <div class="yang_container yang_footer-inner">
       <div>
-        <div class="yuan_footer-brand">
-          <span class="yuan_brand-mark" data-icon="mountain"></span>
+        <div class="yang_footer-brand">
+          <span class="yang_brand-mark" data-icon="mountain"></span>
           荒野求生科普站
         </div>
-        <p class="yuan_footer-desc">以公开的野外生存与急救知识为基础，为户外新手提供可执行、可复习的科普内容。</p>
-        <p class="yuan_footer-author">姓名：杨长鉷<span>　学号：24001010228</span></p>
+        <p class="yang_footer-desc">以公开的野外生存与急救知识为基础，为户外新手提供可执行、可复习的科普内容。</p>
+        <p class="yang_footer-author">姓名：杨长鉷<span>　学号：24001010228</span></p>
       </div>
-      <div class="yuan_footer-links">
-        <div class="yuan_footer-col">
+      <div class="yang_footer-links">
+        <div class="yang_footer-col">
           <h5>学习</h5>
           <a href="knowledge.html">知识库</a>
           <a href="skills.html">求生技能</a>
           <a href="quiz.html">求生自测</a>
         </div>
-        <div class="yuan_footer-col">
+        <div class="yang_footer-col">
           <h5>准备</h5>
           <a href="gear.html">装备清单</a>
           <a href="ai.html">AI 问答</a>
           <a href="kb.html">RAG 知识库</a>
         </div>
-        <div class="yuan_footer-col yuan_footer-api">
+        <div class="yang_footer-col yang_footer-api">
           <h5>后端接口</h5>
           <a href="/api/health" target="_blank" rel="noopener">/api/health</a>
           <a href="/api/stats" target="_blank" rel="noopener">/api/stats</a>
@@ -155,16 +155,16 @@
           <a href="/api/review/analyze" target="_blank" rel="noopener">/api/review/analyze</a>
         </div>
       </div>
-      <p class="yuan_disclaimer">本站内容仅用于科普与课程实践，不替代专业培训。真实荒野环境请跟随专业领队行动；遇险请第一时间联系当地救援（中国境内可拨打 110 或 119）。</p>
+      <p class="yang_disclaimer">本站内容仅用于科普与课程实践，不替代专业培训。真实荒野环境请跟随专业领队行动；遇险请第一时间联系当地救援（中国境内可拨打 110 或 119）。</p>
     </div>
-    <div class="yuan_container yuan_copyright">© <span id="currentYear">2026</span> 荒野求生科普站 · 杨长鉷 24001010228 · 课程实践项目</div>
+    <div class="yang_container yang_copyright">© <span id="currentYear">2026</span> 荒野求生科普站 · 杨长鉷 24001010228 · 课程实践项目</div>
   </footer>
 
   <script src="js/common.js"></script>
   <script src="js/review.js"></script>
   <script>
-    document.querySelectorAll('[data-icon]').forEach(function (yuan_node) {
-      yuan_node.innerHTML = window.yuan_survival.icon(yuan_node.getAttribute('data-icon'));
+    document.querySelectorAll('[data-icon]').forEach(function (yang_node) {
+      yang_node.innerHTML = window.yang_survival.icon(yang_node.getAttribute('data-icon'));
     });
   </script>
 </body>
