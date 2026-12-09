@@ -30,6 +30,58 @@
     <div class="yang_skeleton" style="height: 360px;"></div>
     <div class="yang_skeleton" style="height: 360px;"></div>`;
 
+  /* 远端表仍是 yuan_ 前缀，这里用 PostgREST 别名映射为 yang_ 字段，渲染层无需区分数据来源 */
+  const yang_SELECT = [
+    'yang_id:yuan_id',
+    'yang_title:yuan_title',
+    'yang_summary:yuan_summary',
+    'yang_content:yuan_content',
+    'yang_category:yuan_category',
+    'yang_source:yuan_source',
+    'yang_author:yuan_author',
+    'yang_cover_url:yuan_cover_url',
+    'yang_tags:yuan_tags',
+    'yang_views:yuan_views',
+    'yang_is_featured:yuan_is_featured',
+    'yang_published_at:yuan_published_at',
+    'yang_created_at:yuan_created_at'
+  ].join(',');
+
+  const yang_LOCAL_URL = 'data/yang_ai_news.json';
+  const yang_TIMEOUT = 8000;
+  let yang_localRows = null;
+  let yang_offline = false;
+
+  function yang_timeout(yang_promise) {
+    return Promise.race([
+      yang_promise,
+      new Promise(function (yang_resolve, yang_reject) {
+        setTimeout(function () {
+          yang_reject(new Error('Supabase 请求超时'));
+        }, yang_TIMEOUT);
+      })
+    ]);
+  }
+
+  async function yang_localData() {
+    if (yang_localRows) return yang_localRows;
+    const yang_res = await fetch(yang_LOCAL_URL, { cache: 'no-store' });
+    if (!yang_res.ok) throw new Error('本地缓存数据加载失败');
+    yang_localRows = await yang_res.json();
+    return yang_localRows;
+  }
+
+  function yang_sortByDate(yang_a, yang_b) {
+    return new Date(yang_b.yang_published_at) - new Date(yang_a.yang_published_at);
+  }
+
+  function yang_useOffline(yang_reason) {
+    if (!yang_offline) {
+      console.warn('[AI 新闻] Supabase 不可用，切换本地缓存数据：', yang_reason);
+    }
+    yang_offline = true;
+  }
+
   if (!window.supabase || typeof window.supabase.createClient !== 'function') {
     console.error('[AI 新闻] 本地 supabase-js 未加载，请检查 js/vendor/supabase.js');
     yang_grid.innerHTML = '<div class="yang_empty-state"><strong>组件加载失败</strong>本地 supabase-js 未加载，请刷新页面重试。</div>';
@@ -126,34 +178,46 @@
   }
 
   async function yang_loadFeatured() {
-    const { data, error } = await yang_client
-      .from('yuan_ai_news')
-      .select('*')
-      .eq('yang_is_featured', true)
-      .order('yang_published_at', { ascending: false })
-      .limit(2);
-
-    if (error) {
-      console.error('[AI 新闻] 头条加载失败', error);
-      yang_featuredBox.innerHTML = '';
-      return;
+    let yang_list = null;
+    try {
+      const { data, error } = await yang_timeout(
+        yang_client
+          .from('yuan_ai_news')
+          .select(yang_SELECT)
+          .eq('yuan_is_featured', true)
+          .order('yuan_published_at', { ascending: false })
+          .limit(2)
+      );
+      if (error) throw error;
+      console.log('[AI 新闻] 头条数据', data);
+      yang_list = data || [];
+    } catch (yang_err) {
+      yang_useOffline(yang_err.message || yang_err);
+      const yang_rows = await yang_localData();
+      yang_list = yang_rows.filter((yang_news) => yang_news.yang_is_featured).sort(yang_sortByDate).slice(0, 2);
     }
-    console.log('[AI 新闻] 头条数据', data);
-    yang_renderFeatured(data || []);
+    yang_renderFeatured(yang_list);
   }
 
   async function yang_loadCategories() {
-    const { data, error } = await yang_client
-      .from('yuan_ai_news')
-      .select('yang_category')
-      .order('yang_category', { ascending: true });
-
-    if (error) {
-      console.error('[AI 新闻] 分类加载失败', error);
-      return;
+    let yang_categories = [];
+    try {
+      const { data, error } = await yang_timeout(
+        yang_client
+          .from('yuan_ai_news')
+          .select('yang_category:yuan_category')
+          .order('yuan_category', { ascending: true })
+      );
+      if (error) throw error;
+      yang_categories = Array.from(new Set((data || []).map((yang_row) => yang_row.yang_category).filter(Boolean)));
+    } catch (yang_err) {
+      yang_useOffline(yang_err.message || yang_err);
+      const yang_rows = await yang_localData();
+      yang_categories = Array.from(
+        new Set(yang_rows.map((yang_row) => yang_row.yang_category).filter(Boolean))
+      ).sort();
     }
 
-    const yang_categories = Array.from(new Set((data || []).map((yang_row) => yang_row.yang_category).filter(Boolean)));
     yang_chipsBox.innerHTML =
       '<button class="yang_chip" type="button" data-category="">全部</button>' +
       yang_categories
@@ -163,65 +227,109 @@
     console.log('[AI 新闻] 分类列表', yang_categories);
   }
 
-  async function yang_loadList() {
-    yang_updateChips();
-    yang_grid.innerHTML = yang_skeleton;
-
-    const yang_from = (yang_state.page - 1) * yang_state.pageSize;
-    let yang_query = yang_client
-      .from('yuan_ai_news')
-      .select('*', { count: 'exact' })
-      .order('yang_published_at', { ascending: false })
-      .range(yang_from, yang_from + yang_state.pageSize - 1);
-
-    if (yang_state.category) {
-      yang_query = yang_query.eq('yang_category', yang_state.category);
-    }
-
-    if (yang_state.keyword) {
-      const yang_kw = yang_state.keyword.replace(/[,()%*]/g, ' ').trim();
-      if (yang_kw) {
-        yang_query = yang_query.or(
-          `yang_title.ilike.%${yang_kw}%,yang_summary.ilike.%${yang_kw}%,yang_source.ilike.%${yang_kw}%`
-        );
-      }
-    }
-
-    const { data, count, error } = await yang_query;
-
-    if (error) {
-      console.error('[AI 新闻] 列表加载失败', error);
-      const yang_hint = /fetch|network/i.test(String(error.message))
-        ? '无法连接 Supabase，请检查网络或代理设置后刷新重试。'
-        : yang_S.escapeHtml(error.message);
-      yang_grid.innerHTML = `<div class="yang_empty-state"><strong>暂未加载到新闻</strong>${yang_hint}</div>`;
-      yang_pager.innerHTML = '';
-      yang_countLabel.textContent = '—';
-      return;
-    }
-
-    console.log('[AI 新闻] 列表数据', { count, list: data });
-
-    if (!data || !data.length) {
-      yang_grid.innerHTML = `
+  function yang_renderEmpty() {
+    yang_grid.innerHTML = `
         <div class="yang_empty-state">
           <strong>没有找到相关新闻</strong>
           换一个关键词，或切换到「全部」分类试试。
         </div>`;
-      yang_renderPager(0);
+    yang_renderPager(0);
+  }
+
+  async function yang_loadLocalList() {
+    const yang_rows = await yang_localData();
+    const yang_kw = yang_state.keyword.trim().toLowerCase();
+    let yang_filtered = yang_rows.slice();
+
+    if (yang_state.category) {
+      yang_filtered = yang_filtered.filter((yang_news) => yang_news.yang_category === yang_state.category);
+    }
+    if (yang_kw) {
+      yang_filtered = yang_filtered.filter((yang_news) =>
+        [yang_news.yang_title, yang_news.yang_summary, yang_news.yang_source, yang_news.yang_author]
+          .concat(yang_news.yang_tags || [])
+          .join(' ')
+          .toLowerCase()
+          .includes(yang_kw)
+      );
+    }
+
+    yang_filtered.sort(yang_sortByDate);
+    const yang_total = yang_filtered.length;
+    if (!yang_total) {
+      yang_renderEmpty();
       return;
     }
 
-    yang_grid.innerHTML = data.map(yang_renderCard).join('');
-    yang_renderPager(count || 0);
+    const yang_from = (yang_state.page - 1) * yang_state.pageSize;
+    const yang_pageRows = yang_filtered.slice(yang_from, yang_from + yang_state.pageSize);
+    const yang_tip = `<div class="yang_offline-tip">当前网络无法访问 Supabase，已自动切换到本地缓存数据（共 ${yang_total} 条）。</div>`;
+
+    console.log('[AI 新闻] 本地缓存数据', { total: yang_total, page: yang_state.page, list: yang_pageRows });
+    yang_grid.innerHTML = yang_tip + yang_pageRows.map(yang_renderCard).join('');
+    yang_renderPager(yang_total);
+  }
+
+  async function yang_loadList() {
+    yang_updateChips();
+    yang_grid.innerHTML = yang_skeleton;
+
+    try {
+      const yang_from = (yang_state.page - 1) * yang_state.pageSize;
+      let yang_query = yang_client
+        .from('yuan_ai_news')
+        .select(yang_SELECT, { count: 'exact' })
+        .order('yuan_published_at', { ascending: false })
+        .range(yang_from, yang_from + yang_state.pageSize - 1);
+
+      if (yang_state.category) {
+        yang_query = yang_query.eq('yuan_category', yang_state.category);
+      }
+
+      if (yang_state.keyword) {
+        const yang_kw = yang_state.keyword.replace(/[,()%*]/g, ' ').trim();
+        if (yang_kw) {
+          yang_query = yang_query.or(
+            `yuan_title.ilike.%${yang_kw}%,yuan_summary.ilike.%${yang_kw}%,yuan_source.ilike.%${yang_kw}%`
+          );
+        }
+      }
+
+      const { data, count, error } = await yang_timeout(yang_query);
+      if (error) throw error;
+
+      console.log('[AI 新闻] 列表数据', { count, list: data });
+
+      if (!data || !data.length) {
+        yang_renderEmpty();
+        return;
+      }
+
+      yang_grid.innerHTML = data.map(yang_renderCard).join('');
+      yang_renderPager(count || 0);
+    } catch (yang_err) {
+      yang_useOffline(yang_err.message || yang_err);
+      await yang_loadLocalList();
+    }
   }
 
   async function yang_openDetail(yang_id) {
     console.log('[AI 新闻] 打开详情', yang_id);
-    const { data, error } = await yang_client.from('yuan_ai_news').select('*').eq('yang_id', yang_id).single();
+    let data = null;
+    try {
+      const yang_result = await yang_timeout(
+        yang_client.from('yuan_ai_news').select(yang_SELECT).eq('yuan_id', yang_id).single()
+      );
+      if (yang_result.error) throw yang_result.error;
+      data = yang_result.data;
+    } catch (yang_err) {
+      yang_useOffline(yang_err.message || yang_err);
+      const yang_rows = await yang_localData();
+      data = yang_rows.find((yang_news) => String(yang_news.yang_id) === String(yang_id)) || null;
+    }
 
-    if (error || !data) {
-      console.error('[AI 新闻] 详情加载失败', error);
+    if (!data) {
+      console.error('[AI 新闻] 详情数据为空', yang_id);
       return;
     }
 

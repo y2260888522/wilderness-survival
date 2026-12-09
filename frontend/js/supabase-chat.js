@@ -4,6 +4,7 @@
   const yang_SUPABASE_URL = 'https://rmyuxqmijhkozmgqzsbj.supabase.co';
   const yang_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJteXV4cW1pamhrb3ptZ3F6c2JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MjgwNzMsImV4cCI6MjExMTAwNDA3M30.5W7hyfFjEw52flCA3T8TTZhXSfUywBrRzOfl6X8FIN4';
   const yang_FUNCTION_URL = `${yang_SUPABASE_URL}/functions/v1/yuan-ai-chat`;
+  const yang_BACKEND_URL = '/api/ai/chat';
   const yang_SESSION_KEY = 'yang_ai_chat_session_id';
   const yang_SYSTEM_PROMPT = '你是荒野求生科普网站的助手，用简洁、可执行的中文回答野外生存问题，并提醒安全风险。';
   const yang_MAX_CONTEXT = 12;
@@ -67,7 +68,7 @@
     yang_wrap.className = 'yang_ai-msg yang_ai-assistant';
     yang_wrap.innerHTML = '<span class="yang_ai-role">AI 助手</span><div class="yang_ai-bubble"></div>';
     yang_wrap.querySelector('.yang_ai-bubble').textContent =
-      '你好，我是荒野求生科普助手。对话通过 Supabase Edge Function 调用大模型，并保存到 Supabase 数据表。';
+      '你好，我是荒野求生科普助手。正常时通过 Supabase Edge Function 调用大模型并保存聊天记录；Edge Function 不可达时会自动改用本站后端模型回答。';
     yang_thread.appendChild(yang_wrap);
   }
 
@@ -107,7 +108,7 @@
     } catch (yang_error) {
       console.error('[Supabase 聊天] 读取历史失败：', yang_error);
       yang_renderEmpty();
-      yang_setStatus('历史加载失败，可直接提问', 'error');
+      yang_setStatus('Supabase 不可用，已切换到本地后端模型', 'error');
     }
   }
 
@@ -132,21 +133,41 @@
     const yang_started = Date.now();
 
     try {
-      const yang_response = await fetch(yang_FUNCTION_URL, {
-        method: 'POST',
-        headers: yang_headers(),
-        body: JSON.stringify(yang_payload)
-      });
-      const yang_data = await yang_response.json();
-      console.log('[Supabase 聊天] 接收的数据：', yang_data);
+      let yang_info = null;
+      try {
+        const yang_response = await fetch(yang_FUNCTION_URL, {
+          method: 'POST',
+          headers: yang_headers(),
+          body: JSON.stringify(yang_payload)
+        });
+        const yang_data = await yang_response.json();
+        console.log('[Supabase 聊天] 接收的数据：', yang_data);
+
+        if (yang_data.code !== 0) {
+          throw new Error(yang_data.msg || '调用失败');
+        }
+        yang_info = yang_data.data || {};
+      } catch (yang_edgeError) {
+        console.warn('[Supabase 聊天] Edge Function 不可用，改用本地后端：', yang_edgeError.message);
+        const yang_backendResponse = await fetch(yang_BACKEND_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: yang_payload.messages })
+        });
+        const yang_backendData = await yang_backendResponse.json();
+        console.log('[本地后端] 接收的数据：', yang_backendData);
+        if (!yang_backendResponse.ok || yang_backendData.code !== 0) {
+          throw new Error(yang_backendData.msg || '本地后端调用失败');
+        }
+        yang_info = {
+          model: `${yang_backendData.data.yang_model}（本地后端）`,
+          reply: yang_backendData.data.yang_reply,
+          usage: yang_backendData.data.yang_usage
+        };
+      }
 
       yang_pending.remove();
 
-      if (yang_data.code !== 0) {
-        throw new Error(yang_data.msg || '调用失败');
-      }
-
-      const yang_info = yang_data.data || {};
       const yang_reply = yang_info.reply || '（模型未返回内容）';
       yang_history.push({ role: 'assistant', content: yang_reply });
       yang_appendMessage('assistant', yang_reply);

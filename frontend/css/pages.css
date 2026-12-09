@@ -3164,6 +3164,18 @@ video {
   max-width: 100%;
 }
 
+/* AI 新闻：Supabase 不可用时的本地缓存提示 */
+.yang_offline-tip {
+  grid-column: 1 / -1;
+  padding: 12px 18px;
+  margin-bottom: 4px;
+  border: 1px solid rgba(191, 101, 41, 0.28);
+  border-radius: var(--yang_radius-sm);
+  background: rgba(191, 101, 41, 0.08);
+  color: #8a5220;
+  font-size: 13px;
+}
+
 @media (max-width: 640px) {
   .yang_kb-actions {
     flex-wrap: wrap;
