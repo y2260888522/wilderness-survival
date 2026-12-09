@@ -3138,3 +3138,42 @@ body > footer {
   background: rgba(47, 122, 82, 0.1);
   color: var(--yuan_green);
 }
+
+/* ===== 移动端溢出修复 ===== */
+.yuan_kb-top > *,
+.yuan_kb-ask > * {
+  min-width: 0;
+}
+
+.yuan_kb-table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.yuan_api-link {
+  flex-wrap: wrap;
+}
+
+.yuan_api-link a {
+  word-break: break-all;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .yuan_kb-actions {
+    flex-wrap: wrap;
+  }
+
+  .yuan_kb-actions .yuan_btn {
+    flex: 1 1 100%;
+  }
+
+  .yuan_api-link {
+    font-size: 12.5px;
+  }
+}
