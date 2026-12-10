@@ -296,7 +296,7 @@
       <label>标题<input name="title" required maxlength="120" value="${yang_escape(yang_row ? yang_row.yang_title : '')}"></label>
       <label>所属分类<select name="categoryId" required>${yang_state.categories.map((yang_item) => `
         <option value="${yang_item.yang_id}" ${yang_row && Number(yang_row.yang_category_id) === yang_item.yang_id ? 'selected' : ''}>${yang_escape(yang_item.yang_name)}</option>`).join('')}</select></label>
-      <label>作者<input name="author" required maxlength="40" value="${yang_escape(yang_row ? yang_row.yang_author : '杨长鉷')}"></label>
+      <label>作者<input name="author" required maxlength="40" value="${yang_escape(yang_row ? yang_row.yang_author : '编辑部')}"></label>
       <label class="is-wide">摘要<textarea name="summary" rows="2" required maxlength="300">${yang_escape(yang_row ? yang_row.yang_summary : '')}</textarea></label>
       <label class="is-wide">正文（支持 HTML）<textarea name="content" rows="6" required>${yang_escape(yang_row ? (yang_row.yang_content || '') : '')}</textarea></label>
       <label>封面图路径<input name="coverImage" maxlength="500" value="${yang_escape(yang_row ? yang_row.yang_cover_image : 'images/placeholder.svg')}"></label>
@@ -606,6 +606,7 @@
     } catch (yang_error) {
       console.error('[后台] 分类加载失败：', yang_error);
     }
-    yang_setView('dashboard');
+    const yang_viewParam = new URLSearchParams(window.location.search).get('view');
+    yang_setView(['dashboard', 'articles', 'skills', 'users'].includes(yang_viewParam) ? yang_viewParam : 'dashboard');
   })();
 })();

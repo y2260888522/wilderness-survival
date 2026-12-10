@@ -399,3 +399,52 @@ UPDATE yang_gear SET yang_image = CONCAT('images/covers/gear-', yang_id, '.jpg')
 | 首页 hero | 内联样式 | `images/hero-forest.jpg` | 1 |
 
 按本文件重建数据库时，执行完 `seed.sql` 后再执行上述两条 UPDATE，即可得到与当前一致的本地图片路径。
+
+---
+
+## 2026-12-10 数据修正与脱敏
+
+### 1. 知识库索引名统一
+
+```sql
+ALTER TABLE yang_kb_chunks DROP INDEX yuan_idx_file, ADD INDEX yang_idx_file (yang_file_id);
+```
+
+### 2. 删除测试上传的无效文件（原 #3 服务dI.doc）
+
+```sql
+DELETE FROM yang_kb_chunks WHERE yang_file_id = 3;
+DELETE FROM yang_kb_files WHERE yang_id = 3;
+```
+
+### 3. 新增 6 份主题知识文档
+
+源文件已放入 `knowledge_base/`，并通过 `POST /api/kb/upload` 真实解析、切分与向量化。重建时建议直接用 kb.html 重新上传该目录下的 8 份文档；如仅需文本回放，可执行以下 SQL（向量留空，检索降级为关键词模式）。
+
+```sql
+INSERT INTO yang_kb_files
+  (yang_id, yang_name, yang_file_type, yang_size, yang_stored_name, yang_char_count, yang_chunk_count, yang_status, yang_parser)
+VALUES
+  (4, '野外方向辨别手册.txt', 'txt', 489, 'seed-1.txt', 163, 1, 'parsed', 'txt'),
+  (5, '野外水源寻找与净化.txt', 'txt', 408, 'seed-2.txt', 136, 1, 'parsed', 'txt'),
+  (6, '野外生火与用火安全.txt', 'txt', 359, 'seed-3.txt', 119, 1, 'parsed', 'txt'),
+  (7, '应急庇护所搭建.txt', 'txt', 335, 'seed-4.txt', 111, 1, 'parsed', 'txt'),
+  (8, '野外求救与信号.txt', 'txt', 384, 'seed-5.txt', 129, 1, 'parsed', 'txt'),
+  (9, '野外食物与风险规避.txt', 'txt', 365, 'seed-6.txt', 121, 1, 'parsed', 'txt');
+
+INSERT INTO yang_kb_chunks (yang_file_id, yang_chunk_index, yang_content, yang_embedding) VALUES
+  (4, 0, '一、太阳与影子法。北半球上午的影子指向西北，正午影子最短并大致指向正北。用手表法辅助判断：把时针指向太阳，时针与 12 点刻度之间的角平分线指向南方，反向即为北方。\n\n二、北极星与自然参照。夜间先找到北斗七星，把勺口两颗星连线并延长约五倍，即可找到北极星，其正下方为北方。树木南侧枝叶通常更密，苔藓多长在背阴的北侧，雪地南坡融化更快。', NULL),
+  (5, 0, '一、优先寻找流动水。顺着山谷向下游走，留意动物足迹、鸟群与植被异常茂密的位置；尽量避开死水塘、农田下游与动物尸体附近的水源。\n\n二、净化三步走。先用布料与沙炭过滤掉大颗粒杂质，再煮沸至少 1 分钟（高海拔地区 3 分钟），条件允许时再用净水片静置 30 分钟。任何不明水源都不要直接饮用。', NULL),
+  (6, 0, '一、火绒与引火物。准备干燥的草绒、桦树皮、松针与细枝，按由细到粗分成三堆；潮湿环境可把引火物放在贴身口袋提前烘干。\n\n二、用火与灭火。选择避风、远离帐篷与枯枝的空地，清理周围一米范围内的可燃物；离开前用水浇透并翻动灰烬，确认完全熄灭后再离开。', NULL),
+  (7, 0, '一、选址原则。避开河道、陡坡与孤立大树，选择背风、地势略高且排水良好的位置，优先利用天然岩壁与倒木作为骨架。\n\n二、搭建步骤。先用粗枝搭出人字形主架，再从下往上铺树枝与落叶，最后覆盖防水布并压住边缘；入口背风，地面垫干草隔潮。', NULL),
+  (8, 0, '一、求救优先级。先确保自身安全并尽量留在原地，保存体力与电量；记录所在位置与时间，优先使用手机、卫星设备与哨子发出求救信号。\n\n二、常见信号方式。三短三长三短的哨声或灯光表示 SOS；白天可用反光镜、烟雾与鲜艳衣物，夜间用火光，三堆火呈三角形是国际通用的求救信号。', NULL),
+  (9, 0, '一、可食判断原则。只采食能够明确识别的植物，避开有乳汁、异味、伞形花序与不明浆果的植物；蘑菇类在没有十足把握时一律不采。\n\n二、处理与储存。野菜先少量试吃并观察反应，食物要彻底加热，剩余食物悬挂保存并远离营地；出现任何不适立即停止进食并及时补水。', NULL);
+```
+
+### 4. 测试账号脱敏
+
+```sql
+UPDATE yang_users SET yang_username = 'station_admin', yang_nickname = '站长' WHERE yang_username = 'yangchanghong';
+UPDATE yang_users SET yang_username = REPLACE(yang_username, 'yuan', 'yang') WHERE yang_username REGEXP '^yuan[0-9]{3}$';
+DELETE FROM yang_users WHERE yang_username = '123456';
+```
